@@ -22,18 +22,134 @@ def planted_is_unique(clauses, planted):
     return all(not sat_with_forces(len(planted),clauses,[(i,1-int(planted[i]))]) for i in range(len(planted)))
 
 
-def generate_unique_clauses(graph,planted,seed):
-    if set(graph.nodes) != set(range(len(planted))): raise ValueError('Logical graph nodes must be 0,...,n-1')
-    edges=list(graph.edges)
-    if not edges: raise ValueError('Logical graph has no edges')
-    rng=np.random.default_rng(seed); clauses=[]; limit=max(1000,100*len(planted))
-    while not planted_is_unique(clauses,planted):
-        if len(clauses)>=limit: raise RuntimeError('Clause limit reached before uniqueness')
-        i,j=edges[int(rng.integers(len(edges)))]; pp=(int(planted[i]),int(planted[j]))
-        alternatives=[p for p in ((0,0),(0,1),(1,0),(1,1)) if p != pp]
-        fi,fj=alternatives[int(rng.integers(3))]; clauses.append((i,j,fi,fj))
-    return clauses
+def generate_unique_clauses(
+    graph: nx.Graph,
+    planted: np.ndarray,
+    seed: int,
+    check_interval: int = 25,
+    verbose: bool = True,
+):
+    """Generate non-duplicate planted clauses until the optimum is unique.
 
+    All admissible planted clauses are generated in advance and shuffled.
+    Clauses are then added without replacement. Uniqueness is checked only
+    after a batch of clauses, avoiding the expensive check after every clause.
+    """
+    import time
+
+    n = len(planted)
+
+    if set(graph.nodes) != set(range(n)):
+        raise ValueError(
+            "Logical graph nodes must be exactly 0,...,n-1."
+        )
+
+    if n <= 1:
+        raise ValueError(
+            "At least two variables are required."
+        )
+
+    if not nx.is_connected(graph):
+        raise ValueError(
+            "The logical graph must be connected."
+        )
+
+    if check_interval <= 0:
+        raise ValueError(
+            "check_interval must be positive."
+        )
+
+    edges = list(graph.edges)
+
+    if not edges:
+        raise ValueError(
+            "The logical graph has no edges."
+        )
+
+    # For every edge, three of the four possible assignments can be
+    # forbidden without excluding the planted assignment.
+    candidates = []
+
+    for i, j in edges:
+        planted_pair = (
+            int(planted[i]),
+            int(planted[j]),
+        )
+
+        for forbidden_i, forbidden_j in (
+            (0, 0),
+            (0, 1),
+            (1, 0),
+            (1, 1),
+        ):
+            forbidden_pair = (
+                forbidden_i,
+                forbidden_j,
+            )
+
+            if forbidden_pair != planted_pair:
+                candidates.append(
+                    (
+                        int(i),
+                        int(j),
+                        forbidden_i,
+                        forbidden_j,
+                    )
+                )
+
+    rng = np.random.default_rng(seed)
+    rng.shuffle(candidates)
+
+    clauses = []
+    start = time.perf_counter()
+
+    if verbose:
+        print(
+            f"Generating planted clauses: "
+            f"n={n}, edges={len(edges)}, "
+            f"unique candidates={len(candidates)}"
+        )
+
+    for candidate_index, clause in enumerate(
+        candidates,
+        start=1,
+    ):
+        clauses.append(clause)
+
+        should_check = (
+            candidate_index % check_interval == 0
+            or candidate_index == len(candidates)
+        )
+
+        if not should_check:
+            continue
+
+        elapsed = time.perf_counter() - start
+
+        if verbose:
+            print(
+                f"  clauses={len(clauses)}/"
+                f"{len(candidates)}, "
+                f"elapsed={elapsed:.2f} s"
+            )
+
+        if planted_is_unique(
+            clauses,
+            planted,
+        ):
+            if verbose:
+                print(
+                    f"Unique planted solution obtained "
+                    f"with {len(clauses)} clauses "
+                    f"in {elapsed:.2f} s."
+                )
+
+            return clauses
+
+    raise RuntimeError(
+        "The planted solution did not become unique even after "
+        "using all available non-duplicate planted clauses."
+    )
 
 def clauses_to_qubo(n,clauses):
     linear={i:0 for i in range(n)}; quadratic={}; offset=0
