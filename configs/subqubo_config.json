@@ -1,0 +1,32 @@
+{
+  "experiment": {
+    "id": "__EXPERIMENT_ID__"
+  },
+  "instance": {
+    "directory": "experiments/__EXPERIMENT_ID__/qubo",
+    "metadata_file": "instance.json",
+    "arrays_file": "instance_arrays.npz"
+  },
+  "clustering": {
+    "directory": "experiments/__EXPERIMENT_ID__/gmc/k__K__",
+    "clusters_file": "clusters.json"
+  },
+  "subqubo_output": {
+    "directory": "experiments/__EXPERIMENT_ID__/subqubo/k__K__",
+    "metadata_file": "decomposition.json",
+    "arrays_file": "subqubos.npz"
+  },
+  "dwave": {
+    "sampling_parameters": {
+      "num_reads": __NUM_READS__,
+      "annealing_time": __ANNEALING_TIME__,
+      "answer_mode": "histogram",
+      "auto_scale": true
+    }
+  },
+  "dwave_output": {
+    "directory": "experiments/__EXPERIMENT_ID__/dwave/k__K__",
+    "metadata_file": "dwave_results.json",
+    "arrays_file": "dwave_solutions.npz"
+  }
+}

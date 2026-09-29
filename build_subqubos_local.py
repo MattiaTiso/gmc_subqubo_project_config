@@ -5,7 +5,7 @@ from pathlib import Path
 from src.io_utils import load_config,resolve_project_path,copy_config,load_json,load_npz,save_json,save_npz,matrix_sha256,vector_sha256,validate_clusters
 from src.subqubo import build_all_subqubos
 p=argparse.ArgumentParser(); p.add_argument('--config',type=Path,required=True); a=p.parse_args()
-c,config_path=load_config(a.config,{'experiment','instance','clustering','output'}); ins=c['instance']; clu=c['clustering']; out=c['output']; instance_dir=resolve_project_path(ins['directory']); cluster_dir=resolve_project_path(clu['directory']); output_dir=resolve_project_path(out['directory']); output_dir.mkdir(parents=True,exist_ok=True)
+c,config_path=load_config(a.config,{'experiment','instance','clustering','subqubo_output'}); ins=c['instance']; clu=c['clustering']; out=c['subqubo_output']; instance_dir=resolve_project_path(ins['directory']); cluster_dir=resolve_project_path(clu['directory']); output_dir=resolve_project_path(out['directory']); output_dir.mkdir(parents=True,exist_ok=True)
 instance=load_json(instance_dir/ins['metadata_file']); arrays=load_npz(instance_dir/ins['arrays_file']); cluster_data=load_json(cluster_dir/clu['clusters_file']); Q=arrays['Q']; x0=arrays['initial_solution']
 if matrix_sha256(Q)!=instance['matrix_sha256'] or vector_sha256(x0)!=instance['initial_solution_sha256']: raise RuntimeError('Local instance checksum mismatch')
 if cluster_data['matrix_sha256']!=instance['matrix_sha256'] or cluster_data['initial_solution_sha256']!=instance['initial_solution_sha256']: raise RuntimeError('Cluster result belongs to another Q or x0')

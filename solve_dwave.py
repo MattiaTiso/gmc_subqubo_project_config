@@ -118,12 +118,12 @@ def main() -> None:
 
     config, config_path = load_config(
         args.config,
-        {"experiment", "instance", "subqubo", "dwave", "output"},
+        {"experiment", "instance", "subqubo_output", "dwave", "dwave_output"},
     )
     instance_cfg = config["instance"]
-    subqubo_cfg = config["subqubo"]
+    subqubo_cfg = config["subqubo_output"]
     dwave_cfg = config["dwave"]
-    output_cfg = config["output"]
+    output_cfg = config["dwave_output"]
 
     instance_dir = resolve_project_path(instance_cfg["directory"])
     subqubo_dir = resolve_project_path(subqubo_cfg["directory"])
