@@ -28,7 +28,7 @@ mkdir -p logs/jobs_outerr
 
 K_VALUES=(2 4 8)
 
-DENSE_EIGEN_THRESHOLD=1
+DENSE_EIGEN_THRESHOLD=16
 
 GMC_REPOSITORY="/leonardo/home/userexternal/mtiso000/spectral_qubo_partition"
 GMC_MODULE="gmc_cupy_multibin_patch"
@@ -37,7 +37,7 @@ K_NN=5
 MAX_ITER=50
 LAM_INIT=1.0
 LAM_FACTOR=2.0
-TOL=1e-8
+TOL=1e-18
 
 PYTHON_BIN="${PYTHON_BIN:-python}"
 
@@ -47,7 +47,7 @@ PYTHON_BIN="${PYTHON_BIN:-python}"
 EXECUTION_MODE="${EXECUTION_MODE:-slurm}"
 
 # Set OVERWRITE=1 to repeat GMC runs even when clusters.json exists.
-OVERWRITE="${OVERWRITE:-0}"
+OVERWRITE="${OVERWRITE:-1}"
 
 
 # ============================================================
@@ -192,7 +192,7 @@ for QUBO_DIR in "${INSTANCE_DIRS[@]}"; do
         # ====================================================
 
         if [[ "$EXECUTION_MODE" == "slurm" ]]; then
-            JOB_NAME="gmc_${EXPERIMENT_ID}_k${K}"
+        JOB_NAME="gmc_${EXPERIMENT_ID}_k${K}_${DENSE_EIGEN_THRESHOLD}"
 
             # Avoid excessively long Slurm job names.
             JOB_NAME="${JOB_NAME:0:120}"

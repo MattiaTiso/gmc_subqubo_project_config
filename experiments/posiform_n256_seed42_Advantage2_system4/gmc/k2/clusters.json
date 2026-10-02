@@ -544,18 +544,18 @@
       256
     ]
   },
-  "feature_generation_seconds": 0.001639137975871563,
-  "gmc_fit_wall_seconds": 0.842539781704545,
-  "gmc_elapsed_seconds": 0.3063369691371918,
-  "eigensolver": "dense_cusolver",
+  "feature_generation_seconds": 0.0017308276146650314,
+  "gmc_fit_wall_seconds": 1.0677468264475465,
+  "gmc_elapsed_seconds": 0.9201805684715509,
+  "eigensolver": "iterative_smallest",
   "eigenvalues": [
-    -8.433866963439147e-16,
-    -4.470565814146239e-16
+    -3.9263958484466897e-17,
+    -2.4078275614924013e-17
   ],
   "view_weights": [
-    0.3167799759556592,
-    0.3198068522952205,
-    0.3634131717491202
+    0.31772057454796077,
+    0.3113132614304787,
+    0.3709661640215606
   ],
   "history": [
     {
@@ -569,23 +569,143 @@
         0.3589615527758752
       ],
       "eigenvalues": [
-        6.218507021951815e-16,
-        0.0007645403975550545
+        -2.6450922196630332e-17,
+        0.0007645403975547053
       ]
     },
     {
       "iter": 2,
-      "n_components": 2,
-      "consecutive_components": 0,
-      "lambda": 2.0,
+      "n_components": 1,
+      "consecutive_components": 1,
+      "lambda": 4.0,
       "weights": [
-        0.3167799759556592,
+        0.3167799759556593,
         0.3198068522952205,
         0.3634131717491202
       ],
       "eigenvalues": [
-        -8.433866963439147e-16,
-        -4.470565814146239e-16
+        -5.96012665864119e-17,
+        1.2181541664472054e-16
+      ]
+    },
+    {
+      "iter": 3,
+      "n_components": 0,
+      "consecutive_components": 0,
+      "lambda": 8.0,
+      "weights": [
+        0.3181973959978112,
+        0.3164967327486851,
+        0.36530587125350356
+      ],
+      "eigenvalues": [
+        7.804921455166835e-17,
+        6.543613339634595e-16
+      ]
+    },
+    {
+      "iter": 4,
+      "n_components": 1,
+      "consecutive_components": 0,
+      "lambda": 16.0,
+      "weights": [
+        0.3175961521118584,
+        0.31559877418144316,
+        0.36680507370669846
+      ],
+      "eigenvalues": [
+        -2.862740390732488e-16,
+        2.2754721605397756e-15
+      ]
+    },
+    {
+      "iter": 5,
+      "n_components": 0,
+      "consecutive_components": 0,
+      "lambda": 32.0,
+      "weights": [
+        0.31868812277388486,
+        0.31360681110892424,
+        0.3677050661171909
+      ],
+      "eigenvalues": [
+        5.452518423691793e-17,
+        1.3300388054749331e-16
+      ]
+    },
+    {
+      "iter": 6,
+      "n_components": 0,
+      "consecutive_components": 1,
+      "lambda": 64.0,
+      "weights": [
+        0.31696987951181943,
+        0.3140560388141387,
+        0.36897408167404194
+      ],
+      "eigenvalues": [
+        1.3567286300651381e-17,
+        1.922634076670268e-16
+      ]
+    },
+    {
+      "iter": 7,
+      "n_components": 1,
+      "consecutive_components": 0,
+      "lambda": 128.0,
+      "weights": [
+        0.31849754698951815,
+        0.31220927195135467,
+        0.3692931810591272
+      ],
+      "eigenvalues": [
+        -8.808506088331567e-17,
+        1.9998797395480112e-15
+      ]
+    },
+    {
+      "iter": 8,
+      "n_components": 1,
+      "consecutive_components": 1,
+      "lambda": 256.0,
+      "weights": [
+        0.3174753414010923,
+        0.3125036299472529,
+        0.37002102865165487
+      ],
+      "eigenvalues": [
+        -4.355399897051118e-16,
+        1.7768496293248094e-15
+      ]
+    },
+    {
+      "iter": 9,
+      "n_components": 0,
+      "consecutive_components": 0,
+      "lambda": 512.0,
+      "weights": [
+        0.3187753667205546,
+        0.31089508058491155,
+        0.370329552694534
+      ],
+      "eigenvalues": [
+        4.5522913745451167e-17,
+        5.584927397393565e-16
+      ]
+    },
+    {
+      "iter": 10,
+      "n_components": 2,
+      "consecutive_components": 0,
+      "lambda": 512.0,
+      "weights": [
+        0.31772057454796077,
+        0.3113132614304787,
+        0.3709661640215606
+      ],
+      "eigenvalues": [
+        -3.9263958484466897e-17,
+        -2.4078275614924013e-17
       ]
     }
   ],
@@ -594,9 +714,9 @@
     "max_iter": 50,
     "lam_init": 1.0,
     "lam_factor": 2.0,
-    "tol": 1e-08,
+    "tol": 1e-18,
     "dtype": "float64",
-    "verbose": false,
-    "dense_eigen_threshold": 1
+    "verbose": true,
+    "dense_eigen_threshold": 16
   }
 }

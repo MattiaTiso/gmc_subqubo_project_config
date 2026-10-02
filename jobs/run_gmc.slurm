@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
 
-#SBATCH --job-name=subqubo_gmc
+#SBATCH --job-name=${JOB_NAME}
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
 #SBATCH --time=01:00:00
 #SBATCH --partition=boost_usr_prod
-#SBATCH --output=logs/jobs_outerr/subqubo_gmc_%j.out
-#SBATCH --error=logs/jobs_outerr/subqubo_gmc_%j.err
+#SBATCH --output=logs/jobs_outerr/${JOB_NAME}_%j.out
+#SBATCH --error=logs/jobs_outerr/${JOB_NAME}_%j.err
 #SBATCH --gres=gpu:1
 #SBATCH --qos=normal
 #SBATCH --account=IscrC_HGQP
 
-set -euo pipefail
+#set -euo pipefail
 
 
 # ============================================================

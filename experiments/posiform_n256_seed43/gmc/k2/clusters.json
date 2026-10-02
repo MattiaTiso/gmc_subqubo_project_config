@@ -544,23 +544,23 @@
       256
     ]
   },
-  "feature_generation_seconds": 0.0016552591696381569,
-  "gmc_fit_wall_seconds": 0.8786386866122484,
-  "gmc_elapsed_seconds": 0.35789925046265125,
-  "eigensolver": "dense_cusolver",
+  "feature_generation_seconds": 0.0016309823840856552,
+  "gmc_fit_wall_seconds": 1.6026082746684551,
+  "gmc_elapsed_seconds": 0.7735428661108017,
+  "eigensolver": "iterative_smallest",
   "eigenvalues": [
-    -7.374846539366792e-16,
-    -2.249340428141006e-16
+    -3.3370032479763077e-16,
+    -2.0431074378907546e-16
   ],
   "view_weights": [
-    0.3201086530145088,
-    0.3091316629929463,
-    0.37075968399254494
+    0.3195735167482309,
+    0.30994031786207493,
+    0.3704861653896942
   ],
   "history": [
     {
       "iter": 1,
-      "n_components": 1,
+      "n_components": 0,
       "consecutive_components": 0,
       "lambda": 2.0,
       "weights": [
@@ -569,14 +569,14 @@
         0.367407181580574
       ],
       "eigenvalues": [
-        -2.083701051800764e-15,
-        0.15028858784019303
+        1.5970473140875865e-16,
+        0.15028858784018947
       ]
     },
     {
       "iter": 2,
       "n_components": 1,
-      "consecutive_components": 1,
+      "consecutive_components": 0,
       "lambda": 4.0,
       "weights": [
         0.3195518154224645,
@@ -584,53 +584,113 @@
         0.3704921403810512
       ],
       "eigenvalues": [
-        -1.0388601624373345e-15,
-        0.12685423634320608
+        -6.19098301343447e-16,
+        0.12685423634320306
       ]
     },
     {
       "iter": 3,
-      "n_components": 1,
-      "consecutive_components": 2,
+      "n_components": 0,
+      "consecutive_components": 0,
       "lambda": 8.0,
       "weights": [
         0.319434622164005,
-        0.3095764938196244,
+        0.30957649381962443,
         0.37098888401637065
       ],
       "eigenvalues": [
-        1.026150253409539e-15,
-        0.09267582328230176
+        2.4914231051590356e-16,
+        0.09267582328229397
       ]
     },
     {
       "iter": 4,
-      "n_components": 1,
-      "consecutive_components": 3,
+      "n_components": 0,
+      "consecutive_components": 1,
       "lambda": 16.0,
       "weights": [
-        0.3194526237767138,
-        0.3094437351868385,
-        0.3711036410364477
+        0.31945262377671385,
+        0.30944373518683854,
+        0.3711036410364476
       ],
       "eigenvalues": [
-        -1.3676280076076182e-15,
-        0.03192220292927962
+        3.54733401344996e-17,
+        0.03192220292924928
       ]
     },
     {
       "iter": 5,
-      "n_components": 2,
-      "consecutive_components": 0,
-      "lambda": 16.0,
+      "n_components": 0,
+      "consecutive_components": 2,
+      "lambda": 32.0,
       "weights": [
         0.3201086530145088,
-        0.3091316629929463,
-        0.37075968399254494
+        0.3091316629929464,
+        0.37075968399254466
       ],
       "eigenvalues": [
-        -7.374846539366792e-16,
-        -2.249340428141006e-16
+        2.073066362983555e-16,
+        7.515210831284897e-16
+      ]
+    },
+    {
+      "iter": 6,
+      "n_components": 1,
+      "consecutive_components": 0,
+      "lambda": 64.0,
+      "weights": [
+        0.3199347421186536,
+        0.3095090499855459,
+        0.3705562078958005
+      ],
+      "eigenvalues": [
+        -3.349624128111354e-16,
+        1.3039523379301296e-15
+      ]
+    },
+    {
+      "iter": 7,
+      "n_components": 0,
+      "consecutive_components": 0,
+      "lambda": 128.0,
+      "weights": [
+        0.31947213748546743,
+        0.3100296440160119,
+        0.3704982184985206
+      ],
+      "eigenvalues": [
+        3.6209340658566866e-16,
+        6.014467855748254e-16
+      ]
+    },
+    {
+      "iter": 8,
+      "n_components": 1,
+      "consecutive_components": 0,
+      "lambda": 256.0,
+      "weights": [
+        0.31955020949575236,
+        0.3099814425649447,
+        0.370468347939303
+      ],
+      "eigenvalues": [
+        -8.124169410166634e-16,
+        4.129426141186353e-15
+      ]
+    },
+    {
+      "iter": 9,
+      "n_components": 2,
+      "consecutive_components": 0,
+      "lambda": 256.0,
+      "weights": [
+        0.3195735167482309,
+        0.30994031786207493,
+        0.3704861653896942
+      ],
+      "eigenvalues": [
+        -3.3370032479763077e-16,
+        -2.0431074378907546e-16
       ]
     }
   ],
@@ -639,9 +699,9 @@
     "max_iter": 50,
     "lam_init": 1.0,
     "lam_factor": 2.0,
-    "tol": 1e-08,
+    "tol": 1e-18,
     "dtype": "float64",
-    "verbose": false,
-    "dense_eigen_threshold": 1
+    "verbose": true,
+    "dense_eigen_threshold": 16
   }
 }
