@@ -21,7 +21,7 @@ mkdir -p logs
 # USER PARAMETERS
 # ============================================================
 
-K_VALUES=(2 4 8)
+K_VALUES=(2 4 8 12 16 20)
 
 NUM_READS=1000
 ANNEALING_TIME=20

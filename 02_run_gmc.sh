@@ -26,7 +26,7 @@ mkdir -p logs/jobs_outerr
 # USER PARAMETERS
 # ============================================================
 
-K_VALUES=(2 4 8)
+K_VALUES=(2 4 8 12 16 20)
 
 DENSE_EIGEN_THRESHOLD=16
 
@@ -47,7 +47,7 @@ PYTHON_BIN="${PYTHON_BIN:-python}"
 EXECUTION_MODE="${EXECUTION_MODE:-slurm}"
 
 # Set OVERWRITE=1 to repeat GMC runs even when clusters.json exists.
-OVERWRITE="${OVERWRITE:-1}"
+OVERWRITE="${OVERWRITE:-0}"
 
 
 # ============================================================
