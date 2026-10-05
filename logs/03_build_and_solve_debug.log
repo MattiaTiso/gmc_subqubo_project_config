@@ -328,4 +328,540 @@ Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4Compu
 Sub-QUBO construction and D-Wave solution completed.
 Debug log: logs/03_build_and_solve_debug.log
 ============================================================
-]633;D;0]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;EnvSingleStart;0;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;EnvSingleEnd;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;E;git add .;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44]633;C
+]633;D;0]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;EnvSingleStart;0;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;EnvSingleEnd;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;E;git add .;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44]633;C]633;D;0]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;EnvSingleStart;0;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;EnvSingleEnd;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;E;git commit -m "Update";33bef28e-e3f8-41a4-9c77-b94d7b0b0a44]633;C[main fc956e7] Update
+ Committer: Mattia Tiso <matti.atiso@MacBookPro.homenet.telecomitalia.it>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 38 files changed, 4394 insertions(+), 34031 deletions(-)
+ create mode 100644 logs/posiform_n256_seed42_dwave_k8.log
+ create mode 100644 logs/posiform_n256_seed42_subqubo_k8.log
+ create mode 100644 logs/posiform_n256_seed43_dwave_k8.log
+ create mode 100644 logs/posiform_n256_seed43_subqubo_k8.log
+]633;D;0]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;EnvSingleStart;0;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;EnvSingleEnd;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;E;git push;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44]633;CTo https://github.com/MattiaTiso/gmc_subqubo_project_config.git
+   bfab153..fc956e7  main -> main
+]633;D;0]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;EnvSingleStart;0;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;EnvSingleEnd;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;E;git pull;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44]633;CFrom https://github.com/MattiaTiso/gmc_subqubo_project_config
+   fc956e7..2373d13  main       -> origin/main
+Updating fc956e7..2373d13
+Fast-forward
+ 02_run_gmc.sh                                      |    4 +-
+ 03_build_and_solve_subqubos.sh                     |    2 +-
+ .../gmc/k12/clusters.json                          | 1596 ++++++++++++++
+ .../gmc/k12/gmc_config_k12.json                    |   32 +
+ .../gmc/k12/gmc_config_k12.resolved.json           |   32 +
+ .../gmc/k16/clusters.json                          | 1808 ++++++++++++++++
+ .../gmc/k16/gmc_config_k16.json                    |   32 +
+ .../gmc/k16/gmc_config_k16.resolved.json           |   32 +
+ .../gmc/k20/clusters.json                          | 2020 +++++++++++++++++
+ .../gmc/k20/gmc_config_k20.json                    |   32 +
+ .../gmc/k20/gmc_config_k20.resolved.json           |   32 +
+ .../posiform_n256_seed42/gmc/k12/clusters.json     | 1852 ++++++++++++++++
+ .../gmc/k12/gmc_config_k12.json                    |   32 +
+ .../gmc/k12/gmc_config_k12.resolved.json           |   32 +
+ .../posiform_n256_seed42/gmc/k16/clusters.json     | 2064 ++++++++++++++++++
+ .../gmc/k16/gmc_config_k16.json                    |   32 +
+ .../gmc/k16/gmc_config_k16.resolved.json           |   32 +
+ .../posiform_n256_seed42/gmc/k20/clusters.json     | 2276 ++++++++++++++++++++
+ .../gmc/k20/gmc_config_k20.json                    |   32 +
+ .../gmc/k20/gmc_config_k20.resolved.json           |   32 +
+ .../gmc/k12/clusters.json                          | 1852 ++++++++++++++++
+ .../gmc/k12/gmc_config_k12.json                    |   32 +
+ .../gmc/k12/gmc_config_k12.resolved.json           |   32 +
+ .../gmc/k16/clusters.json                          | 2064 ++++++++++++++++++
+ .../gmc/k16/gmc_config_k16.json                    |   32 +
+ .../gmc/k16/gmc_config_k16.resolved.json           |   32 +
+ .../gmc/k20/clusters.json                          | 2276 ++++++++++++++++++++
+ .../gmc/k20/gmc_config_k20.json                    |   32 +
+ .../gmc/k20/gmc_config_k20.resolved.json           |   32 +
+ .../posiform_n256_seed43/gmc/k12/clusters.json     | 1852 ++++++++++++++++
+ .../gmc/k12/gmc_config_k12.json                    |   32 +
+ .../gmc/k12/gmc_config_k12.resolved.json           |   32 +
+ .../posiform_n256_seed43/gmc/k16/clusters.json     | 2064 ++++++++++++++++++
+ .../gmc/k16/gmc_config_k16.json                    |   32 +
+ .../gmc/k16/gmc_config_k16.resolved.json           |   32 +
+ .../posiform_n256_seed43/gmc/k20/clusters.json     | 2276 ++++++++++++++++++++
+ .../gmc/k20/gmc_config_k20.json                    |   32 +
+ .../gmc/k20/gmc_config_k20.resolved.json           |   32 +
+ logs/jobs_outerr/${JOB_NAME}_59385624.err          |    0
+ logs/jobs_outerr/${JOB_NAME}_59385624.out          |   59 +
+ logs/jobs_outerr/${JOB_NAME}_59385625.err          |    0
+ logs/jobs_outerr/${JOB_NAME}_59385625.out          |   59 +
+ logs/jobs_outerr/${JOB_NAME}_59385626.err          |    0
+ logs/jobs_outerr/${JOB_NAME}_59385626.out          |   59 +
+ logs/jobs_outerr/${JOB_NAME}_59385627.err          |    0
+ logs/jobs_outerr/${JOB_NAME}_59385627.out          |   59 +
+ logs/jobs_outerr/${JOB_NAME}_59385628.err          |    0
+ logs/jobs_outerr/${JOB_NAME}_59385628.out          |   59 +
+ logs/jobs_outerr/${JOB_NAME}_59385630.err          |    0
+ logs/jobs_outerr/${JOB_NAME}_59385630.out          |   59 +
+ logs/jobs_outerr/${JOB_NAME}_59385631.err          |    0
+ logs/jobs_outerr/${JOB_NAME}_59385631.out          |   59 +
+ logs/jobs_outerr/${JOB_NAME}_59385632.err          |    0
+ logs/jobs_outerr/${JOB_NAME}_59385632.out          |   59 +
+ logs/jobs_outerr/${JOB_NAME}_59385633.err          |    0
+ logs/jobs_outerr/${JOB_NAME}_59385633.out          |   59 +
+ logs/jobs_outerr/${JOB_NAME}_59385634.err          |    0
+ logs/jobs_outerr/${JOB_NAME}_59385634.out          |   59 +
+ logs/jobs_outerr/${JOB_NAME}_59385635.err          |    0
+ logs/jobs_outerr/${JOB_NAME}_59385635.out          |   59 +
+ logs/jobs_outerr/${JOB_NAME}_59385636.err          |    0
+ logs/jobs_outerr/${JOB_NAME}_59385636.out          |   59 +
+ 62 files changed, 25479 insertions(+), 3 deletions(-)
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/gmc/k12/clusters.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/gmc/k12/gmc_config_k12.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/gmc/k12/gmc_config_k12.resolved.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/gmc/k16/clusters.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/gmc/k16/gmc_config_k16.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/gmc/k16/gmc_config_k16.resolved.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/gmc/k20/clusters.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/gmc/k20/gmc_config_k20.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/gmc/k20/gmc_config_k20.resolved.json
+ create mode 100644 experiments/posiform_n256_seed42/gmc/k12/clusters.json
+ create mode 100644 experiments/posiform_n256_seed42/gmc/k12/gmc_config_k12.json
+ create mode 100644 experiments/posiform_n256_seed42/gmc/k12/gmc_config_k12.resolved.json
+ create mode 100644 experiments/posiform_n256_seed42/gmc/k16/clusters.json
+ create mode 100644 experiments/posiform_n256_seed42/gmc/k16/gmc_config_k16.json
+ create mode 100644 experiments/posiform_n256_seed42/gmc/k16/gmc_config_k16.resolved.json
+ create mode 100644 experiments/posiform_n256_seed42/gmc/k20/clusters.json
+ create mode 100644 experiments/posiform_n256_seed42/gmc/k20/gmc_config_k20.json
+ create mode 100644 experiments/posiform_n256_seed42/gmc/k20/gmc_config_k20.resolved.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/gmc/k12/clusters.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/gmc/k12/gmc_config_k12.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/gmc/k12/gmc_config_k12.resolved.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/gmc/k16/clusters.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/gmc/k16/gmc_config_k16.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/gmc/k16/gmc_config_k16.resolved.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/gmc/k20/clusters.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/gmc/k20/gmc_config_k20.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/gmc/k20/gmc_config_k20.resolved.json
+ create mode 100644 experiments/posiform_n256_seed43/gmc/k12/clusters.json
+ create mode 100644 experiments/posiform_n256_seed43/gmc/k12/gmc_config_k12.json
+ create mode 100644 experiments/posiform_n256_seed43/gmc/k12/gmc_config_k12.resolved.json
+ create mode 100644 experiments/posiform_n256_seed43/gmc/k16/clusters.json
+ create mode 100644 experiments/posiform_n256_seed43/gmc/k16/gmc_config_k16.json
+ create mode 100644 experiments/posiform_n256_seed43/gmc/k16/gmc_config_k16.resolved.json
+ create mode 100644 experiments/posiform_n256_seed43/gmc/k20/clusters.json
+ create mode 100644 experiments/posiform_n256_seed43/gmc/k20/gmc_config_k20.json
+ create mode 100644 experiments/posiform_n256_seed43/gmc/k20/gmc_config_k20.resolved.json
+ create mode 100644 logs/jobs_outerr/${JOB_NAME}_59385624.err
+ create mode 100644 logs/jobs_outerr/${JOB_NAME}_59385624.out
+ create mode 100644 logs/jobs_outerr/${JOB_NAME}_59385625.err
+ create mode 100644 logs/jobs_outerr/${JOB_NAME}_59385625.out
+ create mode 100644 logs/jobs_outerr/${JOB_NAME}_59385626.err
+ create mode 100644 logs/jobs_outerr/${JOB_NAME}_59385626.out
+ create mode 100644 logs/jobs_outerr/${JOB_NAME}_59385627.err
+ create mode 100644 logs/jobs_outerr/${JOB_NAME}_59385627.out
+ create mode 100644 logs/jobs_outerr/${JOB_NAME}_59385628.err
+ create mode 100644 logs/jobs_outerr/${JOB_NAME}_59385628.out
+ create mode 100644 logs/jobs_outerr/${JOB_NAME}_59385630.err
+ create mode 100644 logs/jobs_outerr/${JOB_NAME}_59385630.out
+ create mode 100644 logs/jobs_outerr/${JOB_NAME}_59385631.err
+ create mode 100644 logs/jobs_outerr/${JOB_NAME}_59385631.out
+ create mode 100644 logs/jobs_outerr/${JOB_NAME}_59385632.err
+ create mode 100644 logs/jobs_outerr/${JOB_NAME}_59385632.out
+ create mode 100644 logs/jobs_outerr/${JOB_NAME}_59385633.err
+ create mode 100644 logs/jobs_outerr/${JOB_NAME}_59385633.out
+ create mode 100644 logs/jobs_outerr/${JOB_NAME}_59385634.err
+ create mode 100644 logs/jobs_outerr/${JOB_NAME}_59385634.out
+ create mode 100644 logs/jobs_outerr/${JOB_NAME}_59385635.err
+ create mode 100644 logs/jobs_outerr/${JOB_NAME}_59385635.out
+ create mode 100644 logs/jobs_outerr/${JOB_NAME}_59385636.err
+ create mode 100644 logs/jobs_outerr/${JOB_NAME}_59385636.out
+]633;D;0]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;EnvSingleStart;0;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;EnvSingleEnd;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;E;source 03_build_and_solve_subqubos.sh;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44]633;CFound 4 experiment directories.
+Found 4 experiment directories.
+
+============================================================
+Experiment: posiform_n128_seed42_Advantage2_system4
+Directory: experiments/posiform_n128_seed42_Advantage2_system4
+============================================================
+
+============================================================
+Experiment: posiform_n128_seed42_Advantage2_system4
+Directory: experiments/posiform_n128_seed42_Advantage2_system4
+============================================================
+
+Processing k=2
+
+Processing k=2
+[CONFIG] experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k2/subqubo_config_k2.resolved.json
+[CONFIG] experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k2/subqubo_config_k2.resolved.json
+experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k2/subqubo_config_k2.resolved.json
+experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k2/subqubo_config_k2.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k2/subqubo_config_k2.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k2/subqubo_config_k2.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n128_seed42_Advantage2_system4 k=2
+[RUN] Building sub-QUBOs for  posiform_n128_seed42_Advantage2_system4 k=2
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n128_seed42_Advantage2_system4 k=2
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n128_seed42_Advantage2_system4 k=2
+
+Processing k=4
+
+Processing k=4
+[CONFIG] experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k4/subqubo_config_k4.resolved.json
+[CONFIG] experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k4/subqubo_config_k4.resolved.json
+experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k4/subqubo_config_k4.resolved.json
+experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k4/subqubo_config_k4.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k4/subqubo_config_k4.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k4/subqubo_config_k4.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n128_seed42_Advantage2_system4 k=4
+[RUN] Building sub-QUBOs for  posiform_n128_seed42_Advantage2_system4 k=4
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n128_seed42_Advantage2_system4 k=4
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n128_seed42_Advantage2_system4 k=4
+
+Processing k=8
+
+Processing k=8
+[CONFIG] experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k8/subqubo_config_k8.resolved.json
+[CONFIG] experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k8/subqubo_config_k8.resolved.json
+experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k8/subqubo_config_k8.resolved.json
+experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k8/subqubo_config_k8.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k8/subqubo_config_k8.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n128_seed42_Advantage2_system4 k=8
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k8/subqubo_config_k8.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n128_seed42_Advantage2_system4 k=8
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n128_seed42_Advantage2_system4 k=8
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n128_seed42_Advantage2_system4 k=8
+
+Processing k=12
+
+Processing k=12
+[CONFIG] experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k12/subqubo_config_k12.resolved.json
+[CONFIG] experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k12/subqubo_config_k12.resolved.json
+experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k12/subqubo_config_k12.resolved.json
+experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k12/subqubo_config_k12.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k12/subqubo_config_k12.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k12/subqubo_config_k12.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n128_seed42_Advantage2_system4 k=12
+[RUN] Building sub-QUBOs for  posiform_n128_seed42_Advantage2_system4 k=12
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n128_seed42_Advantage2_system4 k=12
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n128_seed42_Advantage2_system4 k=12
+
+Processing k=16
+
+Processing k=16
+[CONFIG] experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k16/subqubo_config_k16.resolved.json
+[CONFIG] experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k16/subqubo_config_k16.resolved.json
+experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k16/subqubo_config_k16.resolved.json
+experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k16/subqubo_config_k16.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k16/subqubo_config_k16.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n128_seed42_Advantage2_system4 k=16
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k16/subqubo_config_k16.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n128_seed42_Advantage2_system4 k=16
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n128_seed42_Advantage2_system4 k=16
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n128_seed42_Advantage2_system4 k=16
+
+Processing k=20
+
+Processing k=20
+[CONFIG] experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k20/subqubo_config_k20.resolved.json
+[CONFIG] experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k20/subqubo_config_k20.resolved.json
+experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k20/subqubo_config_k20.resolved.json
+experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k20/subqubo_config_k20.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k20/subqubo_config_k20.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n128_seed42_Advantage2_system4 k=20
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k20/subqubo_config_k20.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n128_seed42_Advantage2_system4 k=20
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n128_seed42_Advantage2_system4 k=20
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n128_seed42_Advantage2_system4 k=20
+
+============================================================
+Experiment: posiform_n256_seed42
+Directory: experiments/posiform_n256_seed42
+============================================================
+
+Processing k=2
+
+============================================================
+Experiment: posiform_n256_seed42
+Directory: experiments/posiform_n256_seed42
+============================================================
+
+Processing k=2
+[CONFIG] experiments/posiform_n256_seed42/subqubo/k2/subqubo_config_k2.resolved.json
+[CONFIG] experiments/posiform_n256_seed42/subqubo/k2/subqubo_config_k2.resolved.json
+experiments/posiform_n256_seed42/subqubo/k2/subqubo_config_k2.resolved.json
+experiments/posiform_n256_seed42/subqubo/k2/subqubo_config_k2.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed42/subqubo/k2/subqubo_config_k2.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed42/subqubo/k2/subqubo_config_k2.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n256_seed42 k=2
+[RUN] Building sub-QUBOs for  posiform_n256_seed42 k=2
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed42 k=2
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed42 k=2
+
+Processing k=4
+
+Processing k=4
+[CONFIG] experiments/posiform_n256_seed42/subqubo/k4/subqubo_config_k4.resolved.json
+[CONFIG] experiments/posiform_n256_seed42/subqubo/k4/subqubo_config_k4.resolved.json
+experiments/posiform_n256_seed42/subqubo/k4/subqubo_config_k4.resolved.json
+experiments/posiform_n256_seed42/subqubo/k4/subqubo_config_k4.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed42/subqubo/k4/subqubo_config_k4.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed42/subqubo/k4/subqubo_config_k4.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n256_seed42 k=4
+[RUN] Building sub-QUBOs for  posiform_n256_seed42 k=4
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed42 k=4
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed42 k=4
+
+Processing k=8
+
+Processing k=8
+[CONFIG] experiments/posiform_n256_seed42/subqubo/k8/subqubo_config_k8.resolved.json
+[CONFIG] experiments/posiform_n256_seed42/subqubo/k8/subqubo_config_k8.resolved.json
+experiments/posiform_n256_seed42/subqubo/k8/subqubo_config_k8.resolved.json
+experiments/posiform_n256_seed42/subqubo/k8/subqubo_config_k8.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed42/subqubo/k8/subqubo_config_k8.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed42/subqubo/k8/subqubo_config_k8.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n256_seed42 k=8
+[RUN] Building sub-QUBOs for  posiform_n256_seed42 k=8
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed42 k=8
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed42 k=8
+
+Processing k=12
+
+Processing k=12
+[CONFIG] experiments/posiform_n256_seed42/subqubo/k12/subqubo_config_k12.resolved.json
+[CONFIG] experiments/posiform_n256_seed42/subqubo/k12/subqubo_config_k12.resolved.json
+experiments/posiform_n256_seed42/subqubo/k12/subqubo_config_k12.resolved.json
+experiments/posiform_n256_seed42/subqubo/k12/subqubo_config_k12.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed42/subqubo/k12/subqubo_config_k12.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed42/subqubo/k12/subqubo_config_k12.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n256_seed42 k=12
+[RUN] Building sub-QUBOs for  posiform_n256_seed42 k=12
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed42 k=12
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed42 k=12
+
+Processing k=16
+
+Processing k=16
+[CONFIG] experiments/posiform_n256_seed42/subqubo/k16/subqubo_config_k16.resolved.json
+[CONFIG] experiments/posiform_n256_seed42/subqubo/k16/subqubo_config_k16.resolved.json
+experiments/posiform_n256_seed42/subqubo/k16/subqubo_config_k16.resolved.json
+experiments/posiform_n256_seed42/subqubo/k16/subqubo_config_k16.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed42/subqubo/k16/subqubo_config_k16.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed42/subqubo/k16/subqubo_config_k16.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n256_seed42 k=16
+[RUN] Building sub-QUBOs for  posiform_n256_seed42 k=16
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed42 k=16
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed42 k=16
+
+Processing k=20
+
+Processing k=20
+[CONFIG] experiments/posiform_n256_seed42/subqubo/k20/subqubo_config_k20.resolved.json
+[CONFIG] experiments/posiform_n256_seed42/subqubo/k20/subqubo_config_k20.resolved.json
+experiments/posiform_n256_seed42/subqubo/k20/subqubo_config_k20.resolved.json
+experiments/posiform_n256_seed42/subqubo/k20/subqubo_config_k20.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed42/subqubo/k20/subqubo_config_k20.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed42/subqubo/k20/subqubo_config_k20.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n256_seed42 k=20
+[RUN] Building sub-QUBOs for  posiform_n256_seed42 k=20
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed42 k=20
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed42 k=20
+
+============================================================
+Experiment: posiform_n256_seed42_Advantage2_system4
+Directory: experiments/posiform_n256_seed42_Advantage2_system4
+============================================================
+
+============================================================
+Experiment: posiform_n256_seed42_Advantage2_system4
+Directory: experiments/posiform_n256_seed42_Advantage2_system4
+============================================================
+
+Processing k=2
+
+Processing k=2
+[CONFIG] experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k2/subqubo_config_k2.resolved.json
+[CONFIG] experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k2/subqubo_config_k2.resolved.json
+experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k2/subqubo_config_k2.resolved.json
+experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k2/subqubo_config_k2.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k2/subqubo_config_k2.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k2/subqubo_config_k2.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n256_seed42_Advantage2_system4 k=2
+[RUN] Building sub-QUBOs for  posiform_n256_seed42_Advantage2_system4 k=2
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed42_Advantage2_system4 k=2
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed42_Advantage2_system4 k=2
+
+Processing k=4
+
+Processing k=4
+[CONFIG] experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k4/subqubo_config_k4.resolved.json
+[CONFIG] experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k4/subqubo_config_k4.resolved.json
+experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k4/subqubo_config_k4.resolved.json
+experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k4/subqubo_config_k4.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k4/subqubo_config_k4.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n256_seed42_Advantage2_system4 k=4
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k4/subqubo_config_k4.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n256_seed42_Advantage2_system4 k=4
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed42_Advantage2_system4 k=4
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed42_Advantage2_system4 k=4
+
+Processing k=8
+
+Processing k=8
+[CONFIG] experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k8/subqubo_config_k8.resolved.json
+[CONFIG] experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k8/subqubo_config_k8.resolved.json
+experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k8/subqubo_config_k8.resolved.json
+experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k8/subqubo_config_k8.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k8/subqubo_config_k8.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k8/subqubo_config_k8.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n256_seed42_Advantage2_system4 k=8
+[RUN] Building sub-QUBOs for  posiform_n256_seed42_Advantage2_system4 k=8
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed42_Advantage2_system4 k=8
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed42_Advantage2_system4 k=8
+
+Processing k=12
+
+Processing k=12
+[CONFIG] experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k12/subqubo_config_k12.resolved.json
+[CONFIG] experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k12/subqubo_config_k12.resolved.json
+experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k12/subqubo_config_k12.resolved.json
+experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k12/subqubo_config_k12.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k12/subqubo_config_k12.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k12/subqubo_config_k12.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n256_seed42_Advantage2_system4 k=12
+[RUN] Building sub-QUBOs for  posiform_n256_seed42_Advantage2_system4 k=12
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed42_Advantage2_system4 k=12
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed42_Advantage2_system4 k=12
+
+Processing k=16
+
+Processing k=16
+[CONFIG] experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k16/subqubo_config_k16.resolved.json
+[CONFIG] experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k16/subqubo_config_k16.resolved.json
+experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k16/subqubo_config_k16.resolved.json
+experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k16/subqubo_config_k16.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k16/subqubo_config_k16.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k16/subqubo_config_k16.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n256_seed42_Advantage2_system4 k=16
+[RUN] Building sub-QUBOs for  posiform_n256_seed42_Advantage2_system4 k=16
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed42_Advantage2_system4 k=16
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed42_Advantage2_system4 k=16
+
+Processing k=20
+
+Processing k=20
+[CONFIG] experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k20/subqubo_config_k20.resolved.json
+[CONFIG] experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k20/subqubo_config_k20.resolved.json
+experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k20/subqubo_config_k20.resolved.json
+experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k20/subqubo_config_k20.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k20/subqubo_config_k20.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k20/subqubo_config_k20.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n256_seed42_Advantage2_system4 k=20
+[RUN] Building sub-QUBOs for  posiform_n256_seed42_Advantage2_system4 k=20
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed42_Advantage2_system4 k=20
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed42_Advantage2_system4 k=20
+
+============================================================
+Experiment: posiform_n256_seed43
+Directory: experiments/posiform_n256_seed43
+============================================================
+
+============================================================
+Experiment: posiform_n256_seed43
+Directory: experiments/posiform_n256_seed43
+============================================================
+
+Processing k=2
+
+Processing k=2
+[CONFIG] experiments/posiform_n256_seed43/subqubo/k2/subqubo_config_k2.resolved.json
+[CONFIG] experiments/posiform_n256_seed43/subqubo/k2/subqubo_config_k2.resolved.json
+experiments/posiform_n256_seed43/subqubo/k2/subqubo_config_k2.resolved.json
+experiments/posiform_n256_seed43/subqubo/k2/subqubo_config_k2.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed43/subqubo/k2/subqubo_config_k2.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed43/subqubo/k2/subqubo_config_k2.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n256_seed43 k=2
+[RUN] Building sub-QUBOs for  posiform_n256_seed43 k=2
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed43 k=2
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed43 k=2
+
+Processing k=4
+
+Processing k=4
+[CONFIG] experiments/posiform_n256_seed43/subqubo/k4/subqubo_config_k4.resolved.json
+[CONFIG] experiments/posiform_n256_seed43/subqubo/k4/subqubo_config_k4.resolved.json
+experiments/posiform_n256_seed43/subqubo/k4/subqubo_config_k4.resolved.json
+experiments/posiform_n256_seed43/subqubo/k4/subqubo_config_k4.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed43/subqubo/k4/subqubo_config_k4.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed43/subqubo/k4/subqubo_config_k4.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n256_seed43 k=4
+[RUN] Building sub-QUBOs for  posiform_n256_seed43 k=4
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed43 k=4
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed43 k=4
+
+Processing k=8
+
+Processing k=8
+[CONFIG] experiments/posiform_n256_seed43/subqubo/k8/subqubo_config_k8.resolved.json
+[CONFIG] experiments/posiform_n256_seed43/subqubo/k8/subqubo_config_k8.resolved.json
+experiments/posiform_n256_seed43/subqubo/k8/subqubo_config_k8.resolved.json
+experiments/posiform_n256_seed43/subqubo/k8/subqubo_config_k8.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed43/subqubo/k8/subqubo_config_k8.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed43/subqubo/k8/subqubo_config_k8.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n256_seed43 k=8
+[RUN] Building sub-QUBOs for  posiform_n256_seed43 k=8
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed43 k=8
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed43 k=8
+
+Processing k=12
+
+Processing k=12
+[CONFIG] experiments/posiform_n256_seed43/subqubo/k12/subqubo_config_k12.resolved.json
+[CONFIG] experiments/posiform_n256_seed43/subqubo/k12/subqubo_config_k12.resolved.json
+experiments/posiform_n256_seed43/subqubo/k12/subqubo_config_k12.resolved.json
+experiments/posiform_n256_seed43/subqubo/k12/subqubo_config_k12.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed43/subqubo/k12/subqubo_config_k12.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n256_seed43 k=12
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed43/subqubo/k12/subqubo_config_k12.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n256_seed43 k=12
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed43 k=12
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed43 k=12
+
+Processing k=16
+
+Processing k=16
+[CONFIG] experiments/posiform_n256_seed43/subqubo/k16/subqubo_config_k16.resolved.json
+[CONFIG] experiments/posiform_n256_seed43/subqubo/k16/subqubo_config_k16.resolved.json
+experiments/posiform_n256_seed43/subqubo/k16/subqubo_config_k16.resolved.json
+experiments/posiform_n256_seed43/subqubo/k16/subqubo_config_k16.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed43/subqubo/k16/subqubo_config_k16.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed43/subqubo/k16/subqubo_config_k16.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n256_seed43 k=16
+[RUN] Building sub-QUBOs for  posiform_n256_seed43 k=16
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed43 k=16
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed43 k=16
+
+Processing k=20
+
+Processing k=20
+[CONFIG] experiments/posiform_n256_seed43/subqubo/k20/subqubo_config_k20.resolved.json
+[CONFIG] experiments/posiform_n256_seed43/subqubo/k20/subqubo_config_k20.resolved.json
+experiments/posiform_n256_seed43/subqubo/k20/subqubo_config_k20.resolved.json
+experiments/posiform_n256_seed43/subqubo/k20/subqubo_config_k20.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed43/subqubo/k20/subqubo_config_k20.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n256_seed43 k=20
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed43/subqubo/k20/subqubo_config_k20.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n256_seed43 k=20
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed43 k=20
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed43 k=20
+
+============================================================
+Sub-QUBO construction and D-Wave solution completed.
+Debug log: logs/03_build_and_solve_debug.log
+============================================================
+
+============================================================
+Sub-QUBO construction and D-Wave solution completed.
+Debug log: logs/03_build_and_solve_debug.log
+============================================================
+]633;D;0]633;D;0]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;EnvSingleStart;0;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;EnvSingleStart;0;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;EnvSingleEnd;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;EnvSingleEnd;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;E;git add .;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44]633;C]633;E;git add .;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44]633;C
