@@ -110,3 +110,221 @@ def encode_mapping(mapping: dict) -> list[dict]:
         {'source': json_ready(source), 'target': json_ready(target)}
         for source, target in mapping.items()
     ]
+
+
+def balanced_clusters(
+    clusters: list[list[int]],
+    n: int,
+) -> list[list[int]]:
+    """Balance GMC clusters while preserving surplus blocks when possible.
+
+    The number of clusters is preserved. The base target size is ``n // k``,
+    where ``k`` is the number of clusters. If ``n`` is not divisible by ``k``,
+    the full remainder is assigned to the originally largest cluster. In case
+    of a tie, the cluster with the lowest index receives the remainder.
+
+    Each original cluster initially retains as many variables as allowed by
+    its target size. Its surplus variables are stored as one overflow block,
+    preserving the association between overflow index and source cluster.
+
+    Complete overflow blocks are reassigned first. At each iteration, the
+    longest block that fits entirely into an incomplete destination cluster is
+    selected. Exact fits are preferred; otherwise, the destination with the
+    smallest sufficient remaining capacity is selected. Remaining ties are
+    resolved using the lowest cluster index.
+
+    When no complete overflow block fits, residual variables are distributed
+    continuously by scanning overflow blocks in source-cluster index order and
+    filling destination clusters in destination-index order.
+
+    Logical variable identifiers are preserved. Therefore, physical qubits can
+    subsequently be recovered through the existing global logical-to-physical
+    mapping.
+
+    Parameters
+    ----------
+    clusters
+        GMC partition containing global logical variable indices.
+    n
+        Number of variables in the global QUBO. The clusters must form a
+        disjoint partition of ``0, ..., n - 1``.
+
+    Returns
+    -------
+    list[list[int]]
+        Balanced clusters containing the original logical variable indices.
+
+    Raises
+    ------
+    ValueError
+        If the arguments are invalid or the clusters are not a partition of
+        ``0, ..., n - 1``.
+    RuntimeError
+        If an internal inconsistency occurs during redistribution.
+    """
+    if n <= 0:
+        raise ValueError("n must be positive.")
+
+    if not clusters:
+        raise ValueError("At least one cluster is required.")
+
+    number_of_clusters = len(clusters)
+
+    if number_of_clusters > n:
+        raise ValueError(
+            "The number of clusters cannot exceed the number of QUBO variables."
+        )
+
+    variables = [
+        int(variable)
+        for cluster in clusters
+        for variable in cluster
+    ]
+    expected_variables = list(range(n))
+
+    if sorted(variables) != expected_variables:
+        raise ValueError(
+            "The input clusters must form a disjoint partition of the logical "
+            "variables 0, ..., n - 1."
+        )
+
+    # max() returns the first maximum encountered, so equal maximum sizes are
+    # resolved in favour of the cluster with the lowest index.
+    largest_cluster_index = max(
+        range(number_of_clusters),
+        key=lambda cluster_index: len(clusters[cluster_index]),
+    )
+
+    base_size, remainder = divmod(n, number_of_clusters)
+    target_sizes = [base_size] * number_of_clusters
+    target_sizes[largest_cluster_index] += remainder
+
+    balanced: list[list[int]] = []
+    overflow: list[list[int]] = []
+
+    # Preserve as much of each original cluster as its target size permits.
+    # overflow[i] remains associated with original cluster i.
+    for cluster_index, cluster in enumerate(clusters):
+        cluster_variables = [int(variable) for variable in cluster]
+        target_size = target_sizes[cluster_index]
+        balanced.append(cluster_variables[:target_size])
+        overflow.append(cluster_variables[target_size:])
+
+    # Phase 1: repeatedly move the longest complete overflow block that fits.
+    while True:
+        fitting_candidates = []
+
+        for source_index, overflow_block in enumerate(overflow):
+            if not overflow_block:
+                continue
+
+            valid_destinations = []
+
+            for destination_index in range(number_of_clusters):
+                if destination_index == source_index:
+                    continue
+
+                destination_capacity = (
+                    target_sizes[destination_index]
+                    - len(balanced[destination_index])
+                )
+
+                if destination_capacity >= len(overflow_block):
+                    valid_destinations.append(destination_index)
+
+            if valid_destinations:
+                fitting_candidates.append(
+                    (
+                        len(overflow_block),
+                        source_index,
+                        valid_destinations,
+                    )
+                )
+
+        if not fitting_candidates:
+            break
+
+        # Longest block first; for equal lengths, lowest source index first.
+        fitting_candidates.sort(
+            key=lambda candidate: (-candidate[0], candidate[1])
+        )
+
+        block_size, source_index, valid_destinations = fitting_candidates[0]
+
+        # Exact fit first, then smallest sufficient residual capacity, then
+        # lowest destination index.
+        destination_index = min(
+            valid_destinations,
+            key=lambda index: (
+                target_sizes[index]
+                - len(balanced[index])
+                - block_size,
+                index,
+            ),
+        )
+
+        balanced[destination_index].extend(overflow[source_index])
+        overflow[source_index] = []
+
+    # Phase 2: split residual blocks only when no complete block fits.
+    destination_index = 0
+
+    for source_index in range(number_of_clusters):
+        while overflow[source_index]:
+            while destination_index < number_of_clusters:
+                destination_capacity = (
+                    target_sizes[destination_index]
+                    - len(balanced[destination_index])
+                )
+
+                if destination_capacity > 0:
+                    break
+
+                destination_index += 1
+
+            if destination_index >= number_of_clusters:
+                raise RuntimeError(
+                    "Internal balancing error: no destination capacity remains "
+                    "for overflow variables."
+                )
+
+            destination_capacity = (
+                target_sizes[destination_index]
+                - len(balanced[destination_index])
+            )
+            number_to_move = min(
+                destination_capacity,
+                len(overflow[source_index]),
+            )
+
+            balanced[destination_index].extend(
+                overflow[source_index][:number_to_move]
+            )
+            del overflow[source_index][:number_to_move]
+
+    if any(overflow_block for overflow_block in overflow):
+        raise RuntimeError(
+            "Internal balancing error: some overflow variables were not reassigned."
+        )
+
+    resulting_sizes = [len(cluster) for cluster in balanced]
+
+    if resulting_sizes != target_sizes:
+        raise RuntimeError(
+            "Internal balancing error: resulting cluster sizes "
+            f"{resulting_sizes} differ from target sizes {target_sizes}."
+        )
+
+    resulting_variables = [
+        variable
+        for cluster in balanced
+        for variable in cluster
+    ]
+
+    if sorted(resulting_variables) != expected_variables:
+        raise RuntimeError(
+            "Internal balancing error: variables were lost, duplicated or "
+            "modified during redistribution."
+        )
+
+    return balanced

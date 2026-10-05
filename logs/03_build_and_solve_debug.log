@@ -864,4 +864,1040 @@ Debug log: logs/03_build_and_solve_debug.log
 Sub-QUBO construction and D-Wave solution completed.
 Debug log: logs/03_build_and_solve_debug.log
 ============================================================
-]633;D;0]633;D;0]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;EnvSingleStart;0;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;EnvSingleStart;0;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;EnvSingleEnd;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;EnvSingleEnd;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;E;git add .;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44]633;C]633;E;git add .;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44]633;C
+]633;D;0]633;D;0]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;EnvSingleStart;0;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;EnvSingleStart;0;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;EnvSingleEnd;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;EnvSingleEnd;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;E;git add .;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44]633;C]633;E;git add .;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44]633;C]633;D;0]633;D;0]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;EnvSingleStart;0;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;EnvSingleStart;0;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;EnvSingleEnd;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;EnvSingleEnd;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;E;git commit -m "Update";33bef28e-e3f8-41a4-9c77-b94d7b0b0a44]633;C]633;E;git commit -m "Update";33bef28e-e3f8-41a4-9c77-b94d7b0b0a44]633;C[main 85232fa] Update
+ Committer: Mattia Tiso <matti.atiso@MacBookPro.homenet.telecomitalia.it>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 125 files changed, 87582 insertions(+), 38724 deletions(-)
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/dwave/k12/dwave_config_k12.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/dwave/k12/dwave_results.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/dwave/k12/dwave_solutions.npz
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/dwave/k16/dwave_config_k16.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/dwave/k16/dwave_results.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/dwave/k16/dwave_solutions.npz
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/dwave/k20/dwave_config_k20.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/dwave/k20/dwave_results.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/dwave/k20/dwave_solutions.npz
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k12/decomposition.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k12/subqubo_config_k12.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k12/subqubo_config_k12.resolved.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k12/subqubos.npz
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k16/decomposition.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k16/subqubo_config_k16.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k16/subqubo_config_k16.resolved.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k16/subqubos.npz
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k20/decomposition.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k20/subqubo_config_k20.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k20/subqubo_config_k20.resolved.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k20/subqubos.npz
+ create mode 100644 experiments/posiform_n256_seed42/dwave/k12/dwave_config_k12.json
+ create mode 100644 experiments/posiform_n256_seed42/dwave/k12/dwave_results.json
+ create mode 100644 experiments/posiform_n256_seed42/dwave/k12/dwave_solutions.npz
+ create mode 100644 experiments/posiform_n256_seed42/dwave/k16/dwave_config_k16.json
+ create mode 100644 experiments/posiform_n256_seed42/dwave/k16/dwave_results.json
+ create mode 100644 experiments/posiform_n256_seed42/dwave/k16/dwave_solutions.npz
+ create mode 100644 experiments/posiform_n256_seed42/dwave/k20/dwave_config_k20.json
+ create mode 100644 experiments/posiform_n256_seed42/dwave/k20/dwave_results.json
+ create mode 100644 experiments/posiform_n256_seed42/dwave/k20/dwave_solutions.npz
+ create mode 100644 experiments/posiform_n256_seed42/subqubo/k12/decomposition.json
+ create mode 100644 experiments/posiform_n256_seed42/subqubo/k12/subqubo_config_k12.json
+ create mode 100644 experiments/posiform_n256_seed42/subqubo/k12/subqubo_config_k12.resolved.json
+ create mode 100644 experiments/posiform_n256_seed42/subqubo/k12/subqubos.npz
+ create mode 100644 experiments/posiform_n256_seed42/subqubo/k16/decomposition.json
+ create mode 100644 experiments/posiform_n256_seed42/subqubo/k16/subqubo_config_k16.json
+ create mode 100644 experiments/posiform_n256_seed42/subqubo/k16/subqubo_config_k16.resolved.json
+ create mode 100644 experiments/posiform_n256_seed42/subqubo/k16/subqubos.npz
+ create mode 100644 experiments/posiform_n256_seed42/subqubo/k20/decomposition.json
+ create mode 100644 experiments/posiform_n256_seed42/subqubo/k20/subqubo_config_k20.json
+ create mode 100644 experiments/posiform_n256_seed42/subqubo/k20/subqubo_config_k20.resolved.json
+ create mode 100644 experiments/posiform_n256_seed42/subqubo/k20/subqubos.npz
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/dwave/k12/dwave_config_k12.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/dwave/k12/dwave_results.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/dwave/k12/dwave_solutions.npz
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/dwave/k16/dwave_config_k16.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/dwave/k16/dwave_results.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/dwave/k16/dwave_solutions.npz
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/dwave/k20/dwave_config_k20.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/dwave/k20/dwave_results.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/dwave/k20/dwave_solutions.npz
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k12/decomposition.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k12/subqubo_config_k12.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k12/subqubo_config_k12.resolved.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k12/subqubos.npz
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k16/decomposition.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k16/subqubo_config_k16.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k16/subqubo_config_k16.resolved.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k16/subqubos.npz
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k20/decomposition.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k20/subqubo_config_k20.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k20/subqubo_config_k20.resolved.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k20/subqubos.npz
+ create mode 100644 experiments/posiform_n256_seed43/dwave/k12/dwave_config_k12.json
+ create mode 100644 experiments/posiform_n256_seed43/dwave/k12/dwave_results.json
+ create mode 100644 experiments/posiform_n256_seed43/dwave/k12/dwave_solutions.npz
+ create mode 100644 experiments/posiform_n256_seed43/dwave/k16/dwave_config_k16.json
+ create mode 100644 experiments/posiform_n256_seed43/dwave/k16/dwave_results.json
+ create mode 100644 experiments/posiform_n256_seed43/dwave/k16/dwave_solutions.npz
+ create mode 100644 experiments/posiform_n256_seed43/dwave/k20/dwave_config_k20.json
+ create mode 100644 experiments/posiform_n256_seed43/dwave/k20/dwave_results.json
+ create mode 100644 experiments/posiform_n256_seed43/dwave/k20/dwave_solutions.npz
+ create mode 100644 experiments/posiform_n256_seed43/subqubo/k12/decomposition.json
+ create mode 100644 experiments/posiform_n256_seed43/subqubo/k12/subqubo_config_k12.json
+ create mode 100644 experiments/posiform_n256_seed43/subqubo/k12/subqubo_config_k12.resolved.json
+ create mode 100644 experiments/posiform_n256_seed43/subqubo/k12/subqubos.npz
+ create mode 100644 experiments/posiform_n256_seed43/subqubo/k16/decomposition.json
+ create mode 100644 experiments/posiform_n256_seed43/subqubo/k16/subqubo_config_k16.json
+ create mode 100644 experiments/posiform_n256_seed43/subqubo/k16/subqubo_config_k16.resolved.json
+ create mode 100644 experiments/posiform_n256_seed43/subqubo/k16/subqubos.npz
+ create mode 100644 experiments/posiform_n256_seed43/subqubo/k20/decomposition.json
+ create mode 100644 experiments/posiform_n256_seed43/subqubo/k20/subqubo_config_k20.json
+ create mode 100644 experiments/posiform_n256_seed43/subqubo/k20/subqubo_config_k20.resolved.json
+ create mode 100644 experiments/posiform_n256_seed43/subqubo/k20/subqubos.npz
+ create mode 100644 logs/posiform_n128_seed42_Advantage2_system4_dwave_k12.log
+ create mode 100644 logs/posiform_n128_seed42_Advantage2_system4_dwave_k16.log
+ create mode 100644 logs/posiform_n128_seed42_Advantage2_system4_dwave_k20.log
+ create mode 100644 logs/posiform_n128_seed42_Advantage2_system4_subqubo_k12.log
+ create mode 100644 logs/posiform_n128_seed42_Advantage2_system4_subqubo_k16.log
+ create mode 100644 logs/posiform_n128_seed42_Advantage2_system4_subqubo_k20.log
+ create mode 100644 logs/posiform_n256_seed42_Advantage2_system4_dwave_k12.log
+ create mode 100644 logs/posiform_n256_seed42_Advantage2_system4_dwave_k16.log
+ create mode 100644 logs/posiform_n256_seed42_Advantage2_system4_dwave_k20.log
+ create mode 100644 logs/posiform_n256_seed42_Advantage2_system4_subqubo_k12.log
+ create mode 100644 logs/posiform_n256_seed42_Advantage2_system4_subqubo_k16.log
+ create mode 100644 logs/posiform_n256_seed42_Advantage2_system4_subqubo_k20.log
+ create mode 100644 logs/posiform_n256_seed42_dwave_k12.log
+ create mode 100644 logs/posiform_n256_seed42_dwave_k16.log
+ create mode 100644 logs/posiform_n256_seed42_dwave_k20.log
+ create mode 100644 logs/posiform_n256_seed42_subqubo_k12.log
+ create mode 100644 logs/posiform_n256_seed42_subqubo_k16.log
+ create mode 100644 logs/posiform_n256_seed42_subqubo_k20.log
+ create mode 100644 logs/posiform_n256_seed43_dwave_k12.log
+ create mode 100644 logs/posiform_n256_seed43_dwave_k16.log
+ create mode 100644 logs/posiform_n256_seed43_dwave_k20.log
+ create mode 100644 logs/posiform_n256_seed43_subqubo_k12.log
+ create mode 100644 logs/posiform_n256_seed43_subqubo_k16.log
+ create mode 100644 logs/posiform_n256_seed43_subqubo_k20.log
+[main 85232fa] Update
+ Committer: Mattia Tiso <matti.atiso@MacBookPro.homenet.telecomitalia.it>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 125 files changed, 87582 insertions(+), 38724 deletions(-)
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/dwave/k12/dwave_config_k12.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/dwave/k12/dwave_results.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/dwave/k12/dwave_solutions.npz
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/dwave/k16/dwave_config_k16.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/dwave/k16/dwave_results.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/dwave/k16/dwave_solutions.npz
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/dwave/k20/dwave_config_k20.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/dwave/k20/dwave_results.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/dwave/k20/dwave_solutions.npz
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k12/decomposition.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k12/subqubo_config_k12.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k12/subqubo_config_k12.resolved.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k12/subqubos.npz
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k16/decomposition.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k16/subqubo_config_k16.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k16/subqubo_config_k16.resolved.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k16/subqubos.npz
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k20/decomposition.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k20/subqubo_config_k20.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k20/subqubo_config_k20.resolved.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k20/subqubos.npz
+ create mode 100644 experiments/posiform_n256_seed42/dwave/k12/dwave_config_k12.json
+ create mode 100644 experiments/posiform_n256_seed42/dwave/k12/dwave_results.json
+ create mode 100644 experiments/posiform_n256_seed42/dwave/k12/dwave_solutions.npz
+ create mode 100644 experiments/posiform_n256_seed42/dwave/k16/dwave_config_k16.json
+ create mode 100644 experiments/posiform_n256_seed42/dwave/k16/dwave_results.json
+ create mode 100644 experiments/posiform_n256_seed42/dwave/k16/dwave_solutions.npz
+ create mode 100644 experiments/posiform_n256_seed42/dwave/k20/dwave_config_k20.json
+ create mode 100644 experiments/posiform_n256_seed42/dwave/k20/dwave_results.json
+ create mode 100644 experiments/posiform_n256_seed42/dwave/k20/dwave_solutions.npz
+ create mode 100644 experiments/posiform_n256_seed42/subqubo/k12/decomposition.json
+ create mode 100644 experiments/posiform_n256_seed42/subqubo/k12/subqubo_config_k12.json
+ create mode 100644 experiments/posiform_n256_seed42/subqubo/k12/subqubo_config_k12.resolved.json
+ create mode 100644 experiments/posiform_n256_seed42/subqubo/k12/subqubos.npz
+ create mode 100644 experiments/posiform_n256_seed42/subqubo/k16/decomposition.json
+ create mode 100644 experiments/posiform_n256_seed42/subqubo/k16/subqubo_config_k16.json
+ create mode 100644 experiments/posiform_n256_seed42/subqubo/k16/subqubo_config_k16.resolved.json
+ create mode 100644 experiments/posiform_n256_seed42/subqubo/k16/subqubos.npz
+ create mode 100644 experiments/posiform_n256_seed42/subqubo/k20/decomposition.json
+ create mode 100644 experiments/posiform_n256_seed42/subqubo/k20/subqubo_config_k20.json
+ create mode 100644 experiments/posiform_n256_seed42/subqubo/k20/subqubo_config_k20.resolved.json
+ create mode 100644 experiments/posiform_n256_seed42/subqubo/k20/subqubos.npz
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/dwave/k12/dwave_config_k12.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/dwave/k12/dwave_results.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/dwave/k12/dwave_solutions.npz
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/dwave/k16/dwave_config_k16.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/dwave/k16/dwave_results.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/dwave/k16/dwave_solutions.npz
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/dwave/k20/dwave_config_k20.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/dwave/k20/dwave_results.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/dwave/k20/dwave_solutions.npz
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k12/decomposition.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k12/subqubo_config_k12.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k12/subqubo_config_k12.resolved.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k12/subqubos.npz
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k16/decomposition.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k16/subqubo_config_k16.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k16/subqubo_config_k16.resolved.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k16/subqubos.npz
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k20/decomposition.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k20/subqubo_config_k20.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k20/subqubo_config_k20.resolved.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k20/subqubos.npz
+ create mode 100644 experiments/posiform_n256_seed43/dwave/k12/dwave_config_k12.json
+ create mode 100644 experiments/posiform_n256_seed43/dwave/k12/dwave_results.json
+ create mode 100644 experiments/posiform_n256_seed43/dwave/k12/dwave_solutions.npz
+ create mode 100644 experiments/posiform_n256_seed43/dwave/k16/dwave_config_k16.json
+ create mode 100644 experiments/posiform_n256_seed43/dwave/k16/dwave_results.json
+ create mode 100644 experiments/posiform_n256_seed43/dwave/k16/dwave_solutions.npz
+ create mode 100644 experiments/posiform_n256_seed43/dwave/k20/dwave_config_k20.json
+ create mode 100644 experiments/posiform_n256_seed43/dwave/k20/dwave_results.json
+ create mode 100644 experiments/posiform_n256_seed43/dwave/k20/dwave_solutions.npz
+ create mode 100644 experiments/posiform_n256_seed43/subqubo/k12/decomposition.json
+ create mode 100644 experiments/posiform_n256_seed43/subqubo/k12/subqubo_config_k12.json
+ create mode 100644 experiments/posiform_n256_seed43/subqubo/k12/subqubo_config_k12.resolved.json
+ create mode 100644 experiments/posiform_n256_seed43/subqubo/k12/subqubos.npz
+ create mode 100644 experiments/posiform_n256_seed43/subqubo/k16/decomposition.json
+ create mode 100644 experiments/posiform_n256_seed43/subqubo/k16/subqubo_config_k16.json
+ create mode 100644 experiments/posiform_n256_seed43/subqubo/k16/subqubo_config_k16.resolved.json
+ create mode 100644 experiments/posiform_n256_seed43/subqubo/k16/subqubos.npz
+ create mode 100644 experiments/posiform_n256_seed43/subqubo/k20/decomposition.json
+ create mode 100644 experiments/posiform_n256_seed43/subqubo/k20/subqubo_config_k20.json
+ create mode 100644 experiments/posiform_n256_seed43/subqubo/k20/subqubo_config_k20.resolved.json
+ create mode 100644 experiments/posiform_n256_seed43/subqubo/k20/subqubos.npz
+ create mode 100644 logs/posiform_n128_seed42_Advantage2_system4_dwave_k12.log
+ create mode 100644 logs/posiform_n128_seed42_Advantage2_system4_dwave_k16.log
+ create mode 100644 logs/posiform_n128_seed42_Advantage2_system4_dwave_k20.log
+ create mode 100644 logs/posiform_n128_seed42_Advantage2_system4_subqubo_k12.log
+ create mode 100644 logs/posiform_n128_seed42_Advantage2_system4_subqubo_k16.log
+ create mode 100644 logs/posiform_n128_seed42_Advantage2_system4_subqubo_k20.log
+ create mode 100644 logs/posiform_n256_seed42_Advantage2_system4_dwave_k12.log
+ create mode 100644 logs/posiform_n256_seed42_Advantage2_system4_dwave_k16.log
+ create mode 100644 logs/posiform_n256_seed42_Advantage2_system4_dwave_k20.log
+ create mode 100644 logs/posiform_n256_seed42_Advantage2_system4_subqubo_k12.log
+ create mode 100644 logs/posiform_n256_seed42_Advantage2_system4_subqubo_k16.log
+ create mode 100644 logs/posiform_n256_seed42_Advantage2_system4_subqubo_k20.log
+ create mode 100644 logs/posiform_n256_seed42_dwave_k12.log
+ create mode 100644 logs/posiform_n256_seed42_dwave_k16.log
+ create mode 100644 logs/posiform_n256_seed42_dwave_k20.log
+ create mode 100644 logs/posiform_n256_seed42_subqubo_k12.log
+ create mode 100644 logs/posiform_n256_seed42_subqubo_k16.log
+ create mode 100644 logs/posiform_n256_seed42_subqubo_k20.log
+ create mode 100644 logs/posiform_n256_seed43_dwave_k12.log
+ create mode 100644 logs/posiform_n256_seed43_dwave_k16.log
+ create mode 100644 logs/posiform_n256_seed43_dwave_k20.log
+ create mode 100644 logs/posiform_n256_seed43_subqubo_k12.log
+ create mode 100644 logs/posiform_n256_seed43_subqubo_k16.log
+ create mode 100644 logs/posiform_n256_seed43_subqubo_k20.log
+]633;D;0]633;D;0]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;EnvSingleStart;0;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;EnvSingleStart;0;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;EnvSingleEnd;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;EnvSingleEnd;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;E;git push;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44]633;C]633;E;git push;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44]633;CTo https://github.com/MattiaTiso/gmc_subqubo_project_config.git
+   2373d13..85232fa  main -> main
+To https://github.com/MattiaTiso/gmc_subqubo_project_config.git
+   2373d13..85232fa  main -> main
+]633;D;0]633;D;0]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;EnvSingleStart;0;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;EnvSingleEnd;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;EnvSingleStart;0;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;EnvSingleEnd;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;Found 4 experiment directories.
+
+============================================================
+Experiment: posiform_n128_seed42_Advantage2_system4
+Directory: experiments/posiform_n128_seed42_Advantage2_system4
+============================================================
+
+Processing k=2
+[CONFIG] experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k2/subqubo_config_k2.resolved.json
+experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k2/subqubo_config_k2.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k2/subqubo_config_k2.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n128_seed42_Advantage2_system4 k=2
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n128_seed42_Advantage2_system4 k=2
+
+Processing k=4
+[CONFIG] experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k4/subqubo_config_k4.resolved.json
+experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k4/subqubo_config_k4.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k4/subqubo_config_k4.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n128_seed42_Advantage2_system4 k=4
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n128_seed42_Advantage2_system4 k=4
+
+Processing k=8
+[CONFIG] experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k8/subqubo_config_k8.resolved.json
+experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k8/subqubo_config_k8.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k8/subqubo_config_k8.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n128_seed42_Advantage2_system4 k=8
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n128_seed42_Advantage2_system4 k=8
+
+Processing k=12
+[CONFIG] experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k12/subqubo_config_k12.resolved.json
+experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k12/subqubo_config_k12.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k12/subqubo_config_k12.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n128_seed42_Advantage2_system4 k=12
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n128_seed42_Advantage2_system4 k=12
+
+Processing k=16
+[CONFIG] experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k16/subqubo_config_k16.resolved.json
+experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k16/subqubo_config_k16.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k16/subqubo_config_k16.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n128_seed42_Advantage2_system4 k=16
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n128_seed42_Advantage2_system4 k=16
+
+Processing k=20
+[CONFIG] experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k20/subqubo_config_k20.resolved.json
+experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k20/subqubo_config_k20.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k20/subqubo_config_k20.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n128_seed42_Advantage2_system4 k=20
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n128_seed42_Advantage2_system4 k=20
+
+============================================================
+Experiment: posiform_n256_seed42
+Directory: experiments/posiform_n256_seed42
+============================================================
+
+Processing k=2
+[CONFIG] experiments/posiform_n256_seed42/subqubo/k2/subqubo_config_k2.resolved.json
+experiments/posiform_n256_seed42/subqubo/k2/subqubo_config_k2.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed42/subqubo/k2/subqubo_config_k2.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n256_seed42 k=2
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed42 k=2
+
+Processing k=4
+[CONFIG] experiments/posiform_n256_seed42/subqubo/k4/subqubo_config_k4.resolved.json
+experiments/posiform_n256_seed42/subqubo/k4/subqubo_config_k4.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed42/subqubo/k4/subqubo_config_k4.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n256_seed42 k=4
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed42 k=4
+
+Processing k=8
+[CONFIG] experiments/posiform_n256_seed42/subqubo/k8/subqubo_config_k8.resolved.json
+experiments/posiform_n256_seed42/subqubo/k8/subqubo_config_k8.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed42/subqubo/k8/subqubo_config_k8.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n256_seed42 k=8
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed42 k=8
+
+Processing k=12
+[CONFIG] experiments/posiform_n256_seed42/subqubo/k12/subqubo_config_k12.resolved.json
+experiments/posiform_n256_seed42/subqubo/k12/subqubo_config_k12.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed42/subqubo/k12/subqubo_config_k12.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n256_seed42 k=12
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed42 k=12
+
+Processing k=16
+[CONFIG] experiments/posiform_n256_seed42/subqubo/k16/subqubo_config_k16.resolved.json
+experiments/posiform_n256_seed42/subqubo/k16/subqubo_config_k16.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed42/subqubo/k16/subqubo_config_k16.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n256_seed42 k=16
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed42 k=16
+
+Processing k=20
+[CONFIG] experiments/posiform_n256_seed42/subqubo/k20/subqubo_config_k20.resolved.json
+experiments/posiform_n256_seed42/subqubo/k20/subqubo_config_k20.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed42/subqubo/k20/subqubo_config_k20.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n256_seed42 k=20
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed42 k=20
+
+============================================================
+Experiment: posiform_n256_seed42_Advantage2_system4
+Directory: experiments/posiform_n256_seed42_Advantage2_system4
+============================================================
+
+Processing k=2
+[CONFIG] experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k2/subqubo_config_k2.resolved.json
+experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k2/subqubo_config_k2.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k2/subqubo_config_k2.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n256_seed42_Advantage2_system4 k=2
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed42_Advantage2_system4 k=2
+
+Processing k=4
+[CONFIG] experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k4/subqubo_config_k4.resolved.json
+experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k4/subqubo_config_k4.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k4/subqubo_config_k4.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n256_seed42_Advantage2_system4 k=4
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed42_Advantage2_system4 k=4
+
+Processing k=8
+[CONFIG] experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k8/subqubo_config_k8.resolved.json
+experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k8/subqubo_config_k8.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k8/subqubo_config_k8.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n256_seed42_Advantage2_system4 k=8
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed42_Advantage2_system4 k=8
+
+Processing k=12
+[CONFIG] experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k12/subqubo_config_k12.resolved.json
+experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k12/subqubo_config_k12.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k12/subqubo_config_k12.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n256_seed42_Advantage2_system4 k=12
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed42_Advantage2_system4 k=12
+
+Processing k=16
+[CONFIG] experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k16/subqubo_config_k16.resolved.json
+experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k16/subqubo_config_k16.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k16/subqubo_config_k16.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n256_seed42_Advantage2_system4 k=16
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed42_Advantage2_system4 k=16
+
+Processing k=20
+[CONFIG] experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k20/subqubo_config_k20.resolved.json
+experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k20/subqubo_config_k20.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k20/subqubo_config_k20.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n256_seed42_Advantage2_system4 k=20
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed42_Advantage2_system4 k=20
+
+============================================================
+Experiment: posiform_n256_seed43
+Directory: experiments/posiform_n256_seed43
+============================================================
+
+Processing k=2
+[CONFIG] experiments/posiform_n256_seed43/subqubo/k2/subqubo_config_k2.resolved.json
+experiments/posiform_n256_seed43/subqubo/k2/subqubo_config_k2.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed43/subqubo/k2/subqubo_config_k2.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n256_seed43 k=2
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed43 k=2
+
+Processing k=4
+[CONFIG] experiments/posiform_n256_seed43/subqubo/k4/subqubo_config_k4.resolved.json
+experiments/posiform_n256_seed43/subqubo/k4/subqubo_config_k4.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed43/subqubo/k4/subqubo_config_k4.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n256_seed43 k=4
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed43 k=4
+
+Processing k=8
+[CONFIG] experiments/posiform_n256_seed43/subqubo/k8/subqubo_config_k8.resolved.json
+experiments/posiform_n256_seed43/subqubo/k8/subqubo_config_k8.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed43/subqubo/k8/subqubo_config_k8.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n256_seed43 k=8
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed43 k=8
+
+Processing k=12
+[CONFIG] experiments/posiform_n256_seed43/subqubo/k12/subqubo_config_k12.resolved.json
+experiments/posiform_n256_seed43/subqubo/k12/subqubo_config_k12.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed43/subqubo/k12/subqubo_config_k12.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n256_seed43 k=12
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed43 k=12
+
+Processing k=16
+[CONFIG] experiments/posiform_n256_seed43/subqubo/k16/subqubo_config_k16.resolved.json
+experiments/posiform_n256_seed43/subqubo/k16/subqubo_config_k16.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed43/subqubo/k16/subqubo_config_k16.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n256_seed43 k=16
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed43 k=16
+
+Processing k=20
+[CONFIG] experiments/posiform_n256_seed43/subqubo/k20/subqubo_config_k20.resolved.json
+experiments/posiform_n256_seed43/subqubo/k20/subqubo_config_k20.resolved.json
+Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/experiments/posiform_n256_seed43/subqubo/k20/subqubo_config_k20.resolved.json
+[RUN] Building sub-QUBOs for  posiform_n256_seed43 k=20
+[RUN] Solving sub-QUBOs on D-Wave for  posiform_n256_seed43 k=20
+
+============================================================
+Sub-QUBO construction and D-Wave solution completed.
+Debug log: logs/03_build_and_solve_debug.log
+============================================================
+]633;D;0]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;EnvSingleStart;0;08701e1d-658d-423a-bf8d-159ee7fccb6d;]633;EnvSingleEnd;08701e1d-658d-423a-bf8d-159ee7fccb6d;]633;E;git pull experiments;08701e1d-658d-423a-bf8d-159ee7fccb6d]633;Cfatal: 'experiments' does not appear to be a git repository
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+
+============================================================
+[ERROR] 03_build_and_solve_subqubos.sh failed
+Exit code: 1
+Line: 
+Command: 
+Log file: logs/03_build_and_solve_debug.log
+============================================================
+]633;E;git add experiments_bal;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44]633;C]633;E;git add experiments_bal;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44]633;C]633;D;0]633;D;0]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;EnvSingleStart;0;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;EnvSingleStart;0;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;EnvSingleEnd;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;EnvSingleEnd;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;E;git commit -m "Balanced cluster experiments";33bef28e-e3f8-41a4-9c77-b94d7b0b0a44]633;C]633;E;git commit -m "Balanced cluster experiments";33bef28e-e3f8-41a4-9c77-b94d7b0b0a44]633;C[main 2ac75c0] Balanced cluster experiments
+ Committer: Mattia Tiso <matti.atiso@MacBookPro.homenet.telecomitalia.it>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 263 files changed, 310289 insertions(+)
+ create mode 100644 experiments_bal/.DS_Store
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/dwave/k12/dwave_config_k12.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/dwave/k12/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/dwave/k12/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/dwave/k16/dwave_config_k16.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/dwave/k16/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/dwave/k16/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/dwave/k2/dwave_config_k2.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/dwave/k2/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/dwave/k2/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/dwave/k20/dwave_config_k20.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/dwave/k20/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/dwave/k20/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/dwave/k4/dwave_config_k4.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/dwave/k4/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/dwave/k4/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/dwave/k8/dwave_config_k8.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/dwave/k8/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/dwave/k8/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/gmc/k12/clusters.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/gmc/k12/gmc_config_k12.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/gmc/k12/gmc_config_k12.resolved.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/gmc/k16/clusters.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/gmc/k16/gmc_config_k16.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/gmc/k16/gmc_config_k16.resolved.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/gmc/k2/clusters.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/gmc/k2/gmc_config_k2.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/gmc/k2/gmc_config_k2.resolved.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/gmc/k20/clusters.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/gmc/k20/gmc_config_k20.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/gmc/k20/gmc_config_k20.resolved.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/gmc/k4/clusters.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/gmc/k4/gmc_config_k4.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/gmc/k4/gmc_config_k4.resolved.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/gmc/k8/clusters.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/gmc/k8/gmc_config_k8.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/gmc/k8/gmc_config_k8.resolved.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/qubo/gmc_input.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/qubo/gmc_input.npz
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/qubo/instance.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/qubo/instance_arrays.npz
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/qubo/qubo_config.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/qubo/qubo_config.resolved.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k12/decomposition.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k12/subqubo_config_k12.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k12/subqubo_config_k12.resolved.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k12/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k16/decomposition.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k16/subqubo_config_k16.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k16/subqubo_config_k16.resolved.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k16/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k2/decomposition.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k2/subqubo_config_k2.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k2/subqubo_config_k2.resolved.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k2/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k20/decomposition.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k20/subqubo_config_k20.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k20/subqubo_config_k20.resolved.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k20/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k4/decomposition.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k4/subqubo_config_k4.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k4/subqubo_config_k4.resolved.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k4/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k8/decomposition.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k8/subqubo_config_k8.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k8/subqubo_config_k8.resolved.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k8/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42/dwave/k12/dwave_config_k12.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/dwave/k12/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/dwave/k12/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42/dwave/k16/dwave_config_k16.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/dwave/k16/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/dwave/k16/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42/dwave/k2/dwave_config_k2.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/dwave/k2/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/dwave/k2/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42/dwave/k20/dwave_config_k20.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/dwave/k20/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/dwave/k20/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42/dwave/k4/dwave_config_k4.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/dwave/k4/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/dwave/k4/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42/dwave/k8/dwave_config_k8.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/dwave/k8/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/dwave/k8/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42/gmc/k12/clusters.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/gmc/k12/gmc_config_k12.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/gmc/k12/gmc_config_k12.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/gmc/k16/clusters.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/gmc/k16/gmc_config_k16.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/gmc/k16/gmc_config_k16.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/gmc/k2/clusters.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/gmc/k2/gmc_config_k2.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/gmc/k2/gmc_config_k2.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/gmc/k20/clusters.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/gmc/k20/gmc_config_k20.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/gmc/k20/gmc_config_k20.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/gmc/k4/clusters.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/gmc/k4/gmc_config_k4.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/gmc/k4/gmc_config_k4.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/gmc/k8/clusters.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/gmc/k8/gmc_config_k8.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/gmc/k8/gmc_config_k8.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/qubo/gmc_input.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/qubo/gmc_input.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42/qubo/instance.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/qubo/instance_arrays.npz
+ create mode 100755 experiments_bal/posiform_n256_seed42/qubo/qubo_config.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k12/decomposition.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k12/subqubo_config_k12.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k12/subqubo_config_k12.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k12/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k16/decomposition.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k16/subqubo_config_k16.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k16/subqubo_config_k16.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k16/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k2/decomposition.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k2/subqubo_config_k2.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k2/subqubo_config_k2.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k2/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k20/decomposition.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k20/subqubo_config_k20.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k20/subqubo_config_k20.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k20/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k4/decomposition.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k4/subqubo_config_k4.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k4/subqubo_config_k4.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k4/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k8/decomposition.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k8/subqubo_config_k8.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k8/subqubo_config_k8.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k8/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/dwave/k12/dwave_config_k12.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/dwave/k12/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/dwave/k12/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/dwave/k16/dwave_config_k16.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/dwave/k16/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/dwave/k16/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/dwave/k2/dwave_config_k2.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/dwave/k2/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/dwave/k2/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/dwave/k20/dwave_config_k20.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/dwave/k20/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/dwave/k20/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/dwave/k4/dwave_config_k4.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/dwave/k4/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/dwave/k4/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/dwave/k8/dwave_config_k8.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/dwave/k8/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/dwave/k8/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/gmc/k12/clusters.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/gmc/k12/gmc_config_k12.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/gmc/k12/gmc_config_k12.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/gmc/k16/clusters.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/gmc/k16/gmc_config_k16.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/gmc/k16/gmc_config_k16.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/gmc/k2/clusters.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/gmc/k2/gmc_config_k2.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/gmc/k2/gmc_config_k2.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/gmc/k20/clusters.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/gmc/k20/gmc_config_k20.json
+ create mode 100644 experiments_bal/posiform_n25[main 2ac75c0] Balanced cluster experiments
+ Committer: Mattia Tiso <matti.atiso@MacBookPro.homenet.telecomitalia.it>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 263 files changed, 310289 insertions(+)
+ create mode 100644 experiments_bal/.DS_Store
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/dwave/k12/dwave_config_k12.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/dwave/k12/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/dwave/k12/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/dwave/k16/dwave_config_k16.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/dwave/k16/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/dwave/k16/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/dwave/k2/dwave_config_k2.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/dwave/k2/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/dwave/k2/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/dwave/k20/dwave_config_k20.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/dwave/k20/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/dwave/k20/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/dwave/k4/dwave_config_k4.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/dwave/k4/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/dwave/k4/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/dwave/k8/dwave_config_k8.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/dwave/k8/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/dwave/k8/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/gmc/k12/clusters.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/gmc/k12/gmc_config_k12.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/gmc/k12/gmc_config_k12.resolved.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/gmc/k16/clusters.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/gmc/k16/gmc_config_k16.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/gmc/k16/gmc_config_k16.resolved.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/gmc/k2/clusters.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/gmc/k2/gmc_config_k2.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/gmc/k2/gmc_config_k2.resolved.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/gmc/k20/clusters.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/gmc/k20/gmc_config_k20.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/gmc/k20/gmc_config_k20.resolved.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/gmc/k4/clusters.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/gmc/k4/gmc_config_k4.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/gmc/k4/gmc_config_k4.resolved.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/gmc/k8/clusters.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/gmc/k8/gmc_config_k8.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/gmc/k8/gmc_config_k8.resolved.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/qubo/gmc_input.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/qubo/gmc_input.npz
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/qubo/instance.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/qubo/instance_arrays.npz
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/qubo/qubo_config.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/qubo/qubo_config.resolved.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k12/decomposition.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k12/subqubo_config_k12.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k12/subqubo_config_k12.resolved.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k12/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k16/decomposition.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k16/subqubo_config_k16.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k16/subqubo_config_k16.resolved.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k16/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k2/decomposition.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k2/subqubo_config_k2.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k2/subqubo_config_k2.resolved.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k2/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k20/decomposition.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k20/subqubo_config_k20.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k20/subqubo_config_k20.resolved.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k20/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k4/decomposition.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k4/subqubo_config_k4.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k4/subqubo_config_k4.resolved.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k4/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k8/decomposition.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k8/subqubo_config_k8.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k8/subqubo_config_k8.resolved.json
+ create mode 100644 experiments_bal/posiform_n128_seed42_Advantage2_system4/subqubo/k8/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42/dwave/k12/dwave_config_k12.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/dwave/k12/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/dwave/k12/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42/dwave/k16/dwave_config_k16.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/dwave/k16/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/dwave/k16/dwave_solutions.npz
+ create mode 100644 experiments6_seed42_Advantage2_system4/gmc/k20/gmc_config_k20.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/gmc/k4/clusters.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/gmc/k4/gmc_config_k4.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/gmc/k4/gmc_config_k4.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/gmc/k8/clusters.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/gmc/k8/gmc_config_k8.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/gmc/k8/gmc_config_k8.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/qubo/gmc_input.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/qubo/gmc_input.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/qubo/instance.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/qubo/instance_arrays.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/qubo/qubo_config.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/qubo/qubo_config.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k12/decomposition.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k12/subqubo_config_k12.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k12/subqubo_config_k12.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k12/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k16/decomposition.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k16/subqubo_config_k16.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k16/subqubo_config_k16.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k16/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k2/decomposition.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k2/subqubo_config_k2.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k2/subqubo_config_k2.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k2/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k20/decomposition.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k20/subqubo_config_k20.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k20/subqubo_config_k20.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k20/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k4/decomposition.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k4/subqubo_config_k4.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k4/subqubo_config_k4.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k4/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k8/decomposition.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k8/subqubo_config_k8.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k8/subqubo_config_k8.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k8/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n256_seed43/dwave/k12/dwave_config_k12.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/dwave/k12/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/dwave/k12/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n256_seed43/dwave/k16/dwave_config_k16.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/dwave/k16/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/dwave/k16/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n256_seed43/dwave/k2/dwave_config_k2.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/dwave/k2/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/dwave/k2/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n256_seed43/dwave/k20/dwave_config_k20.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/dwave/k20/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/dwave/k20/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n256_seed43/dwave/k4/dwave_config_k4.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/dwave/k4/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/dwave/k4/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n256_seed43/dwave/k8/dwave_config_k8.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/dwave/k8/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/dwave/k8/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n256_seed43/gmc/k12/clusters.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/gmc/k12/gmc_config_k12.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/gmc/k12/gmc_config_k12.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/gmc/k16/clusters.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/gmc/k16/gmc_config_k16.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/gmc/k16/gmc_config_k16.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/gmc/k2/clusters.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/gmc/k2/gmc_config_k2.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/gmc/k2/gmc_config_k2.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/gmc/k20/clusters.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/gmc/k20/gmc_config_k20.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/gmc/k20/gmc_config_k20.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/gmc/k4/clusters.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/gmc/k4/gmc_config_k4.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/gmc/k4/gmc_config_k4.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/gmc/k8/clusters.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/gmc/k8/gmc_config_k8.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/gmc/k8/gmc_config_k8.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/qubo/gmc_input.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/qubo/gmc_input.npz
+ create mode 100644 experiments_bal/posiform_n256_seed43/qubo/instance.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/qubo/instance_arrays.npz
+ create mode 100644 experiments_bal/posiform_n256_seed43/qubo/qubo_config.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k12/decomposition.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k12/subqubo_config_k12.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k12/subqubo_config_k12.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k12/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k16/decomposition.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k16/subqubo_config_k16.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k16/subqubo_config_k16.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k16/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k2/decomposition.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k2/subqubo_config_k2.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k2/subqubo_config_k2.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k2/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k20/decomposition.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k20/subqubo_config_k20.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k20/subqubo_config_k20.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k20/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k4/decomposition.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k4/subqubo_config_k4.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k4/subqubo_config_k4.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k4/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k8/decomposition.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k8/subqubo_config_k8.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k8/subqubo_config_k8.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k8/subqubos.npz
+_bal/posiform_n256_seed42/dwave/k2/dwave_config_k2.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/dwave/k2/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/dwave/k2/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42/dwave/k20/dwave_config_k20.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/dwave/k20/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/dwave/k20/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42/dwave/k4/dwave_config_k4.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/dwave/k4/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/dwave/k4/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42/dwave/k8/dwave_config_k8.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/dwave/k8/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/dwave/k8/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42/gmc/k12/clusters.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/gmc/k12/gmc_config_k12.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/gmc/k12/gmc_config_k12.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/gmc/k16/clusters.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/gmc/k16/gmc_config_k16.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/gmc/k16/gmc_config_k16.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/gmc/k2/clusters.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/gmc/k2/gmc_config_k2.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/gmc/k2/gmc_config_k2.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/gmc/k20/clusters.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/gmc/k20/gmc_config_k20.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/gmc/k20/gmc_config_k20.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/gmc/k4/clusters.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/gmc/k4/gmc_config_k4.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/gmc/k4/gmc_config_k4.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/gmc/k8/clusters.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/gmc/k8/gmc_config_k8.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/gmc/k8/gmc_config_k8.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/qubo/gmc_input.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/qubo/gmc_input.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42/qubo/instance.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/qubo/instance_arrays.npz
+ create mode 100755 experiments_bal/posiform_n256_seed42/qubo/qubo_config.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k12/decomposition.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k12/subqubo_config_k12.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k12/subqubo_config_k12.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k12/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k16/decomposition.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k16/subqubo_config_k16.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k16/subqubo_config_k16.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k16/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k2/decomposition.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k2/subqubo_config_k2.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k2/subqubo_config_k2.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k2/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k20/decomposition.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k20/subqubo_config_k20.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k20/subqubo_config_k20.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k20/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k4/decomposition.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k4/subqubo_config_k4.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k4/subqubo_config_k4.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k4/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k8/decomposition.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k8/subqubo_config_k8.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k8/subqubo_config_k8.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42/subqubo/k8/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/dwave/k12/dwave_config_k12.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/dwave/k12/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/dwave/k12/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/dwave/k16/dwave_config_k16.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/dwave/k16/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/dwave/k16/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/dwave/k2/dwave_config_k2.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/dwave/k2/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/dwave/k2/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/dwave/k20/dwave_config_k20.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/dwave/k20/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/dwave/k20/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/dwave/k4/dwave_config_k4.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/dwave/k4/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/dwave/k4/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/dwave/k8/dwave_config_k8.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/dwave/k8/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/dwave/k8/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/gmc/k12/clusters.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/gmc/k12/gmc_config_k12.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/gmc/k12/gmc_config_k12.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/gmc/k16/clusters.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/gmc/k16/gmc_config_k16.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/gmc/k16/gmc_config_k16.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/gmc/k2/clusters.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/gmc/k2/gmc_config_k2.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/gmc/k2/gmc_config_k2.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/gmc/k20/clusters.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/gmc/k20/gmc_config_k20.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/gmc/k20/gmc_config_k20.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/gmc/k4/clusters.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/gmc/k4/gmc_config_k4.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/gmc/k4/gmc_config_k4.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/gmc/k8/clusters.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/gmc/k8/gmc_config_k8.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/gmc/k8/gmc_config_k8.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/qubo/gmc_input.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/qubo/gmc_input.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/qubo/instance.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/qubo/instance_arrays.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/qubo/qubo_config.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/qubo/qubo_config.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k12/decomposition.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k12/subqubo_config_k12.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k12/subqubo_config_k12.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k12/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k16/decomposition.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k16/subqubo_config_k16.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k16/subqubo_config_k16.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k16/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k2/decomposition.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k2/subqubo_config_k2.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k2/subqubo_config_k2.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k2/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k20/decomposition.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k20/subqubo_config_k20.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k20/subqubo_config_k20.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k20/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k4/decomposition.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k4/subqubo_config_k4.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k4/subqubo_config_k4.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k4/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k8/decomposition.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k8/subqubo_config_k8.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k8/subqubo_config_k8.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed42_Advantage2_system4/subqubo/k8/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n256_seed43/dwave/k12/dwave_config_k12.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/dwave/k12/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/dwave/k12/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n256_seed43/dwave/k16/dwave_config_k16.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/dwave/k16/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/dwave/k16/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n256_seed43/dwave/k2/dwave_config_k2.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/dwave/k2/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/dwave/k2/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n256_seed43/dwave/k20/dwave_config_k20.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/dwave/k20/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/dwave/k20/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n256_seed43/dwave/k4/dwave_config_k4.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/dwave/k4/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/dwave/k4/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n256_seed43/dwave/k8/dwave_config_k8.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/dwave/k8/dwave_results.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/dwave/k8/dwave_solutions.npz
+ create mode 100644 experiments_bal/posiform_n256_seed43/gmc/k12/clusters.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/gmc/k12/gmc_config_k12.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/gmc/k12/gmc_config_k12.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/gmc/k16/clusters.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/gmc/k16/gmc_config_k16.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/gmc/k16/gmc_config_k16.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/gmc/k2/clusters.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/gmc/k2/gmc_config_k2.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/gmc/k2/gmc_config_k2.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/gmc/k20/clusters.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/gmc/k20/gmc_config_k20.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/gmc/k20/gmc_config_k20.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/gmc/k4/clusters.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/gmc/k4/gmc_config_k4.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/gmc/k4/gmc_config_k4.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/gmc/k8/clusters.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/gmc/k8/gmc_config_k8.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/gmc/k8/gmc_config_k8.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/qubo/gmc_input.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/qubo/gmc_input.npz
+ create mode 100644 experiments_bal/posiform_n256_seed43/qubo/instance.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/qubo/instance_arrays.npz
+ create mode 100644 experiments_bal/posiform_n256_seed43/qubo/qubo_config.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k12/decomposition.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k12/subqubo_config_k12.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k12/subqubo_config_k12.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k12/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k16/decomposition.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k16/subqubo_config_k16.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k16/subqubo_config_k16.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k16/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k2/decomposition.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k2/subqubo_config_k2.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k2/subqubo_config_k2.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k2/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k20/decomposition.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k20/subqubo_config_k20.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k20/subqubo_config_k20.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k20/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k4/decomposition.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k4/subqubo_config_k4.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k4/subqubo_config_k4.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k4/subqubos.npz
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k8/decomposition.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k8/subqubo_config_k8.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k8/subqubo_config_k8.resolved.json
+ create mode 100644 experiments_bal/posiform_n256_seed43/subqubo/k8/subqubos.npz
+]633;D;0]633;D;0]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;EnvSingleStart;0;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;EnvSingleStart;0;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;EnvSingleEnd;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;EnvSingleEnd;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;E;git push;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44]633;C]633;E;git push;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44]633;CTo https://github.com/MattiaTiso/gmc_subqubo_project_config.git
+   85232fa..2ac75c0  main -> main
+To https://github.com/MattiaTiso/gmc_subqubo_project_config.git
+   85232fa..2ac75c0  main -> main
+]633;D;0]633;D;0]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;EnvSingleStart;0;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;EnvSingleStart;0;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;EnvSingleEnd;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;EnvSingleEnd;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;E;git pull;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44]633;C]633;E;git pull;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44]633;CAlready up to date.
+Already up to date.
+]633;D;0]633;D;0]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;EnvSingleStart;0;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;EnvSingleEnd;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;EnvSingleStart;0;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;EnvSingleEnd;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44;]633;E;git add io_utils.py build_subqubos_local.py;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44]633;C]633;E;git add io_utils.py build_subqubos_local.py;33bef28e-e3f8-41a4-9c77-b94d7b0b0a44]633;Cfatal: pathspec 'io_utils.py' did not match any files
+fatal: pathspec 'io_utils.py' did not match any files
+
+============================================================
+[ERROR] 03_build_and_solve_subqubos.sh failed
+Exit code: 128
+
+Line: 
+============================================================
+[ERROR] 03_build_and_solve_subqubos.sh failed
+Exit code: 128
+Command: 
+Log file: logs/03_build_and_solve_debug.log
+============================================================
+Line: 
+Command: 
+Log file: logs/03_build_and_solve_debug.log
+============================================================
