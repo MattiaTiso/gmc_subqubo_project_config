@@ -11,9 +11,22 @@
     "directory": "experiments/posiform_n256_seed42/gmc/k8",
     "clusters_file": "clusters.json"
   },
-  "output": {
+  "subqubo_output": {
     "directory": "experiments/posiform_n256_seed42/subqubo/k8",
     "metadata_file": "decomposition.json",
     "arrays_file": "subqubos.npz"
+  },
+  "dwave": {
+    "sampling_parameters": {
+      "num_reads": 1000,
+      "annealing_time": 20,
+      "answer_mode": "histogram",
+      "auto_scale": true
+    }
+  },
+  "dwave_output": {
+    "directory": "experiments/posiform_n256_seed42/dwave/k8",
+    "metadata_file": "dwave_results.json",
+    "arrays_file": "dwave_solutions.npz"
   }
 }
