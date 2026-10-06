@@ -26,7 +26,7 @@ mkdir -p logs/jobs_outerr
 # USER PARAMETERS
 # ============================================================
 
-K_VALUES=(2 4 8 12 16 20)
+K_VALUES=(2 4 8 16 32 64 128)
 
 DENSE_EIGEN_THRESHOLD=16
 
@@ -37,7 +37,7 @@ K_NN=5
 MAX_ITER=50
 LAM_INIT=1.0
 LAM_FACTOR=2.0
-TOL=1e-18
+TOL=1e-15
 
 PYTHON_BIN="${PYTHON_BIN:-python}"
 
