@@ -27,7 +27,7 @@ if cluster_data['matrix_sha256']!=instance['matrix_sha256'] or cluster_data['ini
     raise RuntimeError('Cluster result belongs to another Q or x0')
 clusters=validate_clusters(cluster_data['clusters'],len(Q))
 bal_clusters=balanced_clusters(clusters, len(Q))
-subs=build_all_subqubos(Q,bal_clusters,x0,instance['offset'])
+subs=build_all_subqubos(Q,clusters,x0,instance['offset'])
 payload={'initial_solution':x0}
 metadata=[]
 for sub in subs:

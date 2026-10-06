@@ -21,15 +21,15 @@ mkdir -p logs
 # USER PARAMETERS
 # ============================================================
 
-K_VALUES=(2 4 8 12 16 20)
+K_VALUES=(2 4 8 16 32 64 128)
 
 NUM_READS=1000
 ANNEALING_TIME=20
 
 PYTHON_BIN="${PYTHON_BIN:-python}"
 
-OVERWRITE_SUBQUBO="${OVERWRITE_SUBQUBO:-1}"
-OVERWRITE_DWAVE="${OVERWRITE_DWAVE:-1}"
+OVERWRITE_SUBQUBO="${OVERWRITE_SUBQUBO:-0}"
+OVERWRITE_DWAVE="${OVERWRITE_DWAVE:-0}"
 
 
 # ============================================================
