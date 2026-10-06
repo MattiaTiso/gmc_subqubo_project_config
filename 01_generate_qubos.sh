@@ -6,11 +6,11 @@ cd "$PROJECT_ROOT"
 mkdir -p logs experiments
 
 # -------------------- USER PARAMETERS --------------------
-N_VALUES=(128 256)
+N_VALUES=(128 256 512 1024 2048)
 INSTANCE_SEEDS=(42)
 SOLVER="Advantage2_system4"
 INITIAL_SEED_OFFSET=10000
-UNIQUENESS_CHECK_INTERVAL=25
+UNIQUENESS_CHECK_INTERVAL=100
 PYTHON_BIN="${PYTHON_BIN:-python}"
 OVERWRITE="${OVERWRITE:-0}"
 # ---------------------------------------------------------

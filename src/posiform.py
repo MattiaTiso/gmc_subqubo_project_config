@@ -26,7 +26,7 @@ def generate_unique_clauses(
     graph: nx.Graph,
     planted: np.ndarray,
     seed: int,
-    check_interval: int = 25,
+    check_interval: int = 100,
     verbose: bool = True,
 ):
     """Generate non-duplicate planted clauses until the optimum is unique.
