@@ -82,8 +82,6 @@ bash -n 02_run_gmc.sh
 bash -n 03_build_and_solve_subqubos.sh
 ```
 
-If the first script has a different name, replace `01_generate_qubos.sh` accordingly.
-
 ---
 
 ## 3. Expected project structure
