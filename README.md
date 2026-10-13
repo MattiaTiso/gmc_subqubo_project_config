@@ -93,6 +93,8 @@ A typical project layout is:
 ├── configs/
 │   ├── render_config.py
 │   ├── gmc_config.json
+│   ├── qubo_config.json
+│   ├── subqubo_config.json
 │   └── subqubo_config_baseline.json
 ├── experiments/
 │   └── <experiment_id>/
@@ -686,7 +688,7 @@ K_VALUES=(2 4 8)
 Then run:
 
 ```bash
-EXECUTION_MODE=direct bash 02_run_gmc.sh
+EXECUTION_MODE=slurm bash 02_run_gmc.sh
 ```
 
 ### Step 3: build and solve the original SubQUBOs
@@ -808,87 +810,9 @@ The plots will contain one curve per `(n, method)` pair.
 
 ---
 
-## 10. Troubleshooting
 
-### No baseline rows are found
 
-Example error:
-
-```text
-No baseline found for experiment_id='...', k=...
-```
-
-Check the available pairs:
-
-```bash
-python - <<'PY'
-import csv
-
-with open("baseline_tests/EXPERIMENT_ID/baseline_results.csv") as stream:
-    rows = csv.DictReader(stream)
-    print(sorted({
-        (row["experiment_id"], row["k"], row["status"])
-        for row in rows
-    }))
-PY
-```
-
-### The plot script reports missing columns
-
-Re-run `analyze_baseline.py` with the current version. Older summary files may not contain:
-
-```text
-method_energy_gap
-method_normalized_hamming_distance
-method
-```
-
-### Multiple experiments have the same `(n, k, method)`
-
-The plotting script does not silently merge different seeds. Select a coherent experiment set:
-
-```bash
-python plot_quality_metrics.py \
-    --input-csv analysis/quality_summary.csv \
-    --experiment-id posiform_n128_seed42_Advantage2_system4
-```
-
-If averages across seeds are required, add an explicit aggregation step rather than connecting independent experiments as one curve.
-
-### A baseline run fails
-
-Inspect:
-
-```text
-baseline_tests/<experiment_id>/logs/
-```
-
-Useful files include:
-
-```text
-build_subqubo_run_<id>.log
-solve_dwave_run_<id>.log
-```
-
-A failed run remains recorded in `baseline_results.csv` with:
-
-```text
-status=failed
-```
-
-The analysis ignores failed rows.
-
-### Resume an interrupted baseline
-
-`run_baseline.py` skips completed runs when both the CSV success row and archived result exist. To force execution again:
-
-```bash
-python run_baseline.py ... --rerun --overwrite
-```
-
----
-
-## 11. Reproducibility recommendations
+## 10. Reproducibility recommendations
 
 For every reported experiment, preserve:
 
@@ -906,11 +830,9 @@ For every reported experiment, preserve:
 - raw D-Wave result JSON files;
 - the cumulative analysis CSV.
 
-Five random runs are sufficient for an initial comparison, but the percentile is coarse. For more stable percentile estimates, increase the number of baseline runs to at least 20 or 50.
-
 ---
 
-## 12. Main commands reference
+## 11. Main commands reference
 
 Generate Posiform/QUBO instances:
 
@@ -921,7 +843,7 @@ bash 01_generate_qubos.sh
 Run GMC:
 
 ```bash
-EXECUTION_MODE=direct bash 02_run_gmc.sh
+EXECUTION_MODE=slurm bash 02_run_gmc.sh
 ```
 
 Build and solve SubQUBOs:
@@ -947,3 +869,39 @@ Generate plots:
 ```bash
 python plot_quality_metrics.py --help
 ```
+---
+
+## 12. Practical Tip to execute a balanced Test
+
+Here we explain how to get comparable balanced results to the unbalanced ones. Follow these steps:
+
+Firstly, execute an unbalanced test. Name the corrisponding output directory with ```experiments ```. Make another directory named ```experiments_bal ```.
+
+Execute 
+```bash
+bash 02_run_gmc.sh
+```
+and 
+```bash
+bash 03_build_and_solve_subqubos.sh
+```
+
+Copy all files and subdirectories of ```experiments``` in ```experiments_bal ```:
+```bash
+cp -r experiments/* experiments_bal/
+```
+Rename the folder ```experiments ``` with ```experiments_unbal ``` and the ```experiments_bal ``` with ```experiments```
+
+Be sure that  ```OVERWRITE_SUBQUBO```  and ```OVERWRITE_DWAVE``` are set to be ```1```
+
+Go to ```build_subqubos_local.py``` and uncomment the line 
+```bash
+ bal_clusters=balanced_clusters(clusters, len(Q))
+```
+In the next lines of the code, replace any istance of ```clusters ``` with ```bal_clusters```
+
+Execute 
+```bash
+bash 03_build_and_solve_subqubos.sh
+```
+Now, in the ```experiments``` folder we have the balanced results, and in ```experiments_unbal``` the unbalanced ones.
