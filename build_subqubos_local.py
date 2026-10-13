@@ -26,8 +26,8 @@ if matrix_sha256(Q)!=instance['matrix_sha256'] or vector_sha256(x0)!=instance['i
 if cluster_data['matrix_sha256']!=instance['matrix_sha256'] or cluster_data['initial_solution_sha256']!=instance['initial_solution_sha256']: 
     raise RuntimeError('Cluster result belongs to another Q or x0')
 clusters=validate_clusters(cluster_data['clusters'],len(Q))
-#bal_clusters=balanced_clusters(clusters, len(Q))
-subs=build_all_subqubos(Q,clusters,x0,instance['offset'])
+bal_clusters=balanced_clusters(clusters, len(Q))
+subs=build_all_subqubos(Q,bal_clusters,x0,instance['offset'])
 payload={'initial_solution':x0}
 metadata=[]
 for sub in subs:
@@ -38,5 +38,5 @@ for sub in subs:
     payload[vk]=sub['global_variables']
     metadata.append({'cluster_id':cid,'size':len(sub['global_variables']),'offset':sub['offset'],'matrix_key':mk,'variables_key':vk})
 save_npz(output_dir/out['arrays_file'],**payload)
-save_json(output_dir/out['metadata_file'],{'experiment_id':c['experiment']['id'],'matrix_sha256':instance['matrix_sha256'],'initial_solution_sha256':instance['initial_solution_sha256'],'k':len(clusters),'clusters':clusters,'subqubos':metadata,'gmc_metadata':{'feature_view_order':cluster_data.get('feature_view_order'),'feature_view_shapes':cluster_data.get('feature_view_shapes'),'feature_generation_seconds':cluster_data.get('feature_generation_seconds'),'gmc_fit_wall_seconds':cluster_data.get('gmc_fit_wall_seconds'),'gmc_elapsed_seconds':cluster_data.get('gmc_elapsed_seconds'),'model_kwargs':cluster_data.get('model_kwargs')}})
+save_json(output_dir/out['metadata_file'],{'experiment_id':c['experiment']['id'],'matrix_sha256':instance['matrix_sha256'],'initial_solution_sha256':instance['initial_solution_sha256'],'k':len(bal_clusters),'clusters':bal_clusters,'subqubos':metadata,'gmc_metadata':{'feature_view_order':cluster_data.get('feature_view_order'),'feature_view_shapes':cluster_data.get('feature_view_shapes'),'feature_generation_seconds':cluster_data.get('feature_generation_seconds'),'gmc_fit_wall_seconds':cluster_data.get('gmc_fit_wall_seconds'),'gmc_elapsed_seconds':cluster_data.get('gmc_elapsed_seconds'),'model_kwargs':cluster_data.get('model_kwargs')}})
 copy_config(config_path,output_dir,f"subqubo_config_k{len(clusters)}.json")

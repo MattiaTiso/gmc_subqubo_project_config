@@ -4128,23 +4128,23 @@
       2048
     ]
   },
-  "feature_generation_seconds": 0.17536388710141182,
-  "gmc_fit_wall_seconds": 2.026369435712695,
-  "gmc_elapsed_seconds": 1.332933119032532,
+  "feature_generation_seconds": 0.18085769098252058,
+  "gmc_fit_wall_seconds": 0.9219099702313542,
+  "gmc_elapsed_seconds": 0.7516648541204631,
   "eigensolver": "iterative_smallest",
   "eigenvalues": [
-    2.4645004201215e-16,
-    3.349723151511971e-16
+    -1.9372900743658488e-16,
+    3.496452747706347e-16
   ],
   "view_weights": [
-    0.30932724684632257,
-    0.30796114210011966,
-    0.38271161105355783
+    0.3087117617220416,
+    0.3130506854347257,
+    0.3782375528432327
   ],
   "history": [
     {
       "iter": 1,
-      "n_components": 0,
+      "n_components": 1,
       "consecutive_components": 0,
       "lambda": 2.0,
       "weights": [
@@ -4153,68 +4153,23 @@
         0.37476978989603293
       ],
       "eigenvalues": [
-        1.678649964454114e-15,
-        0.007343135592753136
+        -1.528288039553637e-15,
+        0.0073431355927221584
       ]
     },
     {
       "iter": 2,
-      "n_components": 1,
+      "n_components": 2,
       "consecutive_components": 0,
-      "lambda": 4.0,
+      "lambda": 2.0,
       "weights": [
         0.3087117617220416,
         0.3130506854347257,
         0.3782375528432327
       ],
       "eigenvalues": [
-        2.327085663203803e-16,
-        1.4655004881429723e-14
-      ]
-    },
-    {
-      "iter": 3,
-      "n_components": 1,
-      "consecutive_components": 1,
-      "lambda": 8.0,
-      "weights": [
-        0.3089057369662244,
-        0.31096606897418494,
-        0.38012819405959064
-      ],
-      "eigenvalues": [
-        6.24371768255158e-16,
-        3.4599408201868703e-15
-      ]
-    },
-    {
-      "iter": 4,
-      "n_components": 0,
-      "consecutive_components": 0,
-      "lambda": 16.0,
-      "weights": [
-        0.309205406873432,
-        0.30930104366422606,
-        0.38149354946234193
-      ],
-      "eigenvalues": [
-        1.40761823453904e-15,
-        4.041831526058497e-14
-      ]
-    },
-    {
-      "iter": 5,
-      "n_components": 2,
-      "consecutive_components": 0,
-      "lambda": 16.0,
-      "weights": [
-        0.30932724684632257,
-        0.30796114210011966,
-        0.38271161105355783
-      ],
-      "eigenvalues": [
-        2.4645004201215e-16,
-        3.349723151511971e-16
+        -1.9372900743658488e-16,
+        3.496452747706347e-16
       ]
     }
   ],
@@ -4223,7 +4178,7 @@
     "max_iter": 50,
     "lam_init": 1.0,
     "lam_factor": 2.0,
-    "tol": 1e-15,
+    "tol": 1e-12,
     "dtype": "float64",
     "verbose": true,
     "dense_eigen_threshold": 16

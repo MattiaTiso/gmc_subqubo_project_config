@@ -37,7 +37,7 @@ K_NN=5
 MAX_ITER=50
 LAM_INIT=1.0
 LAM_FACTOR=2.0
-TOL=1e-15
+TOL=1e-12
 
 PYTHON_BIN="${PYTHON_BIN:-python}"
 
@@ -47,7 +47,7 @@ PYTHON_BIN="${PYTHON_BIN:-python}"
 EXECUTION_MODE="${EXECUTION_MODE:-slurm}"
 
 # Set OVERWRITE=1 to repeat GMC runs even when clusters.json exists.
-OVERWRITE="${OVERWRITE:-0}"
+OVERWRITE=1 #"${OVERWRITE:-0}"
 
 
 # ============================================================
