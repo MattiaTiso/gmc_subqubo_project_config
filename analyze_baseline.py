@@ -18,8 +18,7 @@ import numpy as np
 
 HAMMING_KEYS = (
     "normalized_hamming_distance_from_planted",
-    "normalized_hamming_distanze_from_planted",
-    "normalized_hamming_distance",
+
 )
 
 DETAIL_FIELDS = [

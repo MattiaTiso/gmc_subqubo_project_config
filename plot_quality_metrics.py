@@ -21,7 +21,7 @@ import csv
 import math
 from collections import defaultdict
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 import matplotlib.pyplot as plt
 
@@ -35,25 +35,25 @@ REQUIRED_ID_COLUMNS = (
 
 METRICS = (
     (
-        "method_quality",
+        ["method_quality", "random_quality_median"],
         "Qualita in funzione di k",
         "Qualita",
         "quality_vs_k.png",
     ),
     (
-        "method_energy_gap",
+        ["method_energy_gap"],
         "Energy gap in funzione di k",
         "Energy gap",
         "energy_gap_vs_k.png",
     ),
     (
-        "method_normalized_hamming_distance",
+        ["method_normalized_hamming_distance"],
         "Distanza di Hamming normalizzata in funzione di k",
         "Distanza di Hamming normalizzata",
         "hamming_distance_vs_k.png",
     ),
     (
-        "improvement_index",
+        ["improvement_index"],
         "Indice di miglioramento in funzione di k",
         "Indice di miglioramento (%)",
         "improvement_index_vs_k.png",
@@ -136,7 +136,11 @@ def read_rows(path: Path) -> list[dict[str, str]]:
             raise ValueError(f"Header mancante nel CSV: {path}")
 
         required = set(REQUIRED_ID_COLUMNS)
-        required.update(metric[0] for metric in METRICS)
+        required.update(
+            metric_name
+            for metric_names, _, _, _ in METRICS
+            for metric_name in metric_names
+        )
         missing = sorted(required.difference(reader.fieldnames))
         if missing:
             raise ValueError(
@@ -194,10 +198,11 @@ def prepare_rows(
             "k": int(finite_float(row["k"], "k", line_number)),
         }
 
-        for metric_name, _, _, _ in METRICS:
-            prepared_row[metric_name] = finite_float(
-                row[metric_name], metric_name, line_number
-            )
+        for metric_names, _, _, _ in METRICS:
+            for metric_name in metric_names:
+                prepared_row[metric_name] = finite_float(
+                    row[metric_name], metric_name, line_number
+                )
 
         prepared.append(prepared_row)
 
@@ -232,7 +237,7 @@ def make_color_map(n_values: list[int]) -> dict[int, Any]:
 
 def plot_metric(
     rows: list[dict[str, Any]],
-    metric_name: str,
+    metric_names: list[str],
     title: str,
     y_label: str,
     output_path: Path,
@@ -247,20 +252,24 @@ def plot_metric(
     colors = make_color_map(sorted({row["n"] for row in rows}))
 
     figure, axis = plt.subplots(figsize=(8.5, 5.5))
+    for metric_name in metric_names:
+        for (n, method), group in sorted(grouped.items()):
+            group.sort(key=lambda row: row["k"])
+            x_values = [row["k"] for row in group]
+            y_values = [row[metric_name] for row in group]
+            if metric_name != metric_names[0]:
+                linestyle = ":"
+            else:
+                linestyle = LINESTYLES[method]
 
-    for (n, method), group in sorted(grouped.items()):
-        group.sort(key=lambda row: row["k"])
-        x_values = [row["k"] for row in group]
-        y_values = [row[metric_name] for row in group]
-
-        axis.plot(
-            x_values,
-            y_values,
-            color=colors[n],
-            linestyle=LINESTYLES[method],
-            marker=MARKERS[method],
-            label=f"n={n}, {method}",
-        )
+            axis.plot(
+                x_values,
+                y_values,
+                color=colors[n],
+                linestyle=linestyle,
+                marker=MARKERS[method],
+                label=f"n={n}, {method} , {metric_name}",
+            )
 
     if add_zero_line:
         axis.axhline(0.0, color="black", linewidth=0.8, linestyle=":")
@@ -298,17 +307,17 @@ def main() -> int:
         set(args.method) if args.method else None,
     )
 
-    for metric_name, title, y_label, default_name in METRICS:
+    for metric_names, title, y_label, default_name in METRICS:
         output_name = Path(default_name).with_suffix(f".{args.format}")
         plot_metric(
             rows=rows,
-            metric_name=metric_name,
+            metric_names=metric_names,
             title=title,
             y_label=y_label,
             output_path=output_dir / output_name,
             dpi=args.dpi,
             show=args.show,
-            add_zero_line=(metric_name == "improvement_index"),
+            add_zero_line=("improvement_index" in metric_names),
         )
         print(f"Creato: {output_dir / output_name}")
 

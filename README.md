@@ -875,7 +875,7 @@ python plot_quality_metrics.py --help
 
 Here we explain how to get comparable balanced results to the unbalanced ones. Follow these steps:
 
-Firstly, execute an unbalanced test. Name the corrisponding output directory with ```experiments ```. Make another directory named ```experiments_bal ```.
+Firstly, execute an unbalanced test. Name the corresponding output directory with ```experiments ```. Make another directory named ```experiments_bal ```.
 
 Execute 
 ```bash

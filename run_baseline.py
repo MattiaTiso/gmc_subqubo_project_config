@@ -386,7 +386,7 @@ def parse_arguments() -> argparse.Namespace:
     parser.add_argument("--experiment-id", required=True, help="Identificatore univoco dell'esperimento")
     parser.add_argument("--num-reads", type=int, required=True, help="Numero di letture D-Wave")
     parser.add_argument("--annealing-time", type=float, required=True, help="Annealing time D-Wave")
-    parser.add_argument("--render-script", type=Path, default=Path("render_config.py"))
+    parser.add_argument("--render-script", type=Path, default=Path("configs/render_config.py"))
     parser.add_argument("--resolved-config", type=Path, default=None, help="Percorso della configurazione renderizzata")
     parser.add_argument("--n", type=int, required=True, help="Numero di variabili QUBO")
     parser.add_argument("--k", type=int, required=True, help="Numero di cluster")

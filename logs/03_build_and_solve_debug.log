@@ -8041,4 +8041,205 @@ Resolved configuration: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4Compu
 Sub-QUBO construction and D-Wave solution completed.
 Debug log: logs/03_build_and_solve_debug.log
 ============================================================
-]633;D;0]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;EnvSingleStart;0;ea163571-348b-42c2-8bac-3220f1f2985f;]633;EnvSingleEnd;ea163571-348b-42c2-8bac-3220f1f2985f;]633;E;git add .;ea163571-348b-42c2-8bac-3220f1f2985f]633;C
+]633;D;0]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;EnvSingleStart;0;ea163571-348b-42c2-8bac-3220f1f2985f;]633;EnvSingleEnd;ea163571-348b-42c2-8bac-3220f1f2985f;]633;E;git add .;ea163571-348b-42c2-8bac-3220f1f2985f]633;C]633;D;0]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;EnvSingleStart;0;ea163571-348b-42c2-8bac-3220f1f2985f;]633;EnvSingleEnd;ea163571-348b-42c2-8bac-3220f1f2985f;]633;E;git commint -m "Update";ea163571-348b-42c2-8bac-3220f1f2985f]633;Cgit: 'commint' is not a git command. See 'git --help'.
+
+The most similar command is
+	commit
+
+============================================================
+[ERROR] 03_build_and_solve_subqubos.sh failed
+Exit code: 1
+Line: 
+Command: 
+Log file: logs/03_build_and_solve_debug.log
+============================================================
+zsh: you have suspended jobs.
+]633;D;1]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;EnvSingleStart;0;ea163571-348b-42c2-8bac-3220f1f2985f;]633;EnvSingleEnd;ea163571-348b-42c2-8bac-3220f1f2985f;]633;E;git commit -m "Update";ea163571-348b-42c2-8bac-3220f1f2985f]633;C[main 656cb66] Update
+ Committer: Mattia Tiso <matti.atiso@MacBookPro.homenet.telecomitalia.it>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 263 files changed, 594321 insertions(+), 2075216 deletions(-)
+ create mode 100644 experiments/posiform_n1024_seed42_Advantage2_system4/dwave/k4/dwave_config_k7.json
+ create mode 100644 experiments/posiform_n1024_seed42_Advantage2_system4/dwave/k8/dwave_config_k186.json
+ create mode 100644 experiments/posiform_n1024_seed42_Advantage2_system4/dwave/k8/dwave_results.json
+ create mode 100644 experiments/posiform_n1024_seed42_Advantage2_system4/dwave/k8/dwave_solutions.npz
+ create mode 100644 experiments/posiform_n1024_seed42_Advantage2_system4/subqubo/k4/subqubo_config_k7.json
+ create mode 100644 experiments/posiform_n1024_seed42_Advantage2_system4/subqubo/k8/decomposition.json
+ create mode 100644 experiments/posiform_n1024_seed42_Advantage2_system4/subqubo/k8/subqubo_config_k186.json
+ create mode 100644 experiments/posiform_n1024_seed42_Advantage2_system4/subqubo/k8/subqubo_config_k8.resolved.json
+ create mode 100644 experiments/posiform_n1024_seed42_Advantage2_system4/subqubo/k8/subqubos.npz
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/dwave/k128/dwave_config_k128.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/dwave/k128/dwave_results.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/dwave/k128/dwave_solutions.npz
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/dwave/k32/dwave_config_k32.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/dwave/k32/dwave_results.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/dwave/k32/dwave_solutions.npz
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/dwave/k4/dwave_config_k10.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/dwave/k64/dwave_config_k64.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/dwave/k64/dwave_results.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/dwave/k64/dwave_solutions.npz
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/dwave/k8/dwave_config_k37.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k128/decomposition.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k128/subqubo_config_k128.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k128/subqubo_config_k128.resolved.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k128/subqubos.npz
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k32/decomposition.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k32/subqubo_config_k32.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k32/subqubo_config_k32.resolved.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k32/subqubos.npz
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k4/subqubo_config_k10.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k64/decomposition.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k64/subqubo_config_k64.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k64/subqubo_config_k64.resolved.json
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k64/subqubos.npz
+ create mode 100644 experiments/posiform_n128_seed42_Advantage2_system4/subqubo/k8/subqubo_config_k37.json
+ create mode 100644 experiments/posiform_n2048_seed42_Advantage2_system4/dwave/k32/dwave_config_k33.json
+ create mode 100644 experiments/posiform_n2048_seed42_Advantage2_system4/dwave/k32/dwave_results.json
+ create mode 100644 experiments/posiform_n2048_seed42_Advantage2_system4/dwave/k32/dwave_solutions.npz
+ create mode 100644 experiments/posiform_n2048_seed42_Advantage2_system4/dwave/k4/dwave_config_k5.json
+ create mode 100644 experiments/posiform_n2048_seed42_Advantage2_system4/dwave/k8/dwave_config_k420.json
+ create mode 100644 experiments/posiform_n2048_seed42_Advantage2_system4/subqubo/k32/decomposition.json
+ create mode 100644 experiments/posiform_n2048_seed42_Advantage2_system4/subqubo/k32/subqubo_config_k32.resolved.json
+ create mode 100644 experiments/posiform_n2048_seed42_Advantage2_system4/subqubo/k32/subqubo_config_k33.json
+ create mode 100644 experiments/posiform_n2048_seed42_Advantage2_system4/subqubo/k32/subqubos.npz
+ create mode 100644 experiments/posiform_n2048_seed42_Advantage2_system4/subqubo/k4/subqubo_config_k5.json
+ create mode 100644 experiments/posiform_n2048_seed42_Advantage2_system4/subqubo/k8/subqubo_config_k420.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/dwave/k128/dwave_config_k128.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/dwave/k128/dwave_results.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/dwave/k128/dwave_solutions.npz
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/dwave/k32/dwave_config_k32.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/dwave/k32/dwave_results.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/dwave/k32/dwave_solutions.npz
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/dwave/k4/dwave_config_k60.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/dwave/k64/dwave_config_k64.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/dwave/k64/dwave_results.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/dwave/k64/dwave_solutions.npz
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/dwave/k8/dwave_config_k42.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k128/decomposition.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k128/subqubo_config_k128.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k128/subqubo_config_k128.resolved.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k128/subqubos.npz
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k32/decomposition.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k32/subqubo_config_k32.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k32/subqubo_config_k32.resolved.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k32/subqubos.npz
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k4/subqubo_config_k60.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k64/decomposition.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k64/subqubo_config_k64.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k64/subqubo_config_k64.resolved.json
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k64/subqubos.npz
+ create mode 100644 experiments/posiform_n256_seed42_Advantage2_system4/subqubo/k8/subqubo_config_k42.json
+ create mode 100644 experiments/posiform_n512_seed42_Advantage2_system4/dwave/k32/dwave_config_k33.json
+ create mode 100644 experiments/posiform_n512_seed42_Advantage2_system4/dwave/k32/dwave_results.json
+ create mode 100644 experiments/posiform_n512_seed42_Advantage2_system4/dwave/k32/dwave_solutions.npz
+ create mode 100644 experiments/posiform_n512_seed42_Advantage2_system4/dwave/k4/dwave_config_k18.json
+ create mode 100644 experiments/posiform_n512_seed42_Advantage2_system4/dwave/k4/dwave_results.json
+ create mode 100644 experiments/posiform_n512_seed42_Advantage2_system4/dwave/k4/dwave_solutions.npz
+ create mode 100644 experiments/posiform_n512_seed42_Advantage2_system4/dwave/k8/dwave_config_k157.json
+ create mode 100644 experiments/posiform_n512_seed42_Advantage2_system4/dwave/k8/dwave_results.json
+ create mode 100644 experiments/posiform_n512_seed42_Advantage2_system4/dwave/k8/dwave_solutions.npz
+ create mode 100644 experiments/posiform_n512_seed42_Advantage2_system4/subqubo/k32/decomposition.json
+ create mode 100644 experiments/posiform_n512_seed42_Advantage2_system4/subqubo/k32/subqubo_config_k32.resolved.json
+ create mode 100644 experiments/posiform_n512_seed42_Advantage2_system4/subqubo/k32/subqubo_config_k33.json
+ create mode 100644 experiments/posiform_n512_seed42_Advantage2_system4/subqubo/k32/subqubos.npz
+ create mode 100644 experiments/posiform_n512_seed42_Advantage2_system4/subqubo/k4/decomposition.json
+ create mode 100644 experiments/posiform_n512_seed42_Advantage2_system4/subqubo/k4/subqubo_config_k18.json
+ create mode 100644 experiments/posiform_n512_seed42_Advantage2_system4/subqubo/k4/subqubo_config_k4.resolved.json
+ create mode 100644 experiments/posiform_n512_seed42_Advantage2_system4/subqubo/k4/subqubos.npz
+ create mode 100644 experiments/posiform_n512_seed42_Advantage2_system4/subqubo/k8/decomposition.json
+ create mode 100644 experiments/posiform_n512_seed42_Advantage2_system4/subqubo/k8/subqubo_config_k157.json
+ create mode 100644 experiments/posiform_n512_seed42_Advantage2_system4/subqubo/k8/subqubo_config_k8.resolved.json
+ create mode 100644 experiments/posiform_n512_seed42_Advantage2_system4/subqubo/k8/subqubos.npz
+ create mode 100644 logs/posiform_n1024_seed42_Advantage2_system4_dwave_k8.log
+ create mode 100644 logs/posiform_n1024_seed42_Advantage2_system4_subqubo_k8.log
+ create mode 100644 logs/posiform_n128_seed42_Advantage2_system4_dwave_k128.log
+ create mode 100644 logs/posiform_n128_seed42_Advantage2_system4_dwave_k32.log
+ create mode 100644 logs/posiform_n128_seed42_Advantage2_system4_dwave_k64.log
+ create mode 100644 logs/posiform_n128_seed42_Advantage2_system4_subqubo_k128.log
+ create mode 100644 logs/posiform_n128_seed42_Advantage2_system4_subqubo_k32.log
+ create mode 100644 logs/posiform_n128_seed42_Advantage2_system4_subqubo_k64.log
+ create mode 100644 logs/posiform_n2048_seed42_Advantage2_system4_dwave_k32.log
+ create mode 100644 logs/posiform_n2048_seed42_Advantage2_system4_subqubo_k32.log
+ create mode 100644 logs/posiform_n256_seed42_Advantage2_system4_dwave_k128.log
+ create mode 100644 logs/posiform_n256_seed42_Advantage2_system4_dwave_k32.log
+ create mode 100644 logs/posiform_n256_seed42_Advantage2_system4_dwave_k64.log
+ create mode 100644 logs/posiform_n256_seed42_Advantage2_system4_subqubo_k128.log
+ create mode 100644 logs/posiform_n256_seed42_Advantage2_system4_subqubo_k32.log
+ create mode 100644 logs/posiform_n256_seed42_Advantage2_system4_subqubo_k64.log
+ create mode 100644 logs/posiform_n512_seed42_Advantage2_system4_dwave_k32.log
+ create mode 100644 logs/posiform_n512_seed42_Advantage2_system4_dwave_k4.log
+ create mode 100644 logs/posiform_n512_seed42_Advantage2_system4_dwave_k8.log
+ create mode 100644 logs/posiform_n512_seed42_Advantage2_system4_subqubo_k32.log
+ create mode 100644 logs/posiform_n512_seed42_Advantage2_system4_subqubo_k4.log
+ create mode 100644 logs/posiform_n512_seed42_Advantage2_system4_subqubo_k8.log
+]633;D;0]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;EnvSingleStart;0;ea163571-348b-42c2-8bac-3220f1f2985f;]633;EnvSingleEnd;ea163571-348b-42c2-8bac-3220f1f2985f;]633;E;git push;ea163571-348b-42c2-8bac-3220f1f2985f]633;CTo https://github.com/MattiaTiso/gmc_subqubo_project_config.git
+   7187b7e..656cb66  main -> main
+]633;D;0]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;EnvSingleStart;0;ea163571-348b-42c2-8bac-3220f1f2985f;]633;EnvSingleEnd;ea163571-348b-42c2-8bac-3220f1f2985f;]633;E;git add README.md;ea163571-348b-42c2-8bac-3220f1f2985f]633;C]633;D;0]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;EnvSingleStart;0;ea163571-348b-42c2-8bac-3220f1f2985f;]633;EnvSingleEnd;ea163571-348b-42c2-8bac-3220f1f2985f;]633;E;git commit -m "Update";ea163571-348b-42c2-8bac-3220f1f2985f]633;C[main c1d7e2f] Update
+ Committer: Mattia Tiso <matti.atiso@MacBookPro.homenet.telecomitalia.it>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 1 file changed, 42 insertions(+), 84 deletions(-)
+]633;D;0]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;EnvSingleStart;0;ea163571-348b-42c2-8bac-3220f1f2985f;]633;EnvSingleEnd;ea163571-348b-42c2-8bac-3220f1f2985f;]633;E;git push;ea163571-348b-42c2-8bac-3220f1f2985f]633;CTo https://github.com/MattiaTiso/gmc_subqubo_project_config.git
+   656cb66..c1d7e2f  main -> main
+]633;D;0]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;EnvSingleStart;0;ea163571-348b-42c2-8bac-3220f1f2985f;]633;EnvSingleEnd;ea163571-348b-42c2-8bac-3220f1f2985f;]633;E;source baseline_job.sh;ea163571-348b-42c2-8bac-3220f1f2985f]633;Cbaseline_job.sh:4: parse error: condition expected: "${EXPERIMENT_ID}"==
+
+============================================================
+[ERROR] 03_build_and_solve_subqubos.sh failed
+Exit code: 126
+Line: 
+Command: 
+Log file: logs/03_build_and_solve_debug.log
+============================================================
+zsh: you have suspended jobs.
+]633;D;1]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;EnvSingleStart;0;ea163571-348b-42c2-8bac-3220f1f2985f;]633;EnvSingleEnd;ea163571-348b-42c2-8bac-3220f1f2985f;]633;E;source baseline_job.sh;ea163571-348b-42c2-8bac-3220f1f2985f]633;CRunning baseline for experiment: posiform_n128_seed42_Advantage2_system4
+Traceback (most recent call last):
+  File "/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/run_baseline.py", line 643, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/run_baseline.py", line 449, in main
+    raise FileNotFoundError(f"render_config.py non trovato: {render_script}")
+FileNotFoundError: render_config.py non trovato: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/render_config.py
+
+============================================================
+[ERROR] 03_build_and_solve_subqubos.sh failed
+Exit code: 1
+Line: 
+Command: 
+Log file: logs/03_build_and_solve_debug.log
+============================================================
+baseline_job.sh:12: you have suspended jobs.
+Traceback (most recent call last):
+  File "/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/run_baseline.py", line 643, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/run_baseline.py", line 449, in main
+    raise FileNotFoundError(f"render_config.py non trovato: {render_script}")
+FileNotFoundError: render_config.py non trovato: /Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/render_config.py
+
+============================================================
+[ERROR] 03_build_and_solve_subqubos.sh failed
+Exit code: 1
+Line: 
+Command: 
+Log file: logs/03_build_and_solve_debug.log
+============================================================
