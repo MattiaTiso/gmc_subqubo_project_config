@@ -261,7 +261,13 @@
       252,
       253,
       254,
-      255,
+      255
+    ],
+    [
+      403,
+      408,
+      413,
+      419,
       256,
       257,
       258,
@@ -514,26 +520,20 @@
       509,
       510,
       511
-    ],
-    [
-      403,
-      408,
-      413,
-      419
     ]
   ],
   "subqubos": [
     {
       "cluster_id": 0,
-      "size": 508,
-      "offset": 2172.0,
+      "size": 256,
+      "offset": 2165.0,
       "matrix_key": "Q_0",
       "variables_key": "variables_0"
     },
     {
       "cluster_id": 1,
-      "size": 4,
-      "offset": 2129.0,
+      "size": 256,
+      "offset": 2120.0,
       "matrix_key": "Q_1",
       "variables_key": "variables_1"
     }
@@ -558,15 +558,15 @@
         512
       ]
     },
-    "feature_generation_seconds": 0.007615968585014343,
-    "gmc_fit_wall_seconds": 1.9080795301124454,
-    "gmc_elapsed_seconds": 1.1558239161968231,
+    "feature_generation_seconds": 0.008155110001098365,
+    "gmc_fit_wall_seconds": 1.7102430270169862,
+    "gmc_elapsed_seconds": 1.0115247420035303,
     "model_kwargs": {
       "k_nn": 5,
       "max_iter": 50,
       "lam_init": 1.0,
       "lam_factor": 2.0,
-      "tol": 1e-15,
+      "tol": 1e-12,
       "dtype": "float64",
       "verbose": true,
       "dense_eigen_threshold": 16
