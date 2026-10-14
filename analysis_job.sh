@@ -3,7 +3,10 @@ SUMMARY="analysis/quality_summary.csv"
 
 for EXPERIMENT_ID in \
     posiform_n128_seed42_Advantage2_system4 \
-    posiform_n256_seed42_Advantage2_system4
+    posiform_n256_seed42_Advantage2_system4 \
+    posiform_n512_seed42_Advantage2_system4 \
+    posiform_n1024_seed42_Advantage2_system4 \
+    posiform_n2048_seed42_Advantage2_system4 
 do
    
 

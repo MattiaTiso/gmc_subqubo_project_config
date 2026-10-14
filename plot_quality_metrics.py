@@ -275,6 +275,7 @@ def plot_metric(
         axis.axhline(0.0, color="black", linewidth=0.8, linestyle=":")
 
     axis.set_title(title)
+    axis.set_xscale("log", base=2)
     axis.set_xlabel("Numero di cluster k")
     axis.set_ylabel(y_label)
     axis.grid(True, alpha=0.3)

@@ -1,11 +1,25 @@
-EXPERIMENT_ID_=("posiform_n128_seed42_Advantage2_system4" "posiform_n256_seed42_Advantage2_system4")
+EXPERIMENT_ID_=("posiform_n512_seed42_Advantage2_system4" 
+"posiform_n1024_seed42_Advantage2_system4"
+"posiform_n2048_seed42_Advantage2_system4"
+#"posiform_n128_seed42_Advantage2_system4"
+#"posiform_n256_seed42_Advantage2_system4"
+)
 
 for EXPERIMENT_ID in "${EXPERIMENT_ID_[@]}"; do
     if [[  "${EXPERIMENT_ID}" == *"n128"* ]]; then
         N=128
     elif [[  "${EXPERIMENT_ID}" == *"n256"* ]]; then
         N=256
+    elif [[  "${EXPERIMENT_ID}" == *"n512"* ]]; then
+        N=512
+    elif [[  "${EXPERIMENT_ID}" == *"n1024"* ]]; then
+        N=1024
+    elif [[  "${EXPERIMENT_ID}" == *"n2048"* ]]; then
+        N=2048
     fi
+    
+
+    
 
     echo "Running baseline for experiment: $EXPERIMENT_ID"
     for K in 2 4 8 16 32 64 128; do
