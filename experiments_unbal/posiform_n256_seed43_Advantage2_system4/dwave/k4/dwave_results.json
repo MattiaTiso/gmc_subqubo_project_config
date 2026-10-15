@@ -1,0 +1,2840 @@
+{
+  "schema_version": 1,
+  "experiment_id": "posiform_n256_seed43_Advantage2_system4",
+  "k": 44,
+  "matrix_sha256": "800f47c1d731c0edd4321e06614fe60650080ba3b9e12f3bd88da66b5ea5c93e",
+  "initial_solution_sha256": "886e05310a33358229797bb26d2ef2b6d6ecdd9403859df0c1ab0fbfc9482238",
+  "solver_name": "Advantage_system4",
+  "graph_id": null,
+  "sampling_parameters": {
+    "num_reads": 100,
+    "annealing_time": 20,
+    "answer_mode": "histogram",
+    "auto_scale": true
+  },
+  "total_client_wall_seconds": 34.741908945987234,
+  "cluster_results": [
+    {
+      "cluster_id": 0,
+      "global_variables": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        37,
+        52,
+        58,
+        62,
+        66,
+        70,
+        74,
+        94,
+        97,
+        156
+      ],
+      "physical_variables": [
+        1298,
+        1313,
+        1327,
+        1342,
+        1357,
+        1372,
+        1537,
+        1597,
+        1612,
+        1627,
+        1642,
+        1657,
+        1672,
+        1747,
+        1762,
+        4416
+      ],
+      "num_variables": 16,
+      "num_quadratic_interactions": 7,
+      "best_local_solution": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "best_energy": 987.0,
+      "best_num_occurrences": 95,
+      "client_wall_seconds": 1.8737254480001866,
+      "timing": {
+        "qpu_sampling_time": 10174.0,
+        "qpu_anneal_time_per_sample": 20.0,
+        "qpu_readout_time_per_sample": 61.16,
+        "qpu_access_time": 25970.76,
+        "qpu_access_overhead_time": 687.24,
+        "qpu_programming_time": 15796.76,
+        "qpu_delay_time_per_sample": 20.58,
+        "total_post_processing_time": 1.0,
+        "post_processing_overhead_time": 1.0
+      },
+      "problem_id": "93093cf8-c06e-4fbe-9b1a-1c1f18b57a37",
+      "samples": [
+        {
+          "physical_sample": {
+            "1298": 0,
+            "1313": 0,
+            "1327": 1,
+            "1342": 1,
+            "1357": 1,
+            "1372": 1,
+            "1537": 0,
+            "1597": 0,
+            "1612": 0,
+            "1627": 1,
+            "1642": 0,
+            "1657": 1,
+            "1672": 1,
+            "1747": 0,
+            "1762": 0,
+            "4416": 0
+          },
+          "energy": 987.0,
+          "num_occurrences": 95
+        },
+        {
+          "physical_sample": {
+            "1298": 0,
+            "1313": 0,
+            "1327": 1,
+            "1342": 1,
+            "1357": 1,
+            "1372": 1,
+            "1537": 0,
+            "1597": 0,
+            "1612": 0,
+            "1627": 1,
+            "1642": 0,
+            "1657": 1,
+            "1672": 1,
+            "1747": 0,
+            "1762": 0,
+            "4416": 1
+          },
+          "energy": 988.0,
+          "num_occurrences": 5
+        }
+      ]
+    },
+    {
+      "cluster_id": 1,
+      "global_variables": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        18,
+        21,
+        25,
+        29,
+        30,
+        33,
+        34,
+        38,
+        42,
+        45,
+        48,
+        53,
+        59,
+        63,
+        67,
+        71,
+        75,
+        79,
+        83,
+        158,
+        163
+      ],
+      "physical_variables": [
+        1299,
+        1314,
+        1328,
+        1343,
+        1358,
+        1373,
+        1388,
+        1403,
+        1418,
+        1433,
+        1448,
+        1463,
+        1478,
+        1493,
+        1507,
+        1508,
+        1522,
+        1523,
+        1538,
+        1553,
+        1568,
+        1583,
+        1598,
+        1613,
+        1628,
+        1643,
+        1658,
+        1673,
+        1687,
+        1702,
+        4418,
+        4433
+      ],
+      "num_variables": 32,
+      "num_quadratic_interactions": 38,
+      "best_local_solution": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "best_energy": 919.0,
+      "best_num_occurrences": 100,
+      "client_wall_seconds": 1.7550332419996266,
+      "timing": {
+        "qpu_sampling_time": 10460.0,
+        "qpu_anneal_time_per_sample": 20.0,
+        "qpu_readout_time_per_sample": 64.02,
+        "qpu_access_time": 26256.76,
+        "qpu_access_overhead_time": 531.24,
+        "qpu_programming_time": 15796.76,
+        "qpu_delay_time_per_sample": 20.58,
+        "total_post_processing_time": 1.0,
+        "post_processing_overhead_time": 1.0
+      },
+      "problem_id": "d43e77dd-dc05-4fd4-97d6-b803be603e96",
+      "samples": [
+        {
+          "physical_sample": {
+            "1299": 1,
+            "1314": 1,
+            "1328": 0,
+            "1343": 1,
+            "1358": 0,
+            "1373": 0,
+            "1388": 0,
+            "1403": 1,
+            "1418": 0,
+            "1433": 0,
+            "1448": 1,
+            "1463": 1,
+            "1478": 1,
+            "1493": 1,
+            "1507": 1,
+            "1508": 1,
+            "1522": 0,
+            "1523": 1,
+            "1538": 0,
+            "1553": 1,
+            "1568": 0,
+            "1583": 0,
+            "1598": 0,
+            "1613": 0,
+            "1628": 0,
+            "1643": 0,
+            "1658": 0,
+            "1673": 1,
+            "1687": 0,
+            "1702": 0,
+            "4418": 1,
+            "4433": 0
+          },
+          "energy": 919.0,
+          "num_occurrences": 100
+        }
+      ]
+    },
+    {
+      "cluster_id": 2,
+      "global_variables": [
+        17,
+        19,
+        22,
+        26
+      ],
+      "physical_variables": [
+        1449,
+        1464,
+        1479,
+        1494
+      ],
+      "num_variables": 4,
+      "num_quadratic_interactions": 2,
+      "best_local_solution": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "best_energy": 1020.0,
+      "best_num_occurrences": 100,
+      "client_wall_seconds": 1.7430361610022373,
+      "timing": {
+        "qpu_sampling_time": 9620.0,
+        "qpu_anneal_time_per_sample": 20.0,
+        "qpu_readout_time_per_sample": 55.62,
+        "qpu_access_time": 25416.36,
+        "qpu_access_overhead_time": 412.64,
+        "qpu_programming_time": 15796.36,
+        "qpu_delay_time_per_sample": 20.58,
+        "total_post_processing_time": 1.0,
+        "post_processing_overhead_time": 1.0
+      },
+      "problem_id": "e601028d-3609-4a6a-aa86-f93089ea9994",
+      "samples": [
+        {
+          "physical_sample": {
+            "1449": 0,
+            "1464": 1,
+            "1479": 0,
+            "1494": 1
+          },
+          "energy": 1020.0,
+          "num_occurrences": 100
+        }
+      ]
+    },
+    {
+      "cluster_id": 3,
+      "global_variables": [
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        147,
+        178
+      ],
+      "physical_variables": [
+        1477,
+        1492,
+        1506,
+        1521,
+        1536,
+        1551,
+        4372,
+        4492
+      ],
+      "num_variables": 8,
+      "num_quadratic_interactions": 3,
+      "best_local_solution": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "best_energy": 1015.0,
+      "best_num_occurrences": 100,
+      "client_wall_seconds": 1.6497752190043684,
+      "timing": {
+        "qpu_sampling_time": 12676.0,
+        "qpu_anneal_time_per_sample": 20.0,
+        "qpu_readout_time_per_sample": 86.18,
+        "qpu_access_time": 28472.36,
+        "qpu_access_overhead_time": 593.64,
+        "qpu_programming_time": 15796.36,
+        "qpu_delay_time_per_sample": 20.58,
+        "total_post_processing_time": 43.0,
+        "post_processing_overhead_time": 43.0
+      },
+      "problem_id": "853642b5-fbd0-4169-8103-e890ac89d9ed",
+      "samples": [
+        {
+          "physical_sample": {
+            "1477": 1,
+            "1492": 0,
+            "1506": 1,
+            "1521": 1,
+            "1536": 1,
+            "1551": 0,
+            "4372": 0,
+            "4492": 0
+          },
+          "energy": 1015.0,
+          "num_occurrences": 100
+        }
+      ]
+    },
+    {
+      "cluster_id": 4,
+      "global_variables": [
+        23,
+        27,
+        31,
+        35,
+        39,
+        43,
+        46,
+        49,
+        54,
+        55,
+        60,
+        61,
+        64,
+        65,
+        68,
+        69,
+        73,
+        77,
+        81,
+        85,
+        89,
+        93,
+        99
+      ],
+      "physical_variables": [
+        1480,
+        1495,
+        1509,
+        1524,
+        1539,
+        1554,
+        1569,
+        1584,
+        1599,
+        1600,
+        1614,
+        1615,
+        1629,
+        1630,
+        1644,
+        1645,
+        1660,
+        1675,
+        1689,
+        1704,
+        1719,
+        1734,
+        1764
+      ],
+      "num_variables": 23,
+      "num_quadratic_interactions": 15,
+      "best_local_solution": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "best_energy": 995.0,
+      "best_num_occurrences": 100,
+      "client_wall_seconds": 1.6935097419991507,
+      "timing": {
+        "qpu_sampling_time": 9902.0,
+        "qpu_anneal_time_per_sample": 20.0,
+        "qpu_readout_time_per_sample": 58.44,
+        "qpu_access_time": 25699.16,
+        "qpu_access_overhead_time": 654.84,
+        "qpu_programming_time": 15797.16,
+        "qpu_delay_time_per_sample": 20.58,
+        "total_post_processing_time": 1.0,
+        "post_processing_overhead_time": 1.0
+      },
+      "problem_id": "1bab82b3-be23-4328-9dd0-c29940597dcc",
+      "samples": [
+        {
+          "physical_sample": {
+            "1480": 0,
+            "1495": 0,
+            "1509": 1,
+            "1524": 0,
+            "1539": 1,
+            "1554": 1,
+            "1569": 1,
+            "1584": 1,
+            "1599": 0,
+            "1600": 1,
+            "1614": 1,
+            "1615": 0,
+            "1629": 1,
+            "1630": 1,
+            "1644": 0,
+            "1645": 1,
+            "1660": 0,
+            "1675": 1,
+            "1689": 0,
+            "1704": 0,
+            "1719": 0,
+            "1734": 1,
+            "1764": 0
+          },
+          "energy": 995.0,
+          "num_occurrences": 100
+        }
+      ]
+    },
+    {
+      "cluster_id": 5,
+      "global_variables": [
+        41,
+        44,
+        47,
+        87,
+        91
+      ],
+      "physical_variables": [
+        1552,
+        1567,
+        1582,
+        1717,
+        1732
+      ],
+      "num_variables": 5,
+      "num_quadratic_interactions": 2,
+      "best_local_solution": [
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "best_energy": 1038.0,
+      "best_num_occurrences": 100,
+      "client_wall_seconds": 0.5684274209997966,
+      "timing": {
+        "qpu_sampling_time": 9474.0,
+        "qpu_anneal_time_per_sample": 20.0,
+        "qpu_readout_time_per_sample": 54.16,
+        "qpu_access_time": 25269.56,
+        "qpu_access_overhead_time": 646.44,
+        "qpu_programming_time": 15795.56,
+        "qpu_delay_time_per_sample": 20.58,
+        "total_post_processing_time": 1.0,
+        "post_processing_overhead_time": 1.0
+      },
+      "problem_id": "24b5869c-ce8f-4fbe-a6d5-2d28c15fe093",
+      "samples": [
+        {
+          "physical_sample": {
+            "1552": 1,
+            "1567": 0,
+            "1582": 0,
+            "1717": 1,
+            "1732": 0
+          },
+          "energy": 1038.0,
+          "num_occurrences": 100
+        }
+      ]
+    },
+    {
+      "cluster_id": 6,
+      "global_variables": [
+        50,
+        118,
+        186
+      ],
+      "physical_variables": [
+        1595,
+        4088,
+        4510
+      ],
+      "num_variables": 3,
+      "num_quadratic_interactions": 0,
+      "best_local_solution": [
+        1,
+        0,
+        0
+      ],
+      "best_energy": 1048.0,
+      "best_num_occurrences": 100,
+      "client_wall_seconds": 0.5618577630011714,
+      "timing": {
+        "qpu_sampling_time": 9550.0,
+        "qpu_anneal_time_per_sample": 20.0,
+        "qpu_readout_time_per_sample": 54.92,
+        "qpu_access_time": 25346.36,
+        "qpu_access_overhead_time": 363.64,
+        "qpu_programming_time": 15796.36,
+        "qpu_delay_time_per_sample": 20.58,
+        "total_post_processing_time": 1.0,
+        "post_processing_overhead_time": 1.0
+      },
+      "problem_id": "9dc825ea-a6c8-4477-a4df-3b1ee0d6dd41",
+      "samples": [
+        {
+          "physical_sample": {
+            "1595": 1,
+            "4088": 0,
+            "4510": 0
+          },
+          "energy": 1048.0,
+          "num_occurrences": 100
+        }
+      ]
+    },
+    {
+      "cluster_id": 7,
+      "global_variables": [
+        51,
+        57
+      ],
+      "physical_variables": [
+        1596,
+        1611
+      ],
+      "num_variables": 2,
+      "num_quadratic_interactions": 1,
+      "best_local_solution": [
+        1,
+        0
+      ],
+      "best_energy": 1048.0,
+      "best_num_occurrences": 100,
+      "client_wall_seconds": 0.7203124440056854,
+      "timing": {
+        "qpu_sampling_time": 8376.0,
+        "qpu_anneal_time_per_sample": 20.0,
+        "qpu_readout_time_per_sample": 43.18,
+        "qpu_access_time": 24172.36,
+        "qpu_access_overhead_time": 326.64,
+        "qpu_programming_time": 15796.36,
+        "qpu_delay_time_per_sample": 20.58,
+        "total_post_processing_time": 23.0,
+        "post_processing_overhead_time": 23.0
+      },
+      "problem_id": "791c472b-2a0c-4d78-9d4c-6ec577b275c2",
+      "samples": [
+        {
+          "physical_sample": {
+            "1596": 1,
+            "1611": 0
+          },
+          "energy": 1048.0,
+          "num_occurrences": 100
+        }
+      ]
+    },
+    {
+      "cluster_id": 8,
+      "global_variables": [
+        56,
+        228,
+        231,
+        252
+      ],
+      "physical_variables": [
+        1601,
+        4689,
+        4704,
+        4898
+      ],
+      "num_variables": 4,
+      "num_quadratic_interactions": 1,
+      "best_local_solution": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "best_energy": 1042.0,
+      "best_num_occurrences": 100,
+      "client_wall_seconds": 0.6679051530009019,
+      "timing": {
+        "qpu_sampling_time": 10604.0,
+        "qpu_anneal_time_per_sample": 20.0,
+        "qpu_readout_time_per_sample": 65.46,
+        "qpu_access_time": 26400.36,
+        "qpu_access_overhead_time": 340.64,
+        "qpu_programming_time": 15796.36,
+        "qpu_delay_time_per_sample": 20.58,
+        "total_post_processing_time": 61.0,
+        "post_processing_overhead_time": 61.0
+      },
+      "problem_id": "c1ec50ab-fccc-4ff7-9afa-f525422886d8",
+      "samples": [
+        {
+          "physical_sample": {
+            "1601": 1,
+            "4689": 1,
+            "4704": 0,
+            "4898": 1
+          },
+          "energy": 1042.0,
+          "num_occurrences": 100
+        }
+      ]
+    },
+    {
+      "cluster_id": 9,
+      "global_variables": [
+        72,
+        76,
+        80,
+        84,
+        88,
+        92,
+        95,
+        98,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        107,
+        109
+      ],
+      "physical_variables": [
+        1659,
+        1674,
+        1688,
+        1703,
+        1718,
+        1733,
+        1748,
+        1763,
+        1778,
+        1793,
+        1808,
+        1809,
+        1823,
+        1824,
+        1839,
+        1854
+      ],
+      "num_variables": 16,
+      "num_quadratic_interactions": 10,
+      "best_local_solution": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "best_energy": 969.0,
+      "best_num_occurrences": 100,
+      "client_wall_seconds": 0.6204695109991007,
+      "timing": {
+        "qpu_sampling_time": 9432.0,
+        "qpu_anneal_time_per_sample": 20.0,
+        "qpu_readout_time_per_sample": 53.74,
+        "qpu_access_time": 25227.96,
+        "qpu_access_overhead_time": 399.04,
+        "qpu_programming_time": 15795.96,
+        "qpu_delay_time_per_sample": 20.58,
+        "total_post_processing_time": 19.0,
+        "post_processing_overhead_time": 19.0
+      },
+      "problem_id": "b7ecf14b-a71e-4400-934e-2b639c2eda8a",
+      "samples": [
+        {
+          "physical_sample": {
+            "1659": 1,
+            "1674": 0,
+            "1688": 0,
+            "1703": 0,
+            "1718": 0,
+            "1733": 1,
+            "1748": 1,
+            "1763": 0,
+            "1778": 0,
+            "1793": 0,
+            "1808": 0,
+            "1809": 0,
+            "1823": 1,
+            "1824": 1,
+            "1839": 1,
+            "1854": 0
+          },
+          "energy": 969.0,
+          "num_occurrences": 100
+        }
+      ]
+    },
+    {
+      "cluster_id": 10,
+      "global_variables": [
+        78,
+        161
+      ],
+      "physical_variables": [
+        1686,
+        4431
+      ],
+      "num_variables": 2,
+      "num_quadratic_interactions": 0,
+      "best_local_solution": [
+        0,
+        0
+      ],
+      "best_energy": 1048.0,
+      "best_num_occurrences": 100,
+      "client_wall_seconds": 0.6603787409985671,
+      "timing": {
+        "qpu_sampling_time": 6944.0,
+        "qpu_anneal_time_per_sample": 20.0,
+        "qpu_readout_time_per_sample": 28.86,
+        "qpu_access_time": 22740.76,
+        "qpu_access_overhead_time": 593.24,
+        "qpu_programming_time": 15796.76,
+        "qpu_delay_time_per_sample": 20.58,
+        "total_post_processing_time": 1.0,
+        "post_processing_overhead_time": 1.0
+      },
+      "problem_id": "3ed68c30-81a4-40c7-ae51-6307f3977268",
+      "samples": [
+        {
+          "physical_sample": {
+            "1686": 0,
+            "4431": 0
+          },
+          "energy": 1048.0,
+          "num_occurrences": 100
+        }
+      ]
+    },
+    {
+      "cluster_id": 11,
+      "global_variables": [
+        82,
+        86,
+        90
+      ],
+      "physical_variables": [
+        1701,
+        1716,
+        1731
+      ],
+      "num_variables": 3,
+      "num_quadratic_interactions": 1,
+      "best_local_solution": [
+        1,
+        1,
+        1
+      ],
+      "best_energy": 1039.0,
+      "best_num_occurrences": 100,
+      "client_wall_seconds": 0.6928771359962411,
+      "timing": {
+        "qpu_sampling_time": 10150.0,
+        "qpu_anneal_time_per_sample": 20.0,
+        "qpu_readout_time_per_sample": 60.92,
+        "qpu_access_time": 25945.56,
+        "qpu_access_overhead_time": 590.44,
+        "qpu_programming_time": 15795.56,
+        "qpu_delay_time_per_sample": 20.58,
+        "total_post_processing_time": 1.0,
+        "post_processing_overhead_time": 1.0
+      },
+      "problem_id": "cd238d45-570b-48ee-839c-5753a95c1360",
+      "samples": [
+        {
+          "physical_sample": {
+            "1701": 1,
+            "1716": 1,
+            "1731": 1
+          },
+          "energy": 1039.0,
+          "num_occurrences": 100
+        }
+      ]
+    },
+    {
+      "cluster_id": 12,
+      "global_variables": [
+        96,
+        224,
+        232,
+        235,
+        239,
+        242,
+        244,
+        245
+      ],
+      "physical_variables": [
+        1749,
+        4673,
+        4717,
+        4732,
+        4748,
+        4763,
+        4778,
+        4793
+      ],
+      "num_variables": 8,
+      "num_quadratic_interactions": 4,
+      "best_local_solution": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "best_energy": 1010.0,
+      "best_num_occurrences": 100,
+      "client_wall_seconds": 0.649827767003444,
+      "timing": {
+        "qpu_sampling_time": 10692.0,
+        "qpu_anneal_time_per_sample": 20.0,
+        "qpu_readout_time_per_sample": 66.34,
+        "qpu_access_time": 26488.36,
+        "qpu_access_overhead_time": 695.64,
+        "qpu_programming_time": 15796.36,
+        "qpu_delay_time_per_sample": 20.58,
+        "total_post_processing_time": 21.0,
+        "post_processing_overhead_time": 21.0
+      },
+      "problem_id": "ac8f989a-0059-4ace-a256-fdf1c3d8a68a",
+      "samples": [
+        {
+          "physical_sample": {
+            "1749": 1,
+            "4673": 0,
+            "4717": 1,
+            "4732": 0,
+            "4748": 0,
+            "4763": 0,
+            "4778": 0,
+            "4793": 0
+          },
+          "energy": 1010.0,
+          "num_occurrences": 100
+        }
+      ]
+    },
+    {
+      "cluster_id": 13,
+      "global_variables": [
+        106,
+        108,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115
+      ],
+      "physical_variables": [
+        1838,
+        1853,
+        1868,
+        1883,
+        1898,
+        1913,
+        1928,
+        1943
+      ],
+      "num_variables": 8,
+      "num_quadratic_interactions": 4,
+      "best_local_solution": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "best_energy": 1048.0,
+      "best_num_occurrences": 100,
+      "client_wall_seconds": 0.6940011730039259,
+      "timing": {
+        "qpu_sampling_time": 8940.0,
+        "qpu_anneal_time_per_sample": 20.0,
+        "qpu_readout_time_per_sample": 48.82,
+        "qpu_access_time": 24736.36,
+        "qpu_access_overhead_time": 424.64,
+        "qpu_programming_time": 15796.36,
+        "qpu_delay_time_per_sample": 20.58,
+        "total_post_processing_time": 14.0,
+        "post_processing_overhead_time": 14.0
+      },
+      "problem_id": "233fb08c-e831-4c92-b1c5-af85578b0c25",
+      "samples": [
+        {
+          "physical_sample": {
+            "1838": 1,
+            "1853": 0,
+            "1868": 0,
+            "1883": 0,
+            "1898": 1,
+            "1913": 0,
+            "1928": 0,
+            "1943": 1
+          },
+          "energy": 1048.0,
+          "num_occurrences": 100
+        }
+      ]
+    },
+    {
+      "cluster_id": 14,
+      "global_variables": [
+        116,
+        117,
+        120,
+        172,
+        177,
+        197
+      ],
+      "physical_variables": [
+        4058,
+        4073,
+        4118,
+        4476,
+        4491,
+        4555
+      ],
+      "num_variables": 6,
+      "num_quadratic_interactions": 2,
+      "best_local_solution": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "best_energy": 1036.0,
+      "best_num_occurrences": 100,
+      "client_wall_seconds": 0.5652377830047044,
+      "timing": {
+        "qpu_sampling_time": 9864.0,
+        "qpu_anneal_time_per_sample": 20.0,
+        "qpu_readout_time_per_sample": 58.06,
+        "qpu_access_time": 25660.36,
+        "qpu_access_overhead_time": 401.64,
+        "qpu_programming_time": 15796.36,
+        "qpu_delay_time_per_sample": 20.58,
+        "total_post_processing_time": 8.0,
+        "post_processing_overhead_time": 8.0
+      },
+      "problem_id": "242cb9ef-1fcd-4f6b-b4e0-58f2c396f0f9",
+      "samples": [
+        {
+          "physical_sample": {
+            "4058": 0,
+            "4073": 0,
+            "4118": 0,
+            "4476": 0,
+            "4491": 1,
+            "4555": 0
+          },
+          "energy": 1036.0,
+          "num_occurrences": 100
+        }
+      ]
+    },
+    {
+      "cluster_id": 15,
+      "global_variables": [
+        119,
+        182
+      ],
+      "physical_variables": [
+        4103,
+        4506
+      ],
+      "num_variables": 2,
+      "num_quadratic_interactions": 0,
+      "best_local_solution": [
+        0,
+        1
+      ],
+      "best_energy": 1045.0,
+      "best_num_occurrences": 100,
+      "client_wall_seconds": 0.5728158769998117,
+      "timing": {
+        "qpu_sampling_time": 7132.0,
+        "qpu_anneal_time_per_sample": 20.0,
+        "qpu_readout_time_per_sample": 30.74,
+        "qpu_access_time": 22928.36,
+        "qpu_access_overhead_time": 398.64,
+        "qpu_programming_time": 15796.36,
+        "qpu_delay_time_per_sample": 20.58,
+        "total_post_processing_time": 1.0,
+        "post_processing_overhead_time": 1.0
+      },
+      "problem_id": "7946d519-2631-431a-b41f-8ed871772e26",
+      "samples": [
+        {
+          "physical_sample": {
+            "4103": 0,
+            "4506": 1
+          },
+          "energy": 1045.0,
+          "num_occurrences": 100
+        }
+      ]
+    },
+    {
+      "cluster_id": 16,
+      "global_variables": [
+        121,
+        122,
+        123,
+        124,
+        125,
+        127,
+        129,
+        132,
+        136,
+        138
+      ],
+      "physical_variables": [
+        4148,
+        4163,
+        4178,
+        4223,
+        4238,
+        4253,
+        4267,
+        4282,
+        4298,
+        4313
+      ],
+      "num_variables": 10,
+      "num_quadratic_interactions": 4,
+      "best_local_solution": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "best_energy": 1027.0,
+      "best_num_occurrences": 100,
+      "client_wall_seconds": 0.5640186929958872,
+      "timing": {
+        "qpu_sampling_time": 9948.0,
+        "qpu_anneal_time_per_sample": 20.0,
+        "qpu_readout_time_per_sample": 58.9,
+        "qpu_access_time": 25743.96,
+        "qpu_access_overhead_time": 470.04,
+        "qpu_programming_time": 15795.96,
+        "qpu_delay_time_per_sample": 20.58,
+        "total_post_processing_time": 1.0,
+        "post_processing_overhead_time": 1.0
+      },
+      "problem_id": "44d2e208-e069-437e-811a-b5234b0821f9",
+      "samples": [
+        {
+          "physical_sample": {
+            "4148": 1,
+            "4163": 1,
+            "4178": 0,
+            "4223": 1,
+            "4238": 0,
+            "4253": 0,
+            "4267": 1,
+            "4282": 1,
+            "4298": 0,
+            "4313": 0
+          },
+          "energy": 1027.0,
+          "num_occurrences": 100
+        }
+      ]
+    },
+    {
+      "cluster_id": 17,
+      "global_variables": [
+        126,
+        128,
+        139,
+        176,
+        181
+      ],
+      "physical_variables": [
+        4252,
+        4254,
+        4314,
+        4480,
+        4495
+      ],
+      "num_variables": 5,
+      "num_quadratic_interactions": 1,
+      "best_local_solution": [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "best_energy": 1047.0,
+      "best_num_occurrences": 51,
+      "client_wall_seconds": 0.6013736589957261,
+      "timing": {
+        "qpu_sampling_time": 8664.0,
+        "qpu_anneal_time_per_sample": 20.0,
+        "qpu_readout_time_per_sample": 46.06,
+        "qpu_access_time": 24460.36,
+        "qpu_access_overhead_time": 339.64,
+        "qpu_programming_time": 15796.36,
+        "qpu_delay_time_per_sample": 20.58,
+        "total_post_processing_time": 1.0,
+        "post_processing_overhead_time": 1.0
+      },
+      "problem_id": "4227b13e-7044-4864-9ac3-e2219c6d1fa5",
+      "samples": [
+        {
+          "physical_sample": {
+            "4252": 0,
+            "4254": 0,
+            "4314": 1,
+            "4480": 1,
+            "4495": 0
+          },
+          "energy": 1047.0,
+          "num_occurrences": 51
+        },
+        {
+          "physical_sample": {
+            "4252": 0,
+            "4254": 0,
+            "4314": 0,
+            "4480": 1,
+            "4495": 0
+          },
+          "energy": 1047.0,
+          "num_occurrences": 49
+        }
+      ]
+    },
+    {
+      "cluster_id": 18,
+      "global_variables": [
+        130,
+        133
+      ],
+      "physical_variables": [
+        4268,
+        4283
+      ],
+      "num_variables": 2,
+      "num_quadratic_interactions": 1,
+      "best_local_solution": [
+        0,
+        1
+      ],
+      "best_energy": 1036.0,
+      "best_num_occurrences": 100,
+      "client_wall_seconds": 0.5896791569975903,
+      "timing": {
+        "qpu_sampling_time": 8348.0,
+        "qpu_anneal_time_per_sample": 20.0,
+        "qpu_readout_time_per_sample": 42.9,
+        "qpu_access_time": 24144.36,
+        "qpu_access_overhead_time": 377.64,
+        "qpu_programming_time": 15796.36,
+        "qpu_delay_time_per_sample": 20.58,
+        "total_post_processing_time": 1.0,
+        "post_processing_overhead_time": 1.0
+      },
+      "problem_id": "1495c955-dd28-42b5-8362-74a44ab257a3",
+      "samples": [
+        {
+          "physical_sample": {
+            "4268": 0,
+            "4283": 1
+          },
+          "energy": 1036.0,
+          "num_occurrences": 100
+        }
+      ]
+    },
+    {
+      "cluster_id": 19,
+      "global_variables": [
+        131,
+        238,
+        241
+      ],
+      "physical_variables": [
+        4269,
+        4747,
+        4762
+      ],
+      "num_variables": 3,
+      "num_quadratic_interactions": 1,
+      "best_local_solution": [
+        0,
+        1,
+        1
+      ],
+      "best_energy": 1046.0,
+      "best_num_occurrences": 100,
+      "client_wall_seconds": 0.6255861609970452,
+      "timing": {
+        "qpu_sampling_time": 8426.0,
+        "qpu_anneal_time_per_sample": 20.0,
+        "qpu_readout_time_per_sample": 43.68,
+        "qpu_access_time": 24222.36,
+        "qpu_access_overhead_time": 309.64,
+        "qpu_programming_time": 15796.36,
+        "qpu_delay_time_per_sample": 20.58,
+        "total_post_processing_time": 1.0,
+        "post_processing_overhead_time": 1.0
+      },
+      "problem_id": "ebe212aa-2a06-42cf-9446-933a69ad05c8",
+      "samples": [
+        {
+          "physical_sample": {
+            "4269": 0,
+            "4747": 1,
+            "4762": 1
+          },
+          "energy": 1046.0,
+          "num_occurrences": 100
+        }
+      ]
+    },
+    {
+      "cluster_id": 20,
+      "global_variables": [
+        134,
+        253,
+        254,
+        255
+      ],
+      "physical_variables": [
+        4284,
+        4913,
+        4928,
+        4943
+      ],
+      "num_variables": 4,
+      "num_quadratic_interactions": 1,
+      "best_local_solution": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "best_energy": 1040.0,
+      "best_num_occurrences": 100,
+      "client_wall_seconds": 0.8163883519955561,
+      "timing": {
+        "qpu_sampling_time": 11112.0,
+        "qpu_anneal_time_per_sample": 20.0,
+        "qpu_readout_time_per_sample": 70.54,
+        "qpu_access_time": 26908.36,
+        "qpu_access_overhead_time": 395.64,
+        "qpu_programming_time": 15796.36,
+        "qpu_delay_time_per_sample": 20.58,
+        "total_post_processing_time": 1.0,
+        "post_processing_overhead_time": 1.0
+      },
+      "problem_id": "0f6f3479-3add-4896-aeb1-b61e64440641",
+      "samples": [
+        {
+          "physical_sample": {
+            "4284": 0,
+            "4913": 0,
+            "4928": 0,
+            "4943": 1
+          },
+          "energy": 1040.0,
+          "num_occurrences": 100
+        }
+      ]
+    },
+    {
+      "cluster_id": 21,
+      "global_variables": [
+        135,
+        137
+      ],
+      "physical_variables": [
+        4297,
+        4312
+      ],
+      "num_variables": 2,
+      "num_quadratic_interactions": 1,
+      "best_local_solution": [
+        0,
+        0
+      ],
+      "best_energy": 1035.0,
+      "best_num_occurrences": 100,
+      "client_wall_seconds": 0.958890814006736,
+      "timing": {
+        "qpu_sampling_time": 8380.0,
+        "qpu_anneal_time_per_sample": 20.0,
+        "qpu_readout_time_per_sample": 43.22,
+        "qpu_access_time": 24176.36,
+        "qpu_access_overhead_time": 377.64,
+        "qpu_programming_time": 15796.36,
+        "qpu_delay_time_per_sample": 20.58,
+        "total_post_processing_time": 1.0,
+        "post_processing_overhead_time": 1.0
+      },
+      "problem_id": "fa528d2d-aa7c-4668-b521-772af63b093a",
+      "samples": [
+        {
+          "physical_sample": {
+            "4297": 0,
+            "4312": 0
+          },
+          "energy": 1035.0,
+          "num_occurrences": 100
+        }
+      ]
+    },
+    {
+      "cluster_id": 22,
+      "global_variables": [
+        140,
+        142
+      ],
+      "physical_variables": [
+        4327,
+        4342
+      ],
+      "num_variables": 2,
+      "num_quadratic_interactions": 1,
+      "best_local_solution": [
+        1,
+        1
+      ],
+      "best_energy": 1037.0,
+      "best_num_occurrences": 100,
+      "client_wall_seconds": 0.7951527199984412,
+      "timing": {
+        "qpu_sampling_time": 8136.0,
+        "qpu_anneal_time_per_sample": 20.0,
+        "qpu_readout_time_per_sample": 40.78,
+        "qpu_access_time": 23932.36,
+        "qpu_access_overhead_time": 301.64,
+        "qpu_programming_time": 15796.36,
+        "qpu_delay_time_per_sample": 20.58,
+        "total_post_processing_time": 10.0,
+        "post_processing_overhead_time": 10.0
+      },
+      "problem_id": "ac466840-f539-4190-8261-746c2176f1d5",
+      "samples": [
+        {
+          "physical_sample": {
+            "4327": 1,
+            "4342": 1
+          },
+          "energy": 1037.0,
+          "num_occurrences": 100
+        }
+      ]
+    },
+    {
+      "cluster_id": 23,
+      "global_variables": [
+        141,
+        143,
+        146,
+        148,
+        151,
+        154
+      ],
+      "physical_variables": [
+        4328,
+        4343,
+        4358,
+        4373,
+        4388,
+        4403
+      ],
+      "num_variables": 6,
+      "num_quadratic_interactions": 3,
+      "best_local_solution": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "best_energy": 1048.0,
+      "best_num_occurrences": 100,
+      "client_wall_seconds": 0.7998266049980884,
+      "timing": {
+        "qpu_sampling_time": 10076.0,
+        "qpu_anneal_time_per_sample": 20.0,
+        "qpu_readout_time_per_sample": 60.18,
+        "qpu_access_time": 25872.36,
+        "qpu_access_overhead_time": 317.64,
+        "qpu_programming_time": 15796.36,
+        "qpu_delay_time_per_sample": 20.58,
+        "total_post_processing_time": 1.0,
+        "post_processing_overhead_time": 1.0
+      },
+      "problem_id": "a2a61991-8bf2-4b9d-80c4-94e29018787c",
+      "samples": [
+        {
+          "physical_sample": {
+            "4328": 0,
+            "4343": 1,
+            "4358": 1,
+            "4373": 1,
+            "4388": 1,
+            "4403": 0
+          },
+          "energy": 1048.0,
+          "num_occurrences": 100
+        }
+      ]
+    },
+    {
+      "cluster_id": 24,
+      "global_variables": [
+        144,
+        149,
+        193
+      ],
+      "physical_variables": [
+        4344,
+        4374,
+        4551
+      ],
+      "num_variables": 3,
+      "num_quadratic_interactions": 0,
+      "best_local_solution": [
+        0,
+        1,
+        1
+      ],
+      "best_energy": 1048.0,
+      "best_num_occurrences": 100,
+      "client_wall_seconds": 0.7333960839969222,
+      "timing": {
+        "qpu_sampling_time": 8626.0,
+        "qpu_anneal_time_per_sample": 20.0,
+        "qpu_readout_time_per_sample": 45.68,
+        "qpu_access_time": 24422.36,
+        "qpu_access_overhead_time": 327.64,
+        "qpu_programming_time": 15796.36,
+        "qpu_delay_time_per_sample": 20.58,
+        "total_post_processing_time": 54.0,
+        "post_processing_overhead_time": 54.0
+      },
+      "problem_id": "d04972ea-1e11-45aa-879a-5e0ef137aee3",
+      "samples": [
+        {
+          "physical_sample": {
+            "4344": 0,
+            "4374": 1,
+            "4551": 1
+          },
+          "energy": 1048.0,
+          "num_occurrences": 100
+        }
+      ]
+    },
+    {
+      "cluster_id": 25,
+      "global_variables": [
+        145,
+        166,
+        169,
+        173
+      ],
+      "physical_variables": [
+        4357,
+        4447,
+        4462,
+        4477
+      ],
+      "num_variables": 4,
+      "num_quadratic_interactions": 1,
+      "best_local_solution": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "best_energy": 1048.0,
+      "best_num_occurrences": 100,
+      "client_wall_seconds": 0.5980577020018245,
+      "timing": {
+        "qpu_sampling_time": 9404.0,
+        "qpu_anneal_time_per_sample": 20.0,
+        "qpu_readout_time_per_sample": 53.46,
+        "qpu_access_time": 25200.36,
+        "qpu_access_overhead_time": 313.64,
+        "qpu_programming_time": 15796.36,
+        "qpu_delay_time_per_sample": 20.58,
+        "total_post_processing_time": 1.0,
+        "post_processing_overhead_time": 1.0
+      },
+      "problem_id": "669e74fd-d464-4fea-89b7-a11f4aa52d75",
+      "samples": [
+        {
+          "physical_sample": {
+            "4357": 1,
+            "4447": 0,
+            "4462": 1,
+            "4477": 1
+          },
+          "energy": 1048.0,
+          "num_occurrences": 100
+        }
+      ]
+    },
+    {
+      "cluster_id": 26,
+      "global_variables": [
+        150,
+        153,
+        162
+      ],
+      "physical_variables": [
+        4387,
+        4402,
+        4432
+      ],
+      "num_variables": 3,
+      "num_quadratic_interactions": 1,
+      "best_local_solution": [
+        1,
+        0,
+        0
+      ],
+      "best_energy": 1048.0,
+      "best_num_occurrences": 100,
+      "client_wall_seconds": 0.5691913339978782,
+      "timing": {
+        "qpu_sampling_time": 8094.0,
+        "qpu_anneal_time_per_sample": 20.0,
+        "qpu_readout_time_per_sample": 40.36,
+        "qpu_access_time": 23890.36,
+        "qpu_access_overhead_time": 3912.64,
+        "qpu_programming_time": 15796.36,
+        "qpu_delay_time_per_sample": 20.58,
+        "total_post_processing_time": 1.0,
+        "post_processing_overhead_time": 1.0
+      },
+      "problem_id": "f1ae0da7-574c-42cf-abae-14bd62d62a92",
+      "samples": [
+        {
+          "physical_sample": {
+            "4387": 1,
+            "4402": 0,
+            "4432": 0
+          },
+          "energy": 1048.0,
+          "num_occurrences": 100
+        }
+      ]
+    },
+    {
+      "cluster_id": 27,
+      "global_variables": [
+        152,
+        155,
+        211
+      ],
+      "physical_variables": [
+        4389,
+        4404,
+        4612
+      ],
+      "num_variables": 3,
+      "num_quadratic_interactions": 1,
+      "best_local_solution": [
+        0,
+        0,
+        1
+      ],
+      "best_energy": 1048.0,
+      "best_num_occurrences": 100,
+      "client_wall_seconds": 0.5707693449949147,
+      "timing": {
+        "qpu_sampling_time": 8690.0,
+        "qpu_anneal_time_per_sample": 20.0,
+        "qpu_readout_time_per_sample": 46.32,
+        "qpu_access_time": 24486.36,
+        "qpu_access_overhead_time": 322.64,
+        "qpu_programming_time": 15796.36,
+        "qpu_delay_time_per_sample": 20.58,
+        "total_post_processing_time": 1.0,
+        "post_processing_overhead_time": 1.0
+      },
+      "problem_id": "326862e4-21e7-4d03-9be0-493a683e16a0",
+      "samples": [
+        {
+          "physical_sample": {
+            "4389": 0,
+            "4404": 0,
+            "4612": 1
+          },
+          "energy": 1048.0,
+          "num_occurrences": 100
+        }
+      ]
+    },
+    {
+      "cluster_id": 28,
+      "global_variables": [
+        157,
+        220,
+        223,
+        226,
+        229
+      ],
+      "physical_variables": [
+        4417,
+        4657,
+        4672,
+        4687,
+        4702
+      ],
+      "num_variables": 5,
+      "num_quadratic_interactions": 2,
+      "best_local_solution": [
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "best_energy": 1034.0,
+      "best_num_occurrences": 100,
+      "client_wall_seconds": 0.5822597099977429,
+      "timing": {
+        "qpu_sampling_time": 9138.0,
+        "qpu_anneal_time_per_sample": 20.0,
+        "qpu_readout_time_per_sample": 50.8,
+        "qpu_access_time": 24934.36,
+        "qpu_access_overhead_time": 2894.64,
+        "qpu_programming_time": 15796.36,
+        "qpu_delay_time_per_sample": 20.58,
+        "total_post_processing_time": 32.0,
+        "post_processing_overhead_time": 32.0
+      },
+      "problem_id": "24de9ebb-8b61-4293-a4a2-84c9ddb838df",
+      "samples": [
+        {
+          "physical_sample": {
+            "4417": 0,
+            "4657": 0,
+            "4672": 1,
+            "4687": 0,
+            "4702": 1
+          },
+          "energy": 1034.0,
+          "num_occurrences": 100
+        }
+      ]
+    },
+    {
+      "cluster_id": 29,
+      "global_variables": [
+        159,
+        164,
+        167,
+        170,
+        174,
+        179,
+        184,
+        188,
+        191,
+        195,
+        200,
+        205
+      ],
+      "physical_variables": [
+        4419,
+        4434,
+        4448,
+        4463,
+        4478,
+        4493,
+        4508,
+        4523,
+        4538,
+        4553,
+        4568,
+        4583
+      ],
+      "num_variables": 12,
+      "num_quadratic_interactions": 6,
+      "best_local_solution": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "best_energy": 982.0,
+      "best_num_occurrences": 100,
+      "client_wall_seconds": 0.5700072389954585,
+      "timing": {
+        "qpu_sampling_time": 10568.0,
+        "qpu_anneal_time_per_sample": 20.0,
+        "qpu_readout_time_per_sample": 65.1,
+        "qpu_access_time": 26364.36,
+        "qpu_access_overhead_time": 348.64,
+        "qpu_programming_time": 15796.36,
+        "qpu_delay_time_per_sample": 20.58,
+        "total_post_processing_time": 1.0,
+        "post_processing_overhead_time": 1.0
+      },
+      "problem_id": "116bd105-5a48-4dab-8a3f-fad547c5d2ce",
+      "samples": [
+        {
+          "physical_sample": {
+            "4419": 1,
+            "4434": 0,
+            "4448": 0,
+            "4463": 0,
+            "4478": 1,
+            "4493": 1,
+            "4508": 0,
+            "4523": 1,
+            "4538": 1,
+            "4553": 1,
+            "4568": 0,
+            "4583": 1
+          },
+          "energy": 982.0,
+          "num_occurrences": 100
+        }
+      ]
+    },
+    {
+      "cluster_id": 30,
+      "global_variables": [
+        160,
+        165
+      ],
+      "physical_variables": [
+        4420,
+        4435
+      ],
+      "num_variables": 2,
+      "num_quadratic_interactions": 1,
+      "best_local_solution": [
+        1,
+        1
+      ],
+      "best_energy": 1048.0,
+      "best_num_occurrences": 100,
+      "client_wall_seconds": 0.5698954849940492,
+      "timing": {
+        "qpu_sampling_time": 8556.0,
+        "qpu_anneal_time_per_sample": 20.0,
+        "qpu_readout_time_per_sample": 44.98,
+        "qpu_access_time": 24352.36,
+        "qpu_access_overhead_time": 374.64,
+        "qpu_programming_time": 15796.36,
+        "qpu_delay_time_per_sample": 20.58,
+        "total_post_processing_time": 1.0,
+        "post_processing_overhead_time": 1.0
+      },
+      "problem_id": "1247fda1-7707-4cde-9bea-664f6f15c76b",
+      "samples": [
+        {
+          "physical_sample": {
+            "4420": 1,
+            "4435": 1
+          },
+          "energy": 1048.0,
+          "num_occurrences": 100
+        }
+      ]
+    },
+    {
+      "cluster_id": 31,
+      "global_variables": [
+        168,
+        171,
+        175,
+        180
+      ],
+      "physical_variables": [
+        4449,
+        4464,
+        4479,
+        4494
+      ],
+      "num_variables": 4,
+      "num_quadratic_interactions": 2,
+      "best_local_solution": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "best_energy": 1032.0,
+      "best_num_occurrences": 100,
+      "client_wall_seconds": 0.6114590409997618,
+      "timing": {
+        "qpu_sampling_time": 10176.0,
+        "qpu_anneal_time_per_sample": 20.0,
+        "qpu_readout_time_per_sample": 61.18,
+        "qpu_access_time": 25972.76,
+        "qpu_access_overhead_time": 551.24,
+        "qpu_programming_time": 15796.76,
+        "qpu_delay_time_per_sample": 20.58,
+        "total_post_processing_time": 58.0,
+        "post_processing_overhead_time": 58.0
+      },
+      "problem_id": "c56eaec9-1a16-4d96-826d-5523d1b0e6e0",
+      "samples": [
+        {
+          "physical_sample": {
+            "4449": 0,
+            "4464": 1,
+            "4479": 1,
+            "4494": 0
+          },
+          "energy": 1032.0,
+          "num_occurrences": 100
+        }
+      ]
+    },
+    {
+      "cluster_id": 32,
+      "global_variables": [
+        183,
+        187
+      ],
+      "physical_variables": [
+        4507,
+        4522
+      ],
+      "num_variables": 2,
+      "num_quadratic_interactions": 1,
+      "best_local_solution": [
+        1,
+        1
+      ],
+      "best_energy": 1048.0,
+      "best_num_occurrences": 100,
+      "client_wall_seconds": 0.5658385659990017,
+      "timing": {
+        "qpu_sampling_time": 7896.0,
+        "qpu_anneal_time_per_sample": 20.0,
+        "qpu_readout_time_per_sample": 38.38,
+        "qpu_access_time": 23691.96,
+        "qpu_access_overhead_time": 430.04,
+        "qpu_programming_time": 15795.96,
+        "qpu_delay_time_per_sample": 20.58,
+        "total_post_processing_time": 1.0,
+        "post_processing_overhead_time": 1.0
+      },
+      "problem_id": "f8d3812b-3d6f-46f1-a0dd-472406303c0b",
+      "samples": [
+        {
+          "physical_sample": {
+            "4507": 1,
+            "4522": 1
+          },
+          "energy": 1048.0,
+          "num_occurrences": 100
+        }
+      ]
+    },
+    {
+      "cluster_id": 33,
+      "global_variables": [
+        185,
+        189
+      ],
+      "physical_variables": [
+        4509,
+        4524
+      ],
+      "num_variables": 2,
+      "num_quadratic_interactions": 1,
+      "best_local_solution": [
+        0,
+        1
+      ],
+      "best_energy": 1028.0,
+      "best_num_occurrences": 100,
+      "client_wall_seconds": 0.5964356900003622,
+      "timing": {
+        "qpu_sampling_time": 8700.0,
+        "qpu_anneal_time_per_sample": 20.0,
+        "qpu_readout_time_per_sample": 46.42,
+        "qpu_access_time": 24496.36,
+        "qpu_access_overhead_time": 331.64,
+        "qpu_programming_time": 15796.36,
+        "qpu_delay_time_per_sample": 20.58,
+        "total_post_processing_time": 22.0,
+        "post_processing_overhead_time": 22.0
+      },
+      "problem_id": "96cb461d-c0a8-4e63-8e89-e0ccb6142ed7",
+      "samples": [
+        {
+          "physical_sample": {
+            "4509": 0,
+            "4524": 1
+          },
+          "energy": 1028.0,
+          "num_occurrences": 100
+        }
+      ]
+    },
+    {
+      "cluster_id": 34,
+      "global_variables": [
+        190,
+        194
+      ],
+      "physical_variables": [
+        4537,
+        4552
+      ],
+      "num_variables": 2,
+      "num_quadratic_interactions": 1,
+      "best_local_solution": [
+        0,
+        1
+      ],
+      "best_energy": 1048.0,
+      "best_num_occurrences": 100,
+      "client_wall_seconds": 0.6367248129972722,
+      "timing": {
+        "qpu_sampling_time": 7864.0,
+        "qpu_anneal_time_per_sample": 20.0,
+        "qpu_readout_time_per_sample": 38.06,
+        "qpu_access_time": 23660.36,
+        "qpu_access_overhead_time": 386.64,
+        "qpu_programming_time": 15796.36,
+        "qpu_delay_time_per_sample": 20.58,
+        "total_post_processing_time": 1.0,
+        "post_processing_overhead_time": 1.0
+      },
+      "problem_id": "e387f3b7-0431-4006-b288-86c81deae816",
+      "samples": [
+        {
+          "physical_sample": {
+            "4537": 0,
+            "4552": 1
+          },
+          "energy": 1048.0,
+          "num_occurrences": 100
+        }
+      ]
+    },
+    {
+      "cluster_id": 35,
+      "global_variables": [
+        192,
+        196,
+        234,
+        237,
+        240,
+        243
+      ],
+      "physical_variables": [
+        4539,
+        4554,
+        4719,
+        4734,
+        4749,
+        4764
+      ],
+      "num_variables": 6,
+      "num_quadratic_interactions": 3,
+      "best_local_solution": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "best_energy": 1036.0,
+      "best_num_occurrences": 100,
+      "client_wall_seconds": 0.8499029669983429,
+      "timing": {
+        "qpu_sampling_time": 10796.0,
+        "qpu_anneal_time_per_sample": 20.0,
+        "qpu_readout_time_per_sample": 67.38,
+        "qpu_access_time": 26592.36,
+        "qpu_access_overhead_time": 380.64,
+        "qpu_programming_time": 15796.36,
+        "qpu_delay_time_per_sample": 20.58,
+        "total_post_processing_time": 24.0,
+        "post_processing_overhead_time": 24.0
+      },
+      "problem_id": "52e55cf1-5103-48e2-8b46-a3adec71a1c7",
+      "samples": [
+        {
+          "physical_sample": {
+            "4539": 1,
+            "4554": 1,
+            "4719": 0,
+            "4734": 0,
+            "4749": 0,
+            "4764": 1
+          },
+          "energy": 1036.0,
+          "num_occurrences": 100
+        }
+      ]
+    },
+    {
+      "cluster_id": 36,
+      "global_variables": [
+        198,
+        203
+      ],
+      "physical_variables": [
+        4566,
+        4581
+      ],
+      "num_variables": 2,
+      "num_quadratic_interactions": 1,
+      "best_local_solution": [
+        0,
+        0
+      ],
+      "best_energy": 1047.0,
+      "best_num_occurrences": 100,
+      "client_wall_seconds": 0.6962605410008109,
+      "timing": {
+        "qpu_sampling_time": 7832.0,
+        "qpu_anneal_time_per_sample": 20.0,
+        "qpu_readout_time_per_sample": 37.74,
+        "qpu_access_time": 23628.36,
+        "qpu_access_overhead_time": 337.64,
+        "qpu_programming_time": 15796.36,
+        "qpu_delay_time_per_sample": 20.58,
+        "total_post_processing_time": 1.0,
+        "post_processing_overhead_time": 1.0
+      },
+      "problem_id": "60cc1072-77a9-4c5d-b177-cecf61d813ac",
+      "samples": [
+        {
+          "physical_sample": {
+            "4566": 0,
+            "4581": 0
+          },
+          "energy": 1047.0,
+          "num_occurrences": 100
+        }
+      ]
+    },
+    {
+      "cluster_id": 37,
+      "global_variables": [
+        199,
+        204,
+        208
+      ],
+      "physical_variables": [
+        4567,
+        4582,
+        4597
+      ],
+      "num_variables": 3,
+      "num_quadratic_interactions": 1,
+      "best_local_solution": [
+        1,
+        1,
+        0
+      ],
+      "best_energy": 1034.0,
+      "best_num_occurrences": 100,
+      "client_wall_seconds": 0.7970672649971675,
+      "timing": {
+        "qpu_sampling_time": 9070.0,
+        "qpu_anneal_time_per_sample": 20.0,
+        "qpu_readout_time_per_sample": 50.12,
+        "qpu_access_time": 24866.36,
+        "qpu_access_overhead_time": 306.64,
+        "qpu_programming_time": 15796.36,
+        "qpu_delay_time_per_sample": 20.58,
+        "total_post_processing_time": 60.0,
+        "post_processing_overhead_time": 60.0
+      },
+      "problem_id": "48498f4b-4137-4dc8-badf-1c3aef3af1ec",
+      "samples": [
+        {
+          "physical_sample": {
+            "4567": 1,
+            "4582": 1,
+            "4597": 0
+          },
+          "energy": 1034.0,
+          "num_occurrences": 100
+        }
+      ]
+    },
+    {
+      "cluster_id": 38,
+      "global_variables": [
+        201,
+        206,
+        213,
+        215,
+        221
+      ],
+      "physical_variables": [
+        4569,
+        4584,
+        4614,
+        4628,
+        4658
+      ],
+      "num_variables": 5,
+      "num_quadratic_interactions": 1,
+      "best_local_solution": [
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "best_energy": 1048.0,
+      "best_num_occurrences": 100,
+      "client_wall_seconds": 0.6551363170001423,
+      "timing": {
+        "qpu_sampling_time": 8902.0,
+        "qpu_anneal_time_per_sample": 20.0,
+        "qpu_readout_time_per_sample": 48.44,
+        "qpu_access_time": 24698.36,
+        "qpu_access_overhead_time": 448.64,
+        "qpu_programming_time": 15796.36,
+        "qpu_delay_time_per_sample": 20.58,
+        "total_post_processing_time": 1.0,
+        "post_processing_overhead_time": 1.0
+      },
+      "problem_id": "3844d491-7bbb-4bf6-a340-2e88af579075",
+      "samples": [
+        {
+          "physical_sample": {
+            "4569": 1,
+            "4584": 1,
+            "4614": 1,
+            "4628": 0,
+            "4658": 1
+          },
+          "energy": 1048.0,
+          "num_occurrences": 100
+        }
+      ]
+    },
+    {
+      "cluster_id": 39,
+      "global_variables": [
+        202,
+        207,
+        216,
+        219,
+        222,
+        225
+      ],
+      "physical_variables": [
+        4570,
+        4585,
+        4629,
+        4644,
+        4659,
+        4674
+      ],
+      "num_variables": 6,
+      "num_quadratic_interactions": 3,
+      "best_local_solution": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "best_energy": 1037.0,
+      "best_num_occurrences": 100,
+      "client_wall_seconds": 0.6939506180060562,
+      "timing": {
+        "qpu_sampling_time": 10580.0,
+        "qpu_anneal_time_per_sample": 20.0,
+        "qpu_readout_time_per_sample": 65.22,
+        "qpu_access_time": 26376.36,
+        "qpu_access_overhead_time": 289.64,
+        "qpu_programming_time": 15796.36,
+        "qpu_delay_time_per_sample": 20.58,
+        "total_post_processing_time": 1.0,
+        "post_processing_overhead_time": 1.0
+      },
+      "problem_id": "9e1b8bec-a2c5-405b-9fc3-2f3c4d923ca0",
+      "samples": [
+        {
+          "physical_sample": {
+            "4570": 1,
+            "4585": 0,
+            "4629": 0,
+            "4644": 1,
+            "4659": 1,
+            "4674": 1
+          },
+          "energy": 1037.0,
+          "num_occurrences": 100
+        }
+      ]
+    },
+    {
+      "cluster_id": 40,
+      "global_variables": [
+        209,
+        212,
+        214,
+        217
+      ],
+      "physical_variables": [
+        4598,
+        4613,
+        4627,
+        4642
+      ],
+      "num_variables": 4,
+      "num_quadratic_interactions": 2,
+      "best_local_solution": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "best_energy": 1041.0,
+      "best_num_occurrences": 100,
+      "client_wall_seconds": 0.854808257005061,
+      "timing": {
+        "qpu_sampling_time": 9868.0,
+        "qpu_anneal_time_per_sample": 20.0,
+        "qpu_readout_time_per_sample": 58.1,
+        "qpu_access_time": 25664.36,
+        "qpu_access_overhead_time": 380.64,
+        "qpu_programming_time": 15796.36,
+        "qpu_delay_time_per_sample": 20.58,
+        "total_post_processing_time": 1.0,
+        "post_processing_overhead_time": 1.0
+      },
+      "problem_id": "00667519-30a4-4b8e-a93f-9a00536ee0c2",
+      "samples": [
+        {
+          "physical_sample": {
+            "4598": 1,
+            "4613": 1,
+            "4627": 0,
+            "4642": 0
+          },
+          "energy": 1041.0,
+          "num_occurrences": 100
+        }
+      ]
+    },
+    {
+      "cluster_id": 41,
+      "global_variables": [
+        210,
+        218
+      ],
+      "physical_variables": [
+        4599,
+        4643
+      ],
+      "num_variables": 2,
+      "num_quadratic_interactions": 0,
+      "best_local_solution": [
+        1,
+        0
+      ],
+      "best_energy": 1037.0,
+      "best_num_occurrences": 100,
+      "client_wall_seconds": 0.7986757289982052,
+      "timing": {
+        "qpu_sampling_time": 7204.0,
+        "qpu_anneal_time_per_sample": 20.0,
+        "qpu_readout_time_per_sample": 31.46,
+        "qpu_access_time": 23000.36,
+        "qpu_access_overhead_time": 416.64,
+        "qpu_programming_time": 15796.36,
+        "qpu_delay_time_per_sample": 20.58,
+        "total_post_processing_time": 18.0,
+        "post_processing_overhead_time": 18.0
+      },
+      "problem_id": "63ebfebd-fa30-49db-b95c-000e0ba9a540",
+      "samples": [
+        {
+          "physical_sample": {
+            "4599": 1,
+            "4643": 0
+          },
+          "energy": 1037.0,
+          "num_occurrences": 100
+        }
+      ]
+    },
+    {
+      "cluster_id": 42,
+      "global_variables": [
+        227,
+        230,
+        233,
+        236
+      ],
+      "physical_variables": [
+        4688,
+        4703,
+        4718,
+        4733
+      ],
+      "num_variables": 4,
+      "num_quadratic_interactions": 2,
+      "best_local_solution": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "best_energy": 1028.0,
+      "best_num_occurrences": 100,
+      "client_wall_seconds": 0.6546575720058172,
+      "timing": {
+        "qpu_sampling_time": 10704.0,
+        "qpu_anneal_time_per_sample": 20.0,
+        "qpu_readout_time_per_sample": 66.46,
+        "qpu_access_time": 26500.36,
+        "qpu_access_overhead_time": 408.64,
+        "qpu_programming_time": 15796.36,
+        "qpu_delay_time_per_sample": 20.58,
+        "total_post_processing_time": 1.0,
+        "post_processing_overhead_time": 1.0
+      },
+      "problem_id": "48be7982-8357-4dbb-8173-ceacee1b620b",
+      "samples": [
+        {
+          "physical_sample": {
+            "4688": 0,
+            "4703": 0,
+            "4718": 0,
+            "4733": 0
+          },
+          "energy": 1028.0,
+          "num_occurrences": 100
+        }
+      ]
+    },
+    {
+      "cluster_id": 43,
+      "global_variables": [
+        246,
+        247,
+        248,
+        249,
+        250,
+        251
+      ],
+      "physical_variables": [
+        4808,
+        4823,
+        4838,
+        4853,
+        4868,
+        4883
+      ],
+      "num_variables": 6,
+      "num_quadratic_interactions": 2,
+      "best_local_solution": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "best_energy": 1023.0,
+      "best_num_occurrences": 100,
+      "client_wall_seconds": 0.6973079289964517,
+      "timing": {
+        "qpu_sampling_time": 11036.0,
+        "qpu_anneal_time_per_sample": 20.0,
+        "qpu_readout_time_per_sample": 69.78,
+        "qpu_access_time": 26832.36,
+        "qpu_access_overhead_time": 324.64,
+        "qpu_programming_time": 15796.36,
+        "qpu_delay_time_per_sample": 20.58,
+        "total_post_processing_time": 51.0,
+        "post_processing_overhead_time": 51.0
+      },
+      "problem_id": "a58d9716-3ec2-4145-a7f4-beb5e02e5337",
+      "samples": [
+        {
+          "physical_sample": {
+            "4808": 1,
+            "4823": 0,
+            "4838": 0,
+            "4853": 1,
+            "4868": 0,
+            "4883": 1
+          },
+          "energy": 1023.0,
+          "num_occurrences": 100
+        }
+      ]
+    }
+  ],
+  "global_solution": [
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1
+  ],
+  "global_metrics": {
+    "global_energy": 0.0,
+    "known_optimum_energy": 0.0,
+    "energy_gap": 0.0,
+    "hamming_distance_from_planted": 0,
+    "normalized_hamming_distance_from_planted": 0.0,
+    "matches_planted_solution": true,
+    "initial_global_energy": 1048.0,
+    "energy_improvement_from_initial": 1048.0
+  },
+  "gsp_status": "not_computed: exact local ground energies are required; all QPU energies and occurrence counts were saved"
+}

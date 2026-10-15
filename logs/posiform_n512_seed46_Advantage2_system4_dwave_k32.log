@@ -1,0 +1,115 @@
+Traceback (most recent call last):
+  File "/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/spectral_qubo_partition/dwave/lib/python3.12/site-packages/urllib3/connectionpool.py", line 788, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/spectral_qubo_partition/dwave/lib/python3.12/site-packages/urllib3/connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+  File "/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/spectral_qubo_partition/dwave/lib/python3.12/site-packages/urllib3/connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/matti.atiso/.local/share/uv/python/cpython-3.12.13-macos-x86_64-none/lib/python3.12/http/client.py", line 1450, in getresponse
+    response.begin()
+  File "/Users/matti.atiso/.local/share/uv/python/cpython-3.12.13-macos-x86_64-none/lib/python3.12/http/client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "/Users/matti.atiso/.local/share/uv/python/cpython-3.12.13-macos-x86_64-none/lib/python3.12/http/client.py", line 305, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/spectral_qubo_partition/dwave/lib/python3.12/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/spectral_qubo_partition/dwave/lib/python3.12/site-packages/urllib3/connectionpool.py", line 842, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/spectral_qubo_partition/dwave/lib/python3.12/site-packages/urllib3/util/retry.py", line 498, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/spectral_qubo_partition/dwave/lib/python3.12/site-packages/urllib3/util/util.py", line 38, in reraise
+    raise value.with_traceback(tb)
+  File "/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/spectral_qubo_partition/dwave/lib/python3.12/site-packages/urllib3/connectionpool.py", line 788, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/spectral_qubo_partition/dwave/lib/python3.12/site-packages/urllib3/connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+  File "/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/spectral_qubo_partition/dwave/lib/python3.12/site-packages/urllib3/connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/matti.atiso/.local/share/uv/python/cpython-3.12.13-macos-x86_64-none/lib/python3.12/http/client.py", line 1450, in getresponse
+    response.begin()
+  File "/Users/matti.atiso/.local/share/uv/python/cpython-3.12.13-macos-x86_64-none/lib/python3.12/http/client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "/Users/matti.atiso/.local/share/uv/python/cpython-3.12.13-macos-x86_64-none/lib/python3.12/http/client.py", line 305, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+urllib3.exceptions.ProtocolError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/solve_dwave.py", line 344, in <module>
+    main()
+  File "/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/solve_dwave.py", line 223, in main
+    sampleset.resolve()
+  File "/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/spectral_qubo_partition/dwave/lib/python3.12/site-packages/dimod/sampleset.py", line 1490, in resolve
+    samples = self._result_hook(self._future)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/spectral_qubo_partition/dwave/lib/python3.12/site-packages/dwave/system/samplers/dwave_sampler.py", line 476, in _hook
+    return resolve(computation)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/spectral_qubo_partition/dwave/lib/python3.12/site-packages/dwave/system/samplers/dwave_sampler.py", line 466, in resolve
+    sampleset.resolve()
+  File "/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/spectral_qubo_partition/dwave/lib/python3.12/site-packages/dimod/sampleset.py", line 1490, in resolve
+    samples = self._result_hook(self._future)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/spectral_qubo_partition/dwave/lib/python3.12/site-packages/dwave/cloud/computation.py", line 853, in <lambda>
+    sampleset = dimod.SampleSet.from_future(self, lambda f: f.wait_sampleset())
+                                                            ^^^^^^^^^^^^^^^^^^
+  File "/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/spectral_qubo_partition/dwave/lib/python3.12/site-packages/dwave/cloud/computation.py", line 788, in wait_sampleset
+    self._load_result()
+  File "/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/spectral_qubo_partition/dwave/lib/python3.12/site-packages/dwave/cloud/computation.py", line 929, in _load_result
+    raise self._exception
+  File "/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/spectral_qubo_partition/dwave/lib/python3.12/site-packages/dwave/cloud/client/base.py", line 1384, in _do_submit_problems
+    message = Client._sapi_request(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/spectral_qubo_partition/dwave/lib/python3.12/site-packages/dwave/cloud/client/base.py", line 1914, in _sapi_request
+    response = meth(*args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/spectral_qubo_partition/dwave/lib/python3.12/site-packages/requests/sessions.py", line 712, in post
+    return self.request("POST", url, data=data, json=json, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/spectral_qubo_partition/dwave/lib/python3.12/site-packages/dwave/cloud/api/client.py", line 350, in request
+    response = super().request(*args, headers=headers, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/spectral_qubo_partition/dwave/lib/python3.12/site-packages/dwave/cloud/api/client.py", line 744, in request
+    response = super().request(*args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/spectral_qubo_partition/dwave/lib/python3.12/site-packages/dwave/cloud/api/client.py", line 101, in request
+    response = self._request_unified(method, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/spectral_qubo_partition/dwave/lib/python3.12/site-packages/dwave/cloud/api/client.py", line 69, in _request_unified
+    return super().request(method, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/spectral_qubo_partition/dwave/lib/python3.12/site-packages/dwave/cloud/utils/http.py", line 93, in request
+    return super().request(method, url, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/spectral_qubo_partition/dwave/lib/python3.12/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/spectral_qubo_partition/dwave/lib/python3.12/site-packages/dwave/cloud/api/client.py", line 89, in send
+    return super().send(request, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/spectral_qubo_partition/dwave/lib/python3.12/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/spectral_qubo_partition/dwave/lib/python3.12/site-packages/dwave/cloud/utils/http.py", line 58, in send
+    return super().send(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/spectral_qubo_partition/dwave/lib/python3.12/site-packages/requests/adapters.py", line 711, in send
+    raise ConnectionError(err, request=request)
+requests.exceptions.ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
