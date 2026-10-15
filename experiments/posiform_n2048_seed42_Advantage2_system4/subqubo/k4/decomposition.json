@@ -3,7 +3,7 @@
   "experiment_id": "posiform_n2048_seed42_Advantage2_system4",
   "matrix_sha256": "6a330004cbb25d4cc8218c213274f3f645a8c3c785f11a91d8399b1622bc7ede",
   "initial_solution_sha256": "868d0bdc5c827d58a2e39e7709f777251709780450839b9b2fe0bf36df9726f4",
-  "k": 5,
+  "k": 4,
   "clusters": [
     [
       0,
@@ -28,10 +28,12 @@
       19,
       20,
       21,
+      22,
       23,
       24,
       25,
       26,
+      27,
       28,
       29,
       30,
@@ -417,11 +419,7 @@
       412,
       413,
       414,
-      415
-    ],
-    [
-      22,
-      27,
+      415,
       416,
       417,
       418,
@@ -828,11 +826,7 @@
       819,
       820,
       821,
-      822
-    ],
-    [
-      282,
-      290,
+      822,
       823,
       824,
       825,
@@ -1239,11 +1233,7 @@
       1226,
       1227,
       1228,
-      1229
-    ],
-    [
-      1297,
-      1308,
+      1229,
       1230,
       1231,
       1232,
@@ -1650,11 +1640,7 @@
       1637,
       1638,
       1639,
-      1640
-    ],
-    [
-      1618,
-      1627,
+      1640,
       1641,
       1642,
       1643,
@@ -2062,43 +2048,48 @@
       2045,
       2046,
       2047
+    ],
+    [
+      282,
+      290
+    ],
+    [
+      1297,
+      1308
+    ],
+    [
+      1618,
+      1627
     ]
   ],
   "subqubos": [
     {
       "cluster_id": 0,
-      "size": 412,
-      "offset": 8370.0,
+      "size": 2042,
+      "offset": 8527.0,
       "matrix_key": "Q_0",
       "variables_key": "variables_0"
     },
     {
       "cluster_id": 1,
-      "size": 409,
-      "offset": 8423.0,
+      "size": 2,
+      "offset": 8396.0,
       "matrix_key": "Q_1",
       "variables_key": "variables_1"
     },
     {
       "cluster_id": 2,
-      "size": 409,
-      "offset": 8411.0,
+      "size": 2,
+      "offset": 8384.0,
       "matrix_key": "Q_2",
       "variables_key": "variables_2"
     },
     {
       "cluster_id": 3,
-      "size": 409,
-      "offset": 8484.0,
+      "size": 2,
+      "offset": 8380.0,
       "matrix_key": "Q_3",
       "variables_key": "variables_3"
-    },
-    {
-      "cluster_id": 4,
-      "size": 409,
-      "offset": 8402.0,
-      "matrix_key": "Q_4",
-      "variables_key": "variables_4"
     }
   ],
   "gmc_metadata": {
@@ -2121,15 +2112,15 @@
         2048
       ]
     },
-    "feature_generation_seconds": 0.17952832765877247,
-    "gmc_fit_wall_seconds": 1.6110034342855215,
-    "gmc_elapsed_seconds": 0.9492813283577561,
+    "feature_generation_seconds": 0.17471057176589966,
+    "gmc_fit_wall_seconds": 3.195951669011265,
+    "gmc_elapsed_seconds": 2.457076443824917,
     "model_kwargs": {
       "k_nn": 5,
       "max_iter": 50,
       "lam_init": 1.0,
       "lam_factor": 2.0,
-      "tol": 1e-12,
+      "tol": 1e-15,
       "dtype": "float64",
       "verbose": true,
       "dense_eigen_threshold": 16
