@@ -3,11 +3,11 @@ INSTANCE_SEEDS=({42..51})
 for INSTANCE_SEED in "${INSTANCE_SEEDS[@]}"; do
 
     EXPERIMENT_ID_=(
-        "posiform_n512_seed${INSTANCE_SEED}_Advantage2_system4"
-        "posiform_n1024_seed${INSTANCE_SEED}_Advantage2_system4"
-        "posiform_n2048_seed${INSTANCE_SEED}_Advantage2_system4"
-        #"posiform_n128_seed${INSTANCE_SEED}_Advantage2_system4"
-        #"posiform_n256_seed${INSTANCE_SEED}_Advantage2_system4"
+        #"posiform_n512_seed${INSTANCE_SEED}_Advantage2_system4"
+        #"posiform_n1024_seed${INSTANCE_SEED}_Advantage2_system4"
+        #"posiform_n2048_seed${INSTANCE_SEED}_Advantage2_system4"
+        "posiform_n128_seed${INSTANCE_SEED}_Advantage2_system4"
+        "posiform_n256_seed${INSTANCE_SEED}_Advantage2_system4"
     )
 
     for EXPERIMENT_ID in "${EXPERIMENT_ID_[@]}"; do
@@ -37,7 +37,6 @@ for INSTANCE_SEED in "${INSTANCE_SEEDS[@]}"; do
                 --n-runs 20 \
                 --num-reads 100 \
                 --annealing-time 20 \
-                --overwrite \
                 --stop-on-error
         done
     done
