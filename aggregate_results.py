@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-GROUP_COLUMNS = ["n", "topology", "k", "average_cluster_size", "method"]
+GROUP_COLUMNS = ["n", "topology", "k", "average_cluster_size", "method", "solver_type"]
 REQUIRED = GROUP_COLUMNS + [
     "instance_seed", "method_quality", "method_energy_gap",
     "method_normalized_energy_gap", "method_normalized_hamming_distance",
@@ -37,11 +37,11 @@ def main() -> int:
     if data.empty:
         raise ValueError("Input CSV is empty")
 
-    numeric = [column for column in REQUIRED if column not in {"topology", "method"}]
+    numeric = [column for column in REQUIRED if column not in {"topology", "method", "solver_type"}]
     for column in numeric:
         data[column] = pd.to_numeric(data[column], errors="raise")
 
-    duplicate_key = ["n", "topology", "instance_seed", "k", "method"]
+    duplicate_key = ["n", "topology", "instance_seed", "k", "method", "solver_type"]
     duplicates = data.duplicated(duplicate_key, keep=False)
     if duplicates.any():
         rows = data.loc[duplicates, duplicate_key]

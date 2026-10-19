@@ -22,6 +22,7 @@ def parse_args():
  p=argparse.ArgumentParser(description="Plot aggregated GMC statistics")
  p.add_argument("--input-csv",type=Path,required=True); p.add_argument("--output-dir",type=Path,required=True)
  p.add_argument("--method",action="append",choices=("balanced","unbalanced")); p.add_argument("--topology",action="append")
+ p.add_argument("--solver-type",action="append",choices=("dwave","neal","exact"))
  p.add_argument("--format",choices=("png","pdf","svg"),default="png"); p.add_argument("--dpi",type=int,default=300)
  p.add_argument("--show",action="store_true"); p.add_argument("--quality-linthresh",type=float,default=1e-5)
  p.add_argument("--improvement-linthresh",type=float,default=25.0); return p.parse_args()
@@ -30,9 +31,9 @@ def plot_one(data, definition, output, args):
  x,y,lo,hi,title,ylabel,_=definition; fig,ax=plt.subplots(figsize=(8.5,5.5))
  colors={n:plt.get_cmap("tab10")(i%10) for i,n in enumerate(sorted(data.n.unique()))}
  styles={"balanced":"-","unbalanced":"--"}; markers={"balanced":"o","unbalanced":"s"}
- for (n,method),g in data.groupby(["n","method"],sort=True):
+ for (n,method,solver_type),g in data.groupby(["n","method","solver_type"],sort=True):
   g=g.sort_values(x); xv=g[x].to_numpy(float); yv=g[y].to_numpy(float)
-  ax.plot(xv,yv,color=colors[n],linestyle=styles.get(method,"-"),marker=markers.get(method,"o"),label=f"n={n}, {method}")
+  ax.plot(xv,yv,color=colors[n],linestyle=styles.get(method,"-"),marker=markers.get(method,"o"),label=f"n={n}, {method}, {solver_type}")
   if lo and hi: ax.fill_between(xv,g[lo].to_numpy(float),g[hi].to_numpy(float),color=colors[n],alpha=.18)
  ax.set_xscale("log",base=2); ax.set_xlabel("Number of clusters k" if x=="k" else "Average cluster size n/k")
  ax.set_ylabel(ylabel); ax.set_title(title); ax.grid(True,which="both",alpha=.3)
@@ -49,12 +50,13 @@ def plot_one(data, definition, output, args):
 
 def main():
  args=parse_args(); data=pd.read_csv(args.input_csv)
- required={"n","method","topology"}
+ required={"n","method","topology","solver_type"}
  for d in PLOTS: required.update(c for c in d[:4] if c)
  missing=sorted(required-set(data.columns))
  if missing: raise ValueError(f"Missing columns: {missing}")
  if args.method: data=data[data.method.isin(args.method)]
  if args.topology: data=data[data.topology.isin(args.topology)]
+ if args.solver_type: data=data[data.solver_type.isin(args.solver_type)]
  if data.empty: raise ValueError("No rows remain after filtering")
  for d in PLOTS:
   output=args.output_dir/f"{d[-1]}.{args.format}"; plot_one(data,d,output,args); print(f"Created: {output}")

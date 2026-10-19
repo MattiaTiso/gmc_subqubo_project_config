@@ -15,13 +15,13 @@ import numpy as np
 HAMMING_KEYS = ("normalized_hamming_distance_from_planted",)
 DETAIL_FIELDS = [
     "experiment_id", "n", "instance_seed", "topology", "k",
-    "average_cluster_size", "method", "run_type", "run_id", "source_file",
+    "average_cluster_size", "method", "solver_type", "run_type", "run_id", "source_file",
     "energy_gap", "normalized_hamming_distance", "frobenius_norm",
     "normalized_energy_gap", "quality",
 ]
 SUMMARY_FIELDS = [
     "experiment_id", "n", "instance_seed", "topology", "k",
-    "average_cluster_size", "method", "method_quality", "method_energy_gap",
+    "average_cluster_size", "method", "solver_type", "method_quality", "method_energy_gap",
     "method_normalized_energy_gap", "method_normalized_hamming_distance",
     "method_exact_solution", "random_quality_mean", "random_quality_median",
     "random_quality_std", "random_quality_q25", "random_quality_q75",
@@ -166,10 +166,10 @@ def upsert(path: Path, new_row: dict[str, Any]) -> None:
     if path.is_file() and path.stat().st_size:
         with path.open("r", newline="", encoding="utf-8") as stream:
             existing = list(csv.DictReader(stream))
-    target = tuple(str(new_row[key]) for key in ("experiment_id", "k", "method"))
+    target = tuple(str(new_row[key]) for key in ("experiment_id", "k", "method", "solver_type"))
     output, replaced = [], False
     for row in existing:
-        key = tuple(row.get(name, "") for name in ("experiment_id", "k", "method"))
+        key = tuple(row.get(name, "") for name in ("experiment_id", "k", "method", "solver_type"))
         if key == target:
             if not replaced:
                 output.append(new_row); replaced = True
@@ -219,6 +219,17 @@ def main() -> int:
     if csv_n and int(csv_n) != n:
         raise ValueError(f"CSV n={csv_n} differs from matrix n={n}")
 
+    method_payload = load_json(method_results)
+    method_solver_type = str(method_payload.get("solver_backend", "dwave"))
+    baseline_solver_types = {
+        str(row.get("solver_type", "dwave")).strip() or "dwave"
+        for row in selected
+    }
+    if baseline_solver_types != {method_solver_type}:
+        raise ValueError(
+            "Solver mismatch between method and baseline: "
+            f"method={method_solver_type!r}, baseline={sorted(baseline_solver_types)!r}"
+        )
     details, random_qualities = [], []
     for row in selected:
         try:
@@ -233,7 +244,7 @@ def main() -> int:
             "instance_seed": unique(selected, "instance_seed"),
             "topology": unique(selected, "topology"), "k": args.k,
             "average_cluster_size": n / args.k, "method": args.method,
-            "run_type": "random", "run_id": row.get("run_id", ""),
+            "solver_type": method_solver_type, "run_type": "random", "run_id": row.get("run_id", ""),
             "source_file": source, "energy_gap": gap,
             "normalized_hamming_distance": hamming, "frobenius_norm": norm,
             "normalized_energy_gap": normalized_gap, "quality": q,
@@ -241,7 +252,7 @@ def main() -> int:
     if not random_qualities:
         raise ValueError("No valid random baseline")
 
-    method_gap, method_hamming = extract_metrics(load_json(method_results))
+    method_gap, method_hamming = extract_metrics(method_payload)
     method_normalized_gap, method_quality = quality(
         method_gap, method_hamming, norm, n, args.divide_by_n)
     details.append({
@@ -249,7 +260,7 @@ def main() -> int:
         "instance_seed": unique(selected, "instance_seed"),
         "topology": unique(selected, "topology"), "k": args.k,
         "average_cluster_size": n / args.k, "method": args.method,
-        "run_type": "method", "run_id": "", "source_file": str(method_results),
+        "solver_type": method_solver_type, "run_type": "method", "run_id": "", "source_file": str(method_results),
         "energy_gap": method_gap, "normalized_hamming_distance": method_hamming,
         "frobenius_norm": norm, "normalized_energy_gap": method_normalized_gap,
         "quality": method_quality,
@@ -264,7 +275,7 @@ def main() -> int:
         "instance_seed": unique(selected, "instance_seed"),
         "topology": unique(selected, "topology"), "k": args.k,
         "average_cluster_size": n / args.k, "method": args.method,
-        "method_quality": method_quality, "method_energy_gap": method_gap,
+        "solver_type": method_solver_type, "method_quality": method_quality, "method_energy_gap": method_gap,
         "method_normalized_energy_gap": method_normalized_gap,
         "method_normalized_hamming_distance": method_hamming,
         "method_exact_solution": int(method_gap == 0 and method_hamming == 0),

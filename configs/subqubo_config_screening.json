@@ -1,0 +1,42 @@
+{
+  "experiment": {
+    "id": "__EXPERIMENT_ID__"
+  },
+  "solver": {
+    "type": "__SOLVER_TYPE__"
+  },
+  "instance": {
+    "directory": "experiments/__EXPERIMENT_ID__/qubo",
+    "metadata_file": "instance.json",
+    "arrays_file": "instance_arrays.npz"
+  },
+  "subqubo_output": {
+    "directory": "experiments/__EXPERIMENT_ID__/subqubo/k__K__",
+    "metadata_file": "decomposition.json",
+    "arrays_file": "subqubos.npz"
+  },
+  "dwave": {
+    "sampling_parameters": {
+      "num_reads": __NUM_READS__,
+      "annealing_time": __ANNEALING_TIME__,
+      "answer_mode": "histogram",
+      "auto_scale": true
+    }
+  },
+  "neal": {
+    "sampling_parameters": {
+      "num_reads": __NUM_READS__,
+      "num_sweeps": __NUM_SWEEPS__,
+      "beta_schedule_type": "geometric",
+      "seed": __SAMPLER_SEED__
+    }
+  },
+  "exact": {
+    "max_variables": __EXACT_MAX_VARIABLES__
+  },
+  "dwave_output": {
+    "directory": "screening_tests/__EXPERIMENT_ID__/__SOLVER_TYPE__/gmc/k__K__",
+    "metadata_file": "solver_results.json",
+    "arrays_file": "solver_solutions.npz"
+  }
+}

@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import binomtest, wilcoxon
 
-GROUP_COLUMNS = ["n", "topology", "k", "average_cluster_size", "method"]
+GROUP_COLUMNS = ["n", "topology", "k", "average_cluster_size", "method", "solver_type"]
 REQUIRED = GROUP_COLUMNS + ["instance_seed", "quality_difference", "quality_ratio", "quality_log_ratio"]
 
 
@@ -106,8 +106,16 @@ def main() -> int:
         output.append(row)
 
     result = pd.DataFrame(output)
-    result["wilcoxon_p_adjusted_bh"] = benjamini_hochberg(result["wilcoxon_p_value"].to_numpy(float))
-    result["sign_test_p_adjusted_bh"] = benjamini_hochberg(result["sign_test_p_value"].to_numpy(float))
+    result["wilcoxon_p_adjusted_bh"] = np.nan
+    result["sign_test_p_adjusted_bh"] = np.nan
+    for _, indexes in result.groupby("solver_type", dropna=False).groups.items():
+        index_list = list(indexes)
+        result.loc[index_list, "wilcoxon_p_adjusted_bh"] = benjamini_hochberg(
+            result.loc[index_list, "wilcoxon_p_value"].to_numpy(float)
+        )
+        result.loc[index_list, "sign_test_p_adjusted_bh"] = benjamini_hochberg(
+            result.loc[index_list, "sign_test_p_value"].to_numpy(float)
+        )
     result["statistically_significant"] = (
         (result["difference_ci_lower"] > 0)
         & (result["wilcoxon_p_adjusted_bh"] < args.alpha)

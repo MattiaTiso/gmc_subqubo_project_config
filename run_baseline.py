@@ -39,6 +39,11 @@ CSV_FIELDS = [
     "topology",
     "instance_seed",
     "baseline_seed",
+    "solver_type",
+    "num_reads",
+    "num_sweeps",
+    "sampler_seed",
+    "exact_max_variables",
     "run_id",
     "cluster_seed",
     "k",
@@ -384,8 +389,12 @@ def parse_arguments() -> argparse.Namespace:
     )
     parser.add_argument("--template", type=Path, required=True, help="Template JSON della baseline")
     parser.add_argument("--experiment-id", required=True, help="Identificatore univoco dell'esperimento")
-    parser.add_argument("--num-reads", type=int, required=True, help="Numero di letture D-Wave")
-    parser.add_argument("--annealing-time", type=float, required=True, help="Annealing time D-Wave")
+    parser.add_argument("--solver-type", choices=("dwave", "neal", "exact"), default="neal")
+    parser.add_argument("--num-reads", type=int, default=100)
+    parser.add_argument("--annealing-time", type=float, default=20.0)
+    parser.add_argument("--num-sweeps", type=int, default=1000)
+    parser.add_argument("--sampler-seed", type=int, default=42)
+    parser.add_argument("--exact-max-variables", type=int, default=16)
     parser.add_argument("--render-script", type=Path, default=Path("configs/render_config.py"))
     parser.add_argument("--resolved-config", type=Path, default=None, help="Percorso della configurazione renderizzata")
     parser.add_argument("--n", type=int, required=True, help="Numero di variabili QUBO")
@@ -430,7 +439,7 @@ def main() -> int:
             project_root
             / "baseline_tests"
             / args.experiment_id
-            / "baseline_config.resolved.json"
+            / f"baseline_config_{args.solver_type}.resolved.json"
         )
     else:
         config_path = args.resolved_config.expanduser()
@@ -438,10 +447,10 @@ def main() -> int:
             config_path = project_root / config_path
     config_path = config_path.resolve()
 
-    if args.num_reads <= 0:
-        raise ValueError("num_reads deve essere positivo")
-    if args.annealing_time <= 0:
-        raise ValueError("annealing_time deve essere positivo")
+    if args.num_reads <= 0 or args.num_sweeps <= 0:
+        raise ValueError("num_reads and num_sweeps must be positive")
+    if args.annealing_time <= 0 or args.exact_max_variables <= 0:
+        raise ValueError("annealing_time and exact_max_variables must be positive")
 
     if not template_path.is_file():
         raise FileNotFoundError(f"Template non trovato: {template_path}")
@@ -463,6 +472,14 @@ def main() -> int:
         f"NUM_READS={args.num_reads}",
         "--set",
         f"ANNEALING_TIME={args.annealing_time}",
+        "--set",
+        f"SOLVER_TYPE={args.solver_type}",
+        "--set",
+        f"NUM_SWEEPS={args.num_sweeps}",
+        "--set",
+        f"SAMPLER_SEED={args.sampler_seed}",
+        "--set",
+        f"EXACT_MAX_VARIABLES={args.exact_max_variables}",
     ]
     LOGGER.info("Render configurazione: %s", " ".join(render_command))
     subprocess.run(render_command, cwd=project_root, check=True)
@@ -484,7 +501,13 @@ def main() -> int:
         raise ValueError(
             f"Experiment ID renderizzato {experiment_id!r} diverso da {args.experiment_id!r}"
         )
-    paths = make_paths(config, project_root, args.csv)
+    csv_override = args.csv
+    if csv_override is None:
+        csv_override = (
+            Path("baseline_tests") / args.experiment_id
+            / f"baseline_results_{args.solver_type}.csv"
+        )
+    paths = make_paths(config, project_root, csv_override)
 
     instance_cfg = config["instance"]
     instance_dir = resolve_config_path(instance_cfg["directory"], project_root)
@@ -531,6 +554,11 @@ def main() -> int:
             "topology": args.topology,
             "instance_seed": args.instance_seed,
             "baseline_seed": args.baseline_seed,
+            "solver_type": args.solver_type,
+            "num_reads": args.num_reads,
+            "num_sweeps": args.num_sweeps,
+            "sampler_seed": args.sampler_seed,
+            "exact_max_variables": args.exact_max_variables,
             "run_id": run_id,
             "cluster_seed": cluster_seed,
             "k": args.k,

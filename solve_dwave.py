@@ -1,6 +1,6 @@
 
 #!/usr/bin/env python3
-"""Solve saved sub-QUBOs directly on the fixed D-Wave QPU and concatenate them."""
+"""Solve saved sub-QUBOs with D-Wave QPU, Neal, or an exact local solver."""
 from __future__ import annotations
 
 import argparse
@@ -153,39 +153,91 @@ def main() -> None:
     ):
         raise RuntimeError("Decomposition used another initial solution")
 
-    logical_to_physical = decode_logical_to_physical(
-        instance["logical_to_physical"]
-    )
-    topology_metadata = instance["topology_metadata"]
-    selected_solver = topology_metadata.get(
-        "selected_solver_name", topology_metadata["solver_name"]
-    )
-    expected_graph_id = topology_metadata.get("graph_id")
+    backend = config["solver"]["type"]
+    if backend not in {"dwave", "neal", "exact"}:
+        raise ValueError(
+            f"Unsupported solver backend {backend!r}; expected dwave, neal, or exact"
+        )
 
     try:
         import dimod
-        from dwave.system import DWaveSampler
     except ImportError as exc:
-        raise RuntimeError(
-            "dimod and dwave-system are required for quantum-annealer sampling"
-        ) from exc
+        raise RuntimeError("dimod is required for all solver backends") from exc
 
-    sampling_parameters = dict(dwave_cfg.get("sampling_parameters", {}))
-    sampler = DWaveSampler(solver=selected_solver, failover=False)
+    logical_to_physical = None
+    selected_solver = None
+    expected_graph_id = None
+    exact_max_variables = int(config["exact"].get("max_variables", 16))
 
-    cluster_results = []
-    local_solutions: dict[int, np.ndarray] = {}
-    total_client_wall_seconds = 0.0
-
-    try:
-        # A fallback solver is forbidden here: the physical mapping was created
-        # for this exact solver and working graph.
+    if backend == "dwave":
+        try:
+            from dwave.system import DWaveSampler
+        except ImportError as exc:
+            raise RuntimeError("dwave-system is required for the dwave backend") from exc
+        logical_to_physical = decode_logical_to_physical(
+            instance["logical_to_physical"]
+        )
+        topology_metadata = instance["topology_metadata"]
+        selected_solver = topology_metadata.get(
+            "selected_solver_name", topology_metadata["solver_name"]
+        )
+        expected_graph_id = topology_metadata.get("graph_id")
+        sampling_parameters = dict(config["dwave"].get("sampling_parameters", {}))
+        sampler = DWaveSampler(solver=selected_solver, failover=False)
         assert_same_working_graph(
             sampler,
             expected_solver=selected_solver,
             expected_graph_id=expected_graph_id,
         )
+    elif backend == "neal":
+        try:
+            import neal
+        except ImportError as exc:
+            raise RuntimeError(
+                "dwave-neal is required for the neal backend; install it with pip install dwave-neal"
+            ) from exc
+        sampling_parameters = dict(config["neal"].get("sampling_parameters", {}))
+        sampler = neal.SimulatedAnnealingSampler()
+    else:
+        oversized_clusters = []
+        for descriptor in decomposition["subqubos"]:
+            cluster_id = int(descriptor["cluster_id"])
+            global_variables = np.asarray(
+                subqubo_arrays[descriptor["variables_key"]],
+                dtype=int,
+            )
+            num_variables = len(global_variables)
+            if num_variables > exact_max_variables:
+                oversized_clusters.append(
+                    {
+                        "cluster_id": cluster_id,
+                        "num_variables": num_variables,
+                    }
+                )
 
+        if oversized_clusters:
+            description = ", ".join(
+                f"cluster {item['cluster_id']}: "
+                f"{item['num_variables']} variables"
+                for item in oversized_clusters
+            )
+            print(
+                "[SKIP] Exact backend not executed for "
+                f"k={decomposition['k']}: at least one SubQUBO exceeds "
+                f"the {exact_max_variables}-variable limit "
+                f"({description})."
+            )
+            return
+
+        sampling_parameters = {}
+        sampler = dimod.ExactSolver()
+
+    base_seed = sampling_parameters.get("seed")
+    cluster_results = []
+    local_solutions: dict[int, np.ndarray] = {}
+    total_client_wall_seconds = 0.0
+
+    try:
         for descriptor in decomposition["subqubos"]:
             cluster_id = int(descriptor["cluster_id"])
             local_matrix = np.asarray(
@@ -195,84 +247,92 @@ def main() -> None:
                 subqubo_arrays[descriptor["variables_key"]], dtype=int
             )
             local_offset = float(descriptor["offset"])
+            num_variables = len(global_variables)
 
-            physical_linear, physical_quadratic = local_qubo_to_physical(
-                local_matrix,
-                global_variables,
-                logical_to_physical,
-            )
-            validate_native_problem(
-                physical_linear,
-                physical_quadratic,
-                sampler,
-            )
+            if backend == "dwave":
+                linear, quadratic, physical_order = local_qubo_to_physical(
+                    local_matrix,
+                    global_variables,
+                    logical_to_physical,
+                )
+                bqm = dimod.BinaryQuadraticModel(
+                    linear, quadratic, local_offset, dimod.BINARY
+                )
+                validate_native_problem(linear, quadratic, sampler)
+                submitted_order = physical_order
+                physical_variables = physical_order
+                current_parameters = dict(sampling_parameters)
+            else:
+                linear, quadratic = symmetric_matrix_to_qubo(local_matrix)
+                for variable in range(num_variables):
+                    linear.setdefault(variable, 0.0)
+                bqm = dimod.BinaryQuadraticModel(
+                    linear, quadratic, local_offset, dimod.BINARY
+                )
+                submitted_order = list(range(num_variables))
+                physical_variables = None
+                current_parameters = dict(sampling_parameters)
+                if backend == "neal" and base_seed is not None:
+                    current_parameters["seed"] = int(base_seed) + cluster_id
+            started = time.perf_counter()
+            sampleset = sampler.sample(bqm, **current_parameters)
+            if hasattr(sampleset, "resolve"):
+                sampleset.resolve()
+            client_wall_seconds = time.perf_counter() - started
+            total_client_wall_seconds += client_wall_seconds
 
-            physical_order = [
-                logical_to_physical[int(global_variable)]
-                for global_variable in global_variables
-            ]
-            bqm = dimod.BinaryQuadraticModel(
-                physical_linear,
-                physical_quadratic,
-                local_offset,
-                dimod.BINARY,
-            )
-
-            start = time.perf_counter()
-            sampleset = sampler.sample(bqm, **sampling_parameters)
-            sampleset.resolve()
-            wall_seconds = time.perf_counter() - start
-            total_client_wall_seconds += wall_seconds
-
-            records = sampleset_records(sampleset, physical_order)
-            if not records:
+            if len(sampleset) == 0:
                 raise RuntimeError(f"No samples returned for cluster {cluster_id}")
-
-            best_record = records[0]
-            best_local = np.asarray(
-                [
-                    best_record["physical_sample"][str(qubit)]
-                    for qubit in physical_order
-                ],
+            best = sampleset.first
+            best_local_solution = np.asarray(
+                [int(best.sample[variable]) for variable in submitted_order],
                 dtype=np.int8,
             )
-            local_solutions[cluster_id] = best_local
-
-            recomputed_local_energy = float(
-                best_local @ local_matrix @ best_local + local_offset
+            recomputed_energy = float(
+                best_local_solution @ local_matrix @ best_local_solution
+                + local_offset
             )
             if not np.isclose(
-                recomputed_local_energy,
-                best_record["energy"],
-                rtol=1e-7,
-                atol=1e-7,
+                recomputed_energy, float(best.energy), rtol=1e-7, atol=1e-7
             ):
                 raise RuntimeError(
                     f"Energy mismatch for cluster {cluster_id}: "
-                    f"local={recomputed_local_energy}, "
-                    f"sampleset={best_record['energy']}"
+                    f"local={recomputed_energy}, sampler={best.energy}"
                 )
+
+            local_solutions[cluster_id] = best_local_solution
+            if backend == "exact":
+                sample_records = [{
+                    "sample": {
+                        str(variable): int(best.sample[variable])
+                        for variable in submitted_order
+                    },
+                    "energy": float(best.energy),
+                    "num_occurrences": int(best.num_occurrences),
+                }]
+            else:
+                sample_records = sampleset_records(sampleset, submitted_order)
 
             cluster_results.append(
                 {
                     "cluster_id": cluster_id,
                     "global_variables": global_variables.tolist(),
-                    "physical_variables": physical_order,
-                    "num_variables": len(global_variables),
-                    "num_quadratic_interactions": len(physical_quadratic),
-                    "best_local_solution": best_local.tolist(),
-                    "best_energy": float(best_record["energy"]),
-                    "best_num_occurrences": int(
-                        best_record["num_occurrences"]
-                    ),
-                    "client_wall_seconds": wall_seconds,
+                    "physical_variables": physical_variables,
+                    "num_variables": num_variables,
+                    "num_quadratic_interactions": len(quadratic),
+                    "best_local_solution": best_local_solution.tolist(),
+                    "best_energy": float(best.energy),
+                    "best_num_occurrences": int(best.num_occurrences),
+                    "client_wall_seconds": client_wall_seconds,
                     "timing": sampleset.info.get("timing", {}),
                     "problem_id": sampleset.info.get("problem_id"),
-                    "samples": records,
+                    "sampling_parameters": current_parameters,
+                    "samples": sample_records,
                 }
             )
     finally:
-        sampler.close()
+        if hasattr(sampler, "close"):
+            sampler.close()
 
     global_solution = np.empty(len(Q), dtype=np.int8)
     assigned = np.zeros(len(Q), dtype=bool)
@@ -320,6 +380,7 @@ def main() -> None:
             "initial_solution_sha256": instance[
                 "initial_solution_sha256"
             ],
+            "solver_backend": backend,
             "solver_name": selected_solver,
             "graph_id": expected_graph_id,
             "sampling_parameters": sampling_parameters,
@@ -328,15 +389,15 @@ def main() -> None:
             "global_solution": global_solution.tolist(),
             "global_metrics": global_metrics,
             "gsp_status": (
-                "not_computed: exact local ground energies are required; "
-                "all QPU energies and occurrence counts were saved"
+                "computed_exactly_per_subqubo" if backend == "exact" else
+                "not_computed: exact local ground energies are required"
             ),
         },
     )
     copy_config(
         config_path,
         output_dir,
-        f"dwave_config_k{decomposition['k']}.json",
+        f"solver_config_k{decomposition['k']}_{backend}.json",
     )
 
 
