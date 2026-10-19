@@ -95,7 +95,8 @@ A typical project layout is:
 │   ├── gmc_config.json
 │   ├── qubo_config.json
 │   ├── subqubo_config.json
-│   └── subqubo_config_baseline.json
+│   ├── subqubo_config_baseline.json
+│   └── subqubo_config_screening.json
 ├── experiments/
 │   └── <experiment_id>/
 │       ├── qubo/
@@ -104,8 +105,7 @@ A typical project layout is:
 │       │   ├── gmc_input.json
 │       │   └── gmc_input.npz
 │       ├── gmc/
-│       │   └── k<k>/
-│       │       └── clusters.json
+│       │   └── k<k>/clusters.json
 │       ├── subqubo/
 │       │   └── k<k>/
 │       │       ├── decomposition.json
@@ -114,34 +114,56 @@ A typical project layout is:
 │           └── k<k>/
 │               ├── dwave_results.json
 │               └── dwave_solutions.npz
+├── screening_tests/
+│   └── <experiment_id>/
+│       ├── neal/
+│       │   └── gmc/k<k>/
+│       │       ├── solver_config.resolved.json
+│       │       ├── solver_results.json
+│       │       └── solver_solutions.npz
+│       └── exact/
+│           └── gmc/k<k>/
+│               ├── solver_config.resolved.json
+│               ├── solver_results.json
+│               └── solver_solutions.npz
 ├── baseline_tests/
 │   └── <experiment_id>/
-│       ├── baseline_config.resolved.json
-│       ├── baseline_results.csv
-│       ├── quality_details.csv
-│       ├── quality_summary.csv
+│       ├── baseline_results_neal.csv
+│       ├── baseline_results_exact.csv
+│       ├── baseline_results_dwave.csv
 │       ├── gmc/
 │       ├── subqubo/
+│       ├── neal/
+│       ├── exact/
 │       ├── dwave/
 │       └── logs/
+├── analysis/
+│   ├── neal/
+│   ├── exact/
+│   └── dwave/
+├── requirements.txt
 ├── run_baseline.py
 ├── analyze_baseline.py
+├── aggregate_results.py
+├── run_statistical_tests.py
+├── select_candidates.py
 ├── plot_quality_metrics.py
 ├── build_subqubos_local.py
-└── solve_dwave.py
+├── solve_dwave.py
+├── 01_generate_qubos.sh
+├── 02_run_gmc.sh
+├── 03_build_and_solve_subqubos.sh
+├── 04_solve_gmc_screening.sh
+├── baseline_job.sh
+└── analysis_job.sh
 ```
 
-The baseline configuration should read the original QUBO from:
+The directories have distinct roles:
 
-```text
-experiments/<experiment_id>/qubo/
-```
-
-and write baseline outputs under:
-
-```text
-baseline_tests/<experiment_id>/
-```
+- `experiments/` stores the original QUBO, GMC decomposition, and real-QPU results;
+- `screening_tests/` stores GMC results produced locally with Neal or ExactSolver;
+- `baseline_tests/` stores balanced-random baseline runs for each solver;
+- `analysis/` stores aggregated metrics, statistical tests, candidate rankings, and plots.
 
 ---
 
