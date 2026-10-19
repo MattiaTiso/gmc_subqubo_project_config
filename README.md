@@ -1,20 +1,30 @@
 # GMC SubQUBO Baseline Evaluation
 
-This document describes how to:
+This project evaluates whether **GMC clustering** produces better SubQUBO decompositions than **balanced random clustering**.
 
-1. generate planted Posiform/QUBO instances;
-2. run GMC clustering for several values of `k`;
-3. build and solve the resulting SubQUBOs on D-Wave;
-4. generate balanced random-clustering baselines;
-5. compute quality, improvement index, and percentile;
-6. store cumulative CSV results;
-7. generate plots as a function of `k`.
+The workflow supports three solver backends:
 
-The workflow assumes that commands are executed from the project root.
+- `dwave`: real D-Wave QPU;
+- `neal`: local simulated annealing through `neal.SimulatedAnnealingSampler`;
+- `exact`: local brute-force solution through `dimod.ExactSolver`, limited to SubQUBOs with at most 16 variables.
+
+The comparison is always performed with the same backend on both sides:
+
+```text
+GMC + Neal  vs balanced random clustering + Neal
+GMC + Exact vs balanced random clustering + Exact
+GMC + QPU   vs balanced random clustering + QPU
+```
+
+Results produced by different backends must not be mixed in the same comparison.
+
+All commands in this document assume that they are executed from the project root.
 
 ---
 
 ## 1. Workflow overview
+
+### 1.1 Original QPU workflow
 
 ```text
 01_generate_qubos.sh
@@ -31,62 +41,127 @@ experiments/<experiment_id>/gmc/k<k>/clusters.json
         v
 03_build_and_solve_subqubos.sh
         |
-        v
+        +-----------------------------+
+        |                             |
+        v                             v
+experiments/<experiment_id>/     experiments/<experiment_id>/
+subqubo/k<k>/                    dwave/k<k>/
+```
+
+The `experiments/` directory contains the original problem, GMC decomposition, and real-QPU results only.
+
+### 1.2 Classical screening workflow
+
+The GMC SubQUBOs already built under `experiments/` are reused and solved with Neal or ExactSolver:
+
+```text
 experiments/<experiment_id>/subqubo/k<k>/
-experiments/<experiment_id>/dwave/k<k>/
+        |
+        v
+04_solve_gmc_screening.sh
         |
         +-----------------------------+
         |                             |
         v                             v
-run_baseline.py               original method results
-        |                             |
-        v                             |
-baseline_results.csv                  |
-        |                             |
-        +-------------+---------------+
-                      |
-                      v
-             analyze_baseline.py
-                      |
-                      v
-             quality_summary.csv
-                      |
-                      v
-          plot_quality_metrics.py
+screening_tests/<experiment_id>/ screening_tests/<experiment_id>/
+neal/gmc/k<k>/                  exact/gmc/k<k>/
 ```
 
-The original QUBO data remain under `experiments/`. Random baseline outputs are stored separately under `baseline_tests/`.
+Balanced random-clustering baselines are produced separately:
+
+```text
+baseline_job.sh
+        |
+        v
+baseline_tests/<experiment_id>/
+├── baseline_results_neal.csv
+├── baseline_results_exact.csv
+├── baseline_results_dwave.csv
+├── neal/k<k>/
+├── exact/k<k>/
+└── dwave/k<k>/
+```
+
+### 1.3 Statistical-analysis workflow
+
+```text
+baseline results + matching GMC result
+        |
+        v
+analyze_baseline.py
+        |
+        v
+quality_by_instance.csv
+        |
+        +--------------------------+
+        |                          |
+        v                          v
+aggregate_results.py     run_statistical_tests.py
+        |                          |
+        v                          v
+quality_by_configuration.csv   statistical_tests.csv
+        |                          |
+        +------------+-------------+
+                     |
+                     v
+             select_candidates.py
+                     |
+                     v
+             best_candidates.csv
+                     |
+                     v
+           plot_quality_metrics.py
+```
 
 ---
 
 ## 2. Requirements
 
-The scripts require Python 3 and the packages used by the project. The analysis and plotting steps require at least:
+The project requires Python 3 and the Ocean-related packages used by the selected backend.
+
+Install the analysis dependencies:
 
 ```bash
-python -m pip install numpy matplotlib
+python -m pip install numpy pandas scipy matplotlib dimod dwave-neal
 ```
 
-The D-Wave solving step also requires the configured Ocean environment and valid D-Wave credentials.
+Install Neal and ExactSolver support:
 
-Recommended validation before running an experiment:
+```bash
+python -m pip install dimod dwave-neal
+```
+
+Install the full Ocean SDK if needed:
+
+```bash
+python -m pip install dwave-ocean-sdk
+```
+
+The QPU workflow also requires valid D-Wave credentials and a configured Ocean environment.
+
+Recommended validation:
 
 ```bash
 python -m py_compile \
+    solve_dwave.py \
     run_baseline.py \
     analyze_baseline.py \
+    aggregate_results.py \
+    run_statistical_tests.py \
+    select_candidates.py \
     plot_quality_metrics.py
 
 bash -n 01_generate_qubos.sh
 bash -n 02_run_gmc.sh
 bash -n 03_build_and_solve_subqubos.sh
+bash -n 04_solve_gmc_screening.sh
+bash -n baseline_job.sh
+bash -n analysis_job.sh
 ```
 
 ---
 
-## 3. Expected project structure
-
-A typical project layout is:
+## 3. Project structure
 
 ```text
 .
@@ -97,6 +172,7 @@ A typical project layout is:
 │   ├── subqubo_config.json
 │   ├── subqubo_config_baseline.json
 │   └── subqubo_config_screening.json
+│
 ├── experiments/
 │   └── <experiment_id>/
 │       ├── qubo/
@@ -114,18 +190,18 @@ A typical project layout is:
 │           └── k<k>/
 │               ├── dwave_results.json
 │               └── dwave_solutions.npz
+│
 ├── screening_tests/
 │   └── <experiment_id>/
-│       ├── neal/
-│       │   └── gmc/k<k>/
-│       │       ├── solver_config.resolved.json
-│       │       ├── solver_results.json
-│       │       └── solver_solutions.npz
-│       └── exact/
-│           └── gmc/k<k>/
-│               ├── solver_config.resolved.json
-│               ├── solver_results.json
-│               └── solver_solutions.npz
+│       ├── neal/gmc/k<k>/
+│       │   ├── solver_config.resolved.json
+│       │   ├── solver_results.json
+│       │   └── solver_solutions.npz
+│       └── exact/gmc/k<k>/
+│           ├── solver_config.resolved.json
+│           ├── solver_results.json
+│           └── solver_solutions.npz
+│
 ├── baseline_tests/
 │   └── <experiment_id>/
 │       ├── baseline_results_neal.csv
@@ -137,19 +213,24 @@ A typical project layout is:
 │       ├── exact/
 │       ├── dwave/
 │       └── logs/
+│
 ├── analysis/
 │   ├── neal/
+│   │   ├── quality_by_instance.csv
+│   │   ├── quality_by_configuration.csv
+│   │   ├── statistical_tests.csv
+│   │   ├── best_candidates.csv
+│   │   └── plots/
 │   ├── exact/
 │   └── dwave/
-├── requirements.txt
+│
+├── solve_dwave.py
 ├── run_baseline.py
 ├── analyze_baseline.py
 ├── aggregate_results.py
 ├── run_statistical_tests.py
 ├── select_candidates.py
 ├── plot_quality_metrics.py
-├── build_subqubos_local.py
-├── solve_dwave.py
 ├── 01_generate_qubos.sh
 ├── 02_run_gmc.sh
 ├── 03_build_and_solve_subqubos.sh
@@ -158,160 +239,67 @@ A typical project layout is:
 └── analysis_job.sh
 ```
 
-The directories have distinct roles:
-
-- `experiments/` stores the original QUBO, GMC decomposition, and real-QPU results;
-- `screening_tests/` stores GMC results produced locally with Neal or ExactSolver;
-- `baseline_tests/` stores balanced-random baseline runs for each solver;
-- `analysis/` stores aggregated metrics, statistical tests, candidate rankings, and plots.
-
 ---
 
-## 4. Standard `01` -> `02` -> `03` workflow
+## 4. Original QPU workflow
 
-### 4.1 Generate Posiform/QUBO instances
+### 4.1 Generate planted Posiform/QUBO instances
 
-The first stage is implemented by `01_generate_qubos.sh`. It renders one QUBO configuration for every combination of `N_VALUES` and `INSTANCE_SEEDS`, then calls `prepare_instance_local.py`.
-
-The main user parameters are defined at the beginning of the script:
+Configure `01_generate_qubos.sh`, for example:
 
 ```bash
-N_VALUES=(128 256 512 1024 2048)
-INSTANCE_SEEDS=(42)
+N_VALUES=(128 256)
+INSTANCE_SEEDS=({42..51})
 SOLVER="Advantage2_system4"
-INITIAL_SEED_OFFSET=10000
-UNIQUENESS_CHECK_INTERVAL=100
-PYTHON_BIN="${PYTHON_BIN:-python}"
-OVERWRITE="${OVERWRITE:-0}"
 ```
 
-The experiment identifier is generated automatically as:
-
-```text
-posiform_n<N>_seed<INSTANCE_SEED>_<SOLVER_SAFE>
-```
-
-For example:
-
-```text
-posiform_n128_seed42_Advantage2_system4
-```
-
-The initial-solution seed is computed as:
-
-```text
-INITIAL_SEED = INSTANCE_SEED + INITIAL_SEED_OFFSET
-```
-
-With the default values, instance seed `42` produces initial seed `10042`.
-
-Run the generation stage with:
+Run:
 
 ```bash
 bash 01_generate_qubos.sh
 ```
 
-For each experiment, the script:
-
-1. creates `experiments/<experiment_id>/qubo/`;
-2. renders `configs/qubo_config.json` through `configs/render_config.py`;
-3. writes `qubo_config.resolved.json` in the experiment directory;
-4. runs `prepare_instance_local.py` with the resolved configuration;
-5. writes the command output to `logs/<experiment_id>_qubo.log`.
-
-The generated instance must contain at least:
+Experiment IDs are generated as:
 
 ```text
-experiments/<experiment_id>/qubo/instance.json
-experiments/<experiment_id>/qubo/instance_arrays.npz
+posiform_n<N>_seed<INSTANCE_SEED>_<SOLVER>
 ```
 
-Depending on the instance-preparation configuration, the same directory may also contain GMC input files such as:
+Example:
 
 ```text
-experiments/<experiment_id>/qubo/gmc_input.json
-experiments/<experiment_id>/qubo/gmc_input.npz
+posiform_n128_seed42_Advantage2_system4
 ```
 
-By default, an existing instance is skipped when `instance.json` is already present:
+### 4.2 Run GMC
 
-```text
-[SKIP] <experiment_id> already exists
-```
-
-To regenerate existing instances, set `OVERWRITE=1`:
+Configure the desired values of `k` in `02_run_gmc.sh`:
 
 ```bash
-OVERWRITE=1 bash 01_generate_qubos.sh
+K_VALUES=(2 4 8 16 32 64 128)
 ```
 
-To use a specific Python interpreter or virtual environment:
-
-```bash
-PYTHON_BIN=".venv/bin/python" bash 01_generate_qubos.sh
-```
-
-To validate the shell syntax without running the generation:
-
-```bash
-bash -n 01_generate_qubos.sh
-```
-
-To trace every executed command:
-
-```bash
-bash -x 01_generate_qubos.sh 2>&1 | tee logs/01_generate_qubo_debug.log
-```
-
-### 4.2 Run GMC for multiple `k` values
-
-Set the desired values in `02_run_gmc.sh`, for example:
-
-```bash
-K_VALUES=(2 4 8 16)
-```
-
-For local execution:
+Run locally:
 
 ```bash
 EXECUTION_MODE=direct bash 02_run_gmc.sh
 ```
 
-For Slurm execution:
+Or with Slurm:
 
 ```bash
 EXECUTION_MODE=slurm bash 02_run_gmc.sh
 ```
 
-The expected GMC output for each `k` is:
+Expected output:
 
 ```text
 experiments/<experiment_id>/gmc/k<k>/clusters.json
 ```
 
-Examples:
+### 4.3 Build and solve GMC SubQUBOs on the real QPU
 
-```text
-experiments/posiform_n128_seed42_Advantage2_system4/gmc/k2/clusters.json
-experiments/posiform_n128_seed42_Advantage2_system4/gmc/k4/clusters.json
-experiments/posiform_n128_seed42_Advantage2_system4/gmc/k8/clusters.json
-```
-
-To inspect a failure locally:
-
-```bash
-bash -x 02_run_gmc.sh 2>&1 | tee logs/02_run_gmc_debug.log
-```
-
-### 4.3 Build and solve SubQUBOs
-
-Set the same `K_VALUES` in `03_build_and_solve_subqubos.sh`:
-
-```bash
-K_VALUES=(2 4 8 16)
-NUM_READS=1000
-ANNEALING_TIME=20
-```
+`03_build_and_solve_subqubos.sh` remains dedicated to the real QPU.
 
 Run:
 
@@ -319,7 +307,7 @@ Run:
 bash 03_build_and_solve_subqubos.sh
 ```
 
-The expected outputs are:
+Expected outputs:
 
 ```text
 experiments/<experiment_id>/subqubo/k<k>/decomposition.json
@@ -328,127 +316,179 @@ experiments/<experiment_id>/dwave/k<k>/dwave_results.json
 experiments/<experiment_id>/dwave/k<k>/dwave_solutions.npz
 ```
 
-For detailed debugging:
+---
 
-```bash
-bash -x 03_build_and_solve_subqubos.sh \
-    2>&1 | tee logs/03_build_and_solve_debug.log
+## 5. Solve GMC SubQUBOs during classical screening
+
+The classical screening reuses the GMC decomposition under `experiments/` and writes only solver results under `screening_tests/`.
+
+The relevant files are:
+
+```text
+configs/subqubo_config_screening.json
+04_solve_gmc_screening.sh
 ```
 
-Then inspect the final lines:
+### 5.1 Neal screening
+
+Default parameters:
 
 ```bash
-tail -n 80 logs/03_build_and_solve_debug.log
+SOLVER_TYPE=neal
+N_VALUES=(128)
+INSTANCE_SEEDS=({42..51})
+K_VALUES=(2 4 8 16 32 64 128)
+NUM_READS=100
+NUM_SWEEPS=1000
+SAMPLER_SEED=42
+```
+
+Run:
+
+```bash
+SOLVER_TYPE=neal \
+NUM_READS=100 \
+NUM_SWEEPS=1000 \
+SAMPLER_SEED=42 \
+bash 04_solve_gmc_screening.sh
+```
+
+Outputs:
+
+```text
+screening_tests/<experiment_id>/neal/gmc/k<k>/solver_results.json
+screening_tests/<experiment_id>/neal/gmc/k<k>/solver_solutions.npz
+```
+
+### 5.2 ExactSolver screening
+
+ExactSolver is limited to:
+
+```text
+16 variables per SubQUBO
+```
+
+Run:
+
+```bash
+SOLVER_TYPE=exact \
+EXACT_MAX_VARIABLES=16 \
+bash 04_solve_gmc_screening.sh
+```
+
+Before starting ExactSolver, `solve_dwave.py` checks all SubQUBOs for the selected `k`.
+
+- If every SubQUBO has at most 16 variables, all are solved exactly.
+- If at least one SubQUBO exceeds 16 variables, the entire `k` configuration is skipped.
+- Partial exact solutions are never produced.
+
+For balanced `n=128` decompositions:
+
+```text
+k=2      approximately 64 variables: skipped
+k=4      approximately 32 variables: skipped
+k=8      16 variables: allowed
+k=16      8 variables: allowed
+k=32      4 variables: allowed
+k=64      2 variables: allowed
+k=128     1 variable: allowed
+```
+
+Outputs:
+
+```text
+screening_tests/<experiment_id>/exact/gmc/k<k>/solver_results.json
+screening_tests/<experiment_id>/exact/gmc/k<k>/solver_solutions.npz
+```
+
+### 5.3 Resume or overwrite
+
+Existing complete results are skipped by default.
+
+To regenerate them:
+
+```bash
+OVERWRITE=1 SOLVER_TYPE=neal bash 04_solve_gmc_screening.sh
 ```
 
 ---
 
-## 5. Generate balanced random baselines
+## 6. Generate balanced random baselines
 
-`run_baseline.py` creates random balanced clusters for a fixed instance and a fixed value of `k`. For each random run, it:
+`run_baseline.py` creates random balanced clusters for a fixed instance and `k`. For every run it:
 
-1. renders the baseline configuration;
-2. writes `clusters.json` with the instance checksums;
-3. calls `build_subqubos_local.py`;
-4. calls `solve_dwave.py`;
-5. archives each output using `_run_<id>`;
-6. appends the raw metrics to `baseline_results.csv`.
+1. generates a balanced random partition;
+2. writes `clusters.json`;
+3. builds the corresponding SubQUBOs;
+4. solves them with the selected backend;
+5. archives outputs with `_run_<id>`;
+6. appends raw metrics to a backend-specific CSV.
 
-### 5.1 Baseline configuration template
-
-The template should read the instance from `experiments` and save baseline outputs under `baseline_tests`:
-
-```json
-{
-  "experiment": {
-    "id": "__EXPERIMENT_ID__"
-  },
-  "instance": {
-    "directory": "experiments/__EXPERIMENT_ID__/qubo",
-    "metadata_file": "instance.json",
-    "arrays_file": "instance_arrays.npz"
-  },
-  "clustering": {
-    "directory": "baseline_tests/__EXPERIMENT_ID__/gmc/k__K__",
-    "clusters_file": "clusters.json"
-  },
-  "subqubo_output": {
-    "directory": "baseline_tests/__EXPERIMENT_ID__/subqubo/k__K__",
-    "metadata_file": "decomposition.json",
-    "arrays_file": "subqubos.npz"
-  },
-  "dwave": {
-    "sampling_parameters": {
-      "num_reads": __NUM_READS__,
-      "annealing_time": __ANNEALING_TIME__,
-      "answer_mode": "histogram",
-      "auto_scale": true
-    }
-  },
-  "dwave_output": {
-    "directory": "baseline_tests/__EXPERIMENT_ID__/dwave/k__K__",
-    "metadata_file": "dwave_results.json",
-    "arrays_file": "dwave_solutions.npz"
-  }
-}
-```
-
-### 5.2 Run five random baselines
-
-Example for `n=128`, `k=8`:
-
-```bash
-python run_baseline.py \
-    --template configs/subqubo_config_baseline.json \
-    --experiment-id posiform_n128_seed42_Advantage2_system4 \
-    --n 128 \
-    --k 8 \
-    --topology Advantage2_system4 \
-    --instance-seed 42 \
-    --baseline-seed 1234 \
-    --n-runs 5 \
-    --num-reads 1000 \
-    --annealing-time 20
-```
-
-For an inexpensive integration test, use one run and fewer reads:
-
-```bash
-python run_baseline.py \
-    --template configs/subqubo_config_baseline.json \
-    --experiment-id posiform_n128_seed42_Advantage2_system4 \
-    --n 128 \
-    --k 8 \
-    --topology Advantage2_system4 \
-    --instance-seed 42 \
-    --baseline-seed 1234 \
-    --n-runs 1 \
-    --num-reads 100 \
-    --annealing-time 20 \
-    --stop-on-error \
-    --verbose
-```
-
-Repeat the command for each tested value of `k`.
-
-> [!IMPORTANT]
-> `baseline_results.csv` may contain several values of `k`. The analysis script filters rows by both `experiment_id` and `k`.
-
-### 5.3 Baseline outputs
-
-After five runs, the baseline directories contain files such as:
+Supported backends:
 
 ```text
-clusters_run_0.json
-clusters_run_1.json
-...
-decomposition_run_0.json
-subqubos_run_0.npz
-dwave_results_run_0.json
-dwave_solutions_run_0.npz
+dwave
+neal
+exact
 ```
 
-The raw CSV contains one row per random run, including:
+### 6.1 Neal baseline example
+
+```bash
+python run_baseline.py \
+    --template configs/subqubo_config_baseline.json \
+    --experiment-id posiform_n128_seed42_Advantage2_system4 \
+    --n 128 \
+    --k 8 \
+    --topology Advantage2_system4 \
+    --instance-seed 42 \
+    --baseline-seed 42 \
+    --n-runs 10 \
+    --solver-type neal \
+    --num-reads 100 \
+    --num-sweeps 1000 \
+    --sampler-seed 42 \
+    --stop-on-error
+```
+
+Output CSV:
+
+```text
+baseline_tests/<experiment_id>/baseline_results_neal.csv
+```
+
+### 6.2 Exact baseline example
+
+```bash
+python run_baseline.py \
+    --template configs/subqubo_config_baseline.json \
+    --experiment-id posiform_n128_seed42_Advantage2_system4 \
+    --n 128 \
+    --k 8 \
+    --topology Advantage2_system4 \
+    --instance-seed 42 \
+    --baseline-seed 42 \
+    --n-runs 5 \
+    --solver-type exact \
+    --exact-max-variables 16 \
+    --stop-on-error
+```
+
+Output CSV:
+
+```text
+baseline_tests/<experiment_id>/baseline_results_exact.csv
+```
+
+### 6.3 Backend-specific outputs
+
+```text
+baseline_tests/<experiment_id>/neal/k<k>/
+baseline_tests/<experiment_id>/exact/k<k>/
+baseline_tests/<experiment_id>/dwave/k<k>/
+```
+
+The raw CSV records include:
 
 ```text
 experiment_id
@@ -456,6 +496,11 @@ n
 topology
 instance_seed
 baseline_seed
+solver_type
+num_reads
+num_sweeps
+sampler_seed
+exact_max_variables
 run_id
 cluster_seed
 k
@@ -468,395 +513,188 @@ error
 
 ---
 
-## 6. Quality metrics and CSV analysis
+## 7. Statistical analysis
 
-`analyze_baseline.py` compares one method result against the random balanced baseline having the same `experiment_id` and `k`.
+The analysis compares GMC with balanced random clustering using the same solver backend (`neal`, `exact`, or `dwave`). For each instance seed and `k`, the GMC result is compared with repeated random balanced decompositions.
 
-### 6.1 Quality
-
-The normalized energy gap is:
+Solution quality combines energetic and structural error:
 
 ```text
 normalized_energy_gap = energy_gap / ||Q||_F
-```
-
-The quality error is:
-
-```text
 quality = normalized_energy_gap * normalized_hamming_distance
 ```
 
-Lower values are better. A quality of zero corresponds to the planted optimum under the unique-solution assumption.
-
-### 6.2 Improvement index
-
-The random baseline is the median random quality:
+Lower quality is better. The relative GMC advantage is summarized by:
 
 ```text
-baseline_quality = median(random_qualities)
+quality_difference = random_quality_median - GMC_quality
+quality_ratio = (GMC_quality + epsilon) / (random_quality_median + epsilon)
+improvement_index = 100 * quality_difference / random_quality_median
 ```
 
-The improvement index is:
+GMC is favorable when `quality_difference > 0`, `quality_ratio < 1`, and `improvement_index > 0`.
 
-```text
-I = 100 * (baseline_quality - method_quality) / baseline_quality
-```
+Results are aggregated across independent instance seeds for each `(n, k, method, solver_type)`. The analysis summarizes absolute performance, variability between instances, the fraction of improved seeds, exact-solution rate, uncertainty, and paired statistical evidence. Wilcoxon signed-rank and sign tests are reported with Benjamini-Hochberg correction across the tested values of `k`.
 
-Interpretation:
+The plots show how absolute performance and the GMC/random comparison change with `k` and with average SubQUBO size `n/k`. Quality, energy gap, and Hamming distance describe solution accuracy; improvement index and quality ratio describe the advantage over random clustering; fraction improved describes its consistency across instance seeds. Lines summarize behavior across seeds and bands show variability.
 
-- `I > 0`: the method improves over the median random baseline;
-- `I = 0`: the method matches the median random baseline;
-- `I < 0`: the method is worse than the median random baseline;
-- `I = 100`: the method quality is zero.
-
-### 6.3 Percentile
-
-The percentile is:
-
-```text
-P = 100 * count(random_quality >= method_quality) / number_of_random_runs
-```
-
-For five random runs, the possible values are:
-
-```text
-0, 20, 40, 60, 80, 100
-```
-
-### 6.4 Analyze a balanced result
-
-```bash
-python analyze_baseline.py \
-    --baseline-csv baseline_tests/posiform_n128_seed42_Advantage2_system4/baseline_results.csv \
-    --experiment-id posiform_n128_seed42_Advantage2_system4 \
-    --k 8 \
-    --method balanced \
-    --method-results experiments/posiform_n128_seed42_Advantage2_system4/dwave/k8/dwave_results.json \
-    --instance-arrays experiments/posiform_n128_seed42_Advantage2_system4/qubo/instance_arrays.npz \
-    --summary-output analysis/quality_summary.csv
-```
-
-### 6.5 Analyze an unbalanced result
-
-```bash
-python analyze_baseline.py \
-    --baseline-csv baseline_tests/posiform_n128_seed42_Advantage2_system4/baseline_results.csv \
-    --experiment-id posiform_n128_seed42_Advantage2_system4 \
-    --k 8 \
-    --method unbalanced \
-    --method-results experiments/posiform_n128_seed42_Advantage2_system4/dwave_unbalanced/k8/dwave_results.json \
-    --instance-arrays experiments/posiform_n128_seed42_Advantage2_system4/qubo/instance_arrays.npz \
-    --summary-output analysis/quality_summary.csv
-```
-
-Adjust the unbalanced result path to the actual project layout.
-
-### 6.6 Cumulative summary behavior
-
-`quality_summary.csv` uses the following unique key:
-
-```text
-(experiment_id, k, method)
-```
-
-Therefore:
-
-- a new `k` is appended;
-- `balanced` and `unbalanced` can coexist for the same `k`;
-- rerunning the same `(experiment_id, k, method)` replaces only that row;
-- results for other values of `k`, methods, or experiments are preserved.
-
-The summary includes:
-
-```text
-experiment_id
-n
-k
-method
-topology
-instance_seed
-method_quality
-method_energy_gap
-method_normalized_hamming_distance
-random_quality_mean
-random_quality_median
-random_quality_std
-random_quality_min
-random_quality_max
-improvement_index
-percentile
-n_random_runs
-frobenius_norm
-gap_normalization
-```
-
-> [!TIP]
-> Use the same `--summary-output` path for all experiments and values of `k` if you want a single CSV for cross-size plots.
+`select_candidates.py` combines effect size, consistency, uncertainty, statistical evidence, and exact-solution rate. Configurations are classified as `strong`, `promising`, `uncertain`, or `not_recommended`.
 
 ---
 
-## 7. Plot the cumulative results
+## 8. Recommended screening strategy
 
-`plot_quality_metrics.py` generates four independent plots:
+### Stage 1: Neal screening
 
-```text
-quality_vs_k.png
-energy_gap_vs_k.png
-hamming_distance_vs_k.png
-improvement_index_vs_k.png
-```
-
-Each curve represents a pair `(n, method)`:
-
-- color identifies `n`;
-- a solid line with circles identifies `balanced`;
-- a dashed line with squares identifies `unbalanced`.
-
-### 7.1 Plot all available data
-
-```bash
-python plot_quality_metrics.py \
-    --input-csv analysis/quality_summary.csv \
-    --output-dir analysis/plots
-```
-
-### 7.2 Plot only balanced results
-
-```bash
-python plot_quality_metrics.py \
-    --input-csv analysis/quality_summary.csv \
-    --output-dir analysis/plots/balanced \
-    --method balanced
-```
-
-### 7.3 Plot both methods explicitly
-
-```bash
-python plot_quality_metrics.py \
-    --input-csv analysis/quality_summary.csv \
-    --output-dir analysis/plots/comparison \
-    --method balanced \
-    --method unbalanced
-```
-
-### 7.4 Plot selected experiments
-
-```bash
-python plot_quality_metrics.py \
-    --input-csv analysis/quality_summary.csv \
-    --output-dir analysis/plots/selected \
-    --experiment-id posiform_n128_seed42_Advantage2_system4 \
-    --experiment-id posiform_n256_seed42_Advantage2_system4
-```
-
-### 7.5 Export publication-friendly files
-
-PDF:
-
-```bash
-python plot_quality_metrics.py \
-    --input-csv analysis/quality_summary.csv \
-    --output-dir analysis/plots/pdf \
-    --format pdf
-```
-
-SVG:
-
-```bash
-python plot_quality_metrics.py \
-    --input-csv analysis/quality_summary.csv \
-    --output-dir analysis/plots/svg \
-    --format svg
-```
-
-High-resolution PNG:
-
-```bash
-python plot_quality_metrics.py \
-    --input-csv analysis/quality_summary.csv \
-    --output-dir analysis/plots/png \
-    --format png \
-    --dpi 300
-```
-
----
-
-## 8. Complete practical example
-
-The following example assumes:
+For example:
 
 ```text
 n = 128
-seed = 42
-topology = Advantage2_system4
-k = 2, 4, 8
-method = balanced and unbalanced
+instance seeds = 42...51
+random baselines = 10
+k = 2, 4, 8, 16, 32, 64, 128
 ```
 
-### Step 1: generate the instance
+Run:
 
 ```bash
-bash 01_generate_qubos.sh
+SOLVER_TYPE=neal bash 04_solve_gmc_screening.sh
+SOLVER_TYPE=neal bash baseline_job.sh
+MIN_INSTANCES=10 SOLVER_TYPE=neal bash analysis_job.sh
 ```
 
-### Step 2: run GMC
+Use `best_candidates.csv` to select the most promising values of `k`.
 
-Configure:
+### Stage 2: Exact confirmation
+
+Select Neal candidates compatible with the 16-variable threshold. For `n=128`, this generally means:
+
+```text
+k >= 8
+```
+
+Run:
 
 ```bash
-K_VALUES=(2 4 8)
+SOLVER_TYPE=exact EXACT_MAX_VARIABLES=16 bash 04_solve_gmc_screening.sh
+SOLVER_TYPE=exact EXACT_MAX_VARIABLES=16 bash baseline_job.sh
+MIN_INSTANCES=10 SOLVER_TYPE=exact bash analysis_job.sh
 ```
 
-Then run:
+### Stage 3: QPU validation
+
+When the QPU is available, validate only a small number of candidates:
+
+- strongest candidate;
+- intermediate candidate;
+- unfavorable or control candidate.
+
+---
+
+## 9. Candidate acceptance guidelines
+
+A convincing candidate should ideally show:
+
+```text
+quality_ratio_median < 1
+fraction_improved >= 0.8
+difference_ci_lower > 0
+wilcoxon_p_adjusted_bh < 0.05
+candidate_class = strong
+```
+
+It should also have:
+
+- acceptable absolute quality;
+- non-worsening energy gap;
+- non-worsening Hamming distance;
+- reasonably narrow IQR;
+- confirmation across Neal and Exact when possible.
+
+---
+
+## 10. Producing balanced results from unbalanced GMC clusters
+
+The original GMC output can contain clusters of different sizes. To compare the unbalanced decomposition with a balanced version derived from the same GMC result, preserve the unbalanced outputs before rebuilding the SubQUBOs.
+
+1. Run GMC and the standard SubQUBO workflow for the unbalanced result:
 
 ```bash
-EXECUTION_MODE=slurm bash 02_run_gmc.sh
+bash 02_run_gmc.sh
+bash 03_build_and_solve_subqubos.sh
 ```
 
-### Step 3: build and solve the original SubQUBOs
+2. Copy the complete experiment tree and preserve the original unbalanced result:
+
+```bash
+cp -r experiments experiments_bal
+mv experiments experiments_unbal
+mv experiments_bal experiments
+```
+
+After these commands, `experiments_unbal/` contains the original unbalanced result, while `experiments/` is the working copy used to generate the balanced result.
+
+3. In `build_subqubos_local.py`, enable the balancing step:
+
+```python
+bal_clusters = balanced_clusters(clusters, len(Q))
+```
+
+Use `bal_clusters` instead of `clusters` in the subsequent SubQUBO construction.
+
+4. Ensure that rebuilding is enabled:
+
+```bash
+OVERWRITE_SUBQUBO=1
+OVERWRITE_DWAVE=1
+```
+
+5. Rebuild and solve the SubQUBOs:
 
 ```bash
 bash 03_build_and_solve_subqubos.sh
 ```
 
-### Step 4: generate random baselines
+At the end:
 
-```bash
-EXPERIMENT_ID="posiform_n128_seed42_Advantage2_system4"
-
-for K in 2 4 8; do
-    python run_baseline.py \
-        --template configs/subqubo_config_baseline.json \
-        --experiment-id "${EXPERIMENT_ID}" \
-        --n 128 \
-        --k "${K}" \
-        --topology Advantage2_system4 \
-        --instance-seed 42 \
-        --baseline-seed 1234 \
-        --n-runs 5 \
-        --num-reads 1000 \
-        --annealing-time 20
-done
+```text
+experiments/         balanced GMC-derived results
+experiments_unbal/   original unbalanced GMC results
 ```
 
-### Step 5: analyze balanced results
-
-```bash
-mkdir -p analysis
-EXPERIMENT_ID="posiform_n128_seed42_Advantage2_system4"
-
-for K in 2 4 8; do
-    python analyze_baseline.py \
-        --baseline-csv "baseline_tests/${EXPERIMENT_ID}/baseline_results.csv" \
-        --experiment-id "${EXPERIMENT_ID}" \
-        --k "${K}" \
-        --method balanced \
-        --method-results "experiments/${EXPERIMENT_ID}/dwave/k${K}/dwave_results.json" \
-        --instance-arrays "experiments/${EXPERIMENT_ID}/qubo/instance_arrays.npz" \
-        --summary-output analysis/quality_summary.csv
-done
-```
-
-### Step 6: analyze unbalanced results
-
-Use the actual unbalanced output path used by the project:
-
-```bash
-EXPERIMENT_ID="posiform_n128_seed42_Advantage2_system4"
-
-for K in 2 4 8; do
-    python analyze_baseline.py \
-        --baseline-csv "baseline_tests/${EXPERIMENT_ID}/baseline_results.csv" \
-        --experiment-id "${EXPERIMENT_ID}" \
-        --k "${K}" \
-        --method unbalanced \
-        --method-results "experiments/${EXPERIMENT_ID}/dwave_unbalanced/k${K}/dwave_results.json" \
-        --instance-arrays "experiments/${EXPERIMENT_ID}/qubo/instance_arrays.npz" \
-        --summary-output analysis/quality_summary.csv
-done
-```
-
-### Step 7: generate the plots
-
-```bash
-python plot_quality_metrics.py \
-    --input-csv analysis/quality_summary.csv \
-    --output-dir analysis/plots \
-    --dpi 300
-```
+When analyzing the two variants, identify them explicitly with `--method balanced` and `--method unbalanced` so both can coexist in the cumulative analysis without overwriting each other.
 
 ---
 
-## 9. Multi-size analysis
+## 11. Reproducibility checklist
 
-To compare several QUBO sizes, write all analyses to the same summary CSV.
-
-Example:
-
-```bash
-SUMMARY="analysis/quality_summary.csv"
-
-for EXPERIMENT_ID in \
-    posiform_n128_seed42_Advantage2_system4 \
-    posiform_n256_seed42_Advantage2_system4
-do
-    if [[ "${EXPERIMENT_ID}" == *"n128"* ]]; then
-        N=128
-    else
-        N=256
-    fi
-
-    for K in 2 4 8 16; do
-        python analyze_baseline.py \
-            --baseline-csv "baseline_tests/${EXPERIMENT_ID}/baseline_results.csv" \
-            --experiment-id "${EXPERIMENT_ID}" \
-            --k "${K}" \
-            --method balanced \
-            --method-results "experiments/${EXPERIMENT_ID}/dwave/k${K}/dwave_results.json" \
-            --instance-arrays "experiments/${EXPERIMENT_ID}/qubo/instance_arrays.npz" \
-            --summary-output "${SUMMARY}"
-    done
-done
-```
-
-Then plot all sizes:
-
-```bash
-python plot_quality_metrics.py \
-    --input-csv analysis/quality_summary.csv \
-    --output-dir analysis/plots/all_sizes \
-    --dpi 300
-```
-
-The plots will contain one curve per `(n, method)` pair.
-
----
-
-
-
-## 10. Reproducibility recommendations
-
-For every reported experiment, preserve:
+Preserve for every reported experiment:
 
 - `experiment_id`;
 - QUBO size `n`;
 - topology;
-- planted-instance seed;
-- tested `k` values;
+- instance seed;
+- initial-solution seed;
+- tested values of `k`;
 - GMC configuration;
-- D-Wave `num_reads`;
-- D-Wave `annealing_time`;
+- `solver_type`;
+- Neal `num_reads`, `num_sweeps`, and seed;
+- ExactSolver variable limit;
+- QPU `num_reads` and `annealing_time`;
 - baseline seed;
-- number of random baseline runs;
-- the resolved configuration files;
-- raw D-Wave result JSON files;
-- the cumulative analysis CSV.
+- number of baseline runs;
+- resolved configuration files;
+- raw solver-result JSON files;
+- instance-level CSV;
+- configuration-level CSV;
+- statistical-test CSV;
+- candidate-ranking CSV.
 
 ---
 
-## 11. Main commands reference
+## 12. Main commands
 
-Generate Posiform/QUBO instances:
+Generate instances:
 
 ```bash
 bash 01_generate_qubos.sh
@@ -868,62 +706,43 @@ Run GMC:
 EXECUTION_MODE=slurm bash 02_run_gmc.sh
 ```
 
-Build and solve SubQUBOs:
+Build and solve original GMC SubQUBOs on the QPU:
 
 ```bash
 bash 03_build_and_solve_subqubos.sh
 ```
 
-Generate random baselines:
+Solve existing GMC SubQUBOs with Neal:
+
+```bash
+SOLVER_TYPE=neal bash 04_solve_gmc_screening.sh
+```
+
+Solve compatible GMC SubQUBOs exactly:
+
+```bash
+SOLVER_TYPE=exact EXACT_MAX_VARIABLES=16 bash 04_solve_gmc_screening.sh
+```
+
+Generate balanced random baselines:
+
+```bash
+SOLVER_TYPE=neal bash baseline_job.sh
+```
+
+Analyze and rank candidates:
+
+```bash
+SOLVER_TYPE=neal MIN_INSTANCES=10 bash analysis_job.sh
+```
+
+Display script options:
 
 ```bash
 python run_baseline.py --help
-```
-
-Analyze quality:
-
-```bash
 python analyze_baseline.py --help
-```
-
-Generate plots:
-
-```bash
+python aggregate_results.py --help
+python run_statistical_tests.py --help
+python select_candidates.py --help
 python plot_quality_metrics.py --help
 ```
----
-
-## 12. Practical Tip to execute a balanced Test
-
-Here we explain how to get comparable balanced results to the unbalanced ones. Follow these steps:
-
-Firstly, execute an unbalanced test. Name the corresponding output directory with ```experiments ```. Make another directory named ```experiments_bal ```.
-
-Execute 
-```bash
-bash 02_run_gmc.sh
-```
-and 
-```bash
-bash 03_build_and_solve_subqubos.sh
-```
-
-Copy all files and subdirectories of ```experiments``` in ```experiments_bal ```:
-```bash
-cp -r experiments/* experiments_bal/
-```
-Rename the folder ```experiments ``` with ```experiments_unbal ``` and the ```experiments_bal ``` with ```experiments```
-
-Be sure that  ```OVERWRITE_SUBQUBO```  and ```OVERWRITE_DWAVE``` are set to be ```1```
-
-Go to ```build_subqubos_local.py``` and uncomment the line 
-```bash
- bal_clusters=balanced_clusters(clusters, len(Q))
-```
-In the next lines of the code, replace any istance of ```clusters ``` with ```bal_clusters```
-
-Execute 
-```bash
-bash 03_build_and_solve_subqubos.sh
-```
-Now, in the ```experiments``` folder we have the balanced results, and in ```experiments_unbal``` the unbalanced ones.
