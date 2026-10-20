@@ -41,7 +41,7 @@ def plot_one(data, definition, output, args):
  elif y=="method_energy_gap_median" and (data[y]==0).any():
   positive=data.loc[data[y]>0,y]; threshold=max(float(positive.min())/10,1e-12) if len(positive) else 1e-12
   ax.set_yscale("symlog",linthresh=threshold,base=10)
- elif y=="improvement_index_median": ax.set_yscale("symlog",linthresh=args.improvement_linthresh,base=10); ax.axhline(0,color="black",linewidth=.9,linestyle=":")
+ elif y=="improvement_index_median": ax.axhline(0,color="black",linewidth=.9,linestyle=":")
  elif y=="quality_ratio_median": ax.set_yscale("log",base=10); ax.axhline(1,color="black",linewidth=.9,linestyle=":")
  elif y=="fraction_improved": ax.set_ylim(-.02,1.02); ax.axhline(.5,color="black",linewidth=.9,linestyle=":")
  ax.legend(); fig.tight_layout(); output.parent.mkdir(parents=True,exist_ok=True); fig.savefig(output,dpi=args.dpi,bbox_inches="tight")
