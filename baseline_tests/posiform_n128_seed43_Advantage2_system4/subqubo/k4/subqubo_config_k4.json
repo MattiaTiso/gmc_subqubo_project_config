@@ -3,7 +3,7 @@
     "id": "posiform_n128_seed43_Advantage2_system4"
   },
   "solver": {
-    "type": "neal"
+    "type": "exact"
   },
   "instance": {
     "directory": "experiments/posiform_n128_seed43_Advantage2_system4/qubo",
@@ -36,10 +36,10 @@
     }
   },
   "exact": {
-    "max_variables": 16
+    "max_variables": 32
   },
   "dwave_output": {
-    "directory": "baseline_tests/posiform_n128_seed43_Advantage2_system4/neal/k4",
+    "directory": "baseline_tests/posiform_n128_seed43_Advantage2_system4/exact/k4",
     "metadata_file": "dwave_results.json",
     "arrays_file": "dwave_solutions.npz"
   }

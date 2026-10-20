@@ -2,6 +2,9 @@
   "experiment": {
     "id": "posiform_n256_seed50_Advantage2_system4"
   },
+  "solver": {
+    "type": "exact"
+  },
   "instance": {
     "directory": "experiments/posiform_n256_seed50_Advantage2_system4/qubo",
     "metadata_file": "instance.json",
@@ -18,14 +21,25 @@
   },
   "dwave": {
     "sampling_parameters": {
-      "num_reads": 100,
+      "num_reads": 20,
       "annealing_time": 20.0,
       "answer_mode": "histogram",
       "auto_scale": true
     }
   },
+  "neal": {
+    "sampling_parameters": {
+      "num_reads": 20,
+      "num_sweeps": 500,
+      "beta_schedule_type": "geometric",
+      "seed": 42
+    }
+  },
+  "exact": {
+    "max_variables": 16
+  },
   "dwave_output": {
-    "directory": "baseline_tests/posiform_n256_seed50_Advantage2_system4/dwave/k32",
+    "directory": "baseline_tests/posiform_n256_seed50_Advantage2_system4/exact/k32",
     "metadata_file": "dwave_results.json",
     "arrays_file": "dwave_solutions.npz"
   }

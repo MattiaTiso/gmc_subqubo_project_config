@@ -5,9 +5,9 @@ PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$PROJECT_ROOT"
 
 # -------------------- SCREENING PARAMETERS --------------------
-SOLVER_TYPE="${SOLVER_TYPE:-neal}"  # neal | exact
+SOLVER_TYPE=exact # neal | exact
 
-N_VALUES=(128)
+N_VALUES=(128 256)
 INSTANCE_SEEDS=({42..51})
 K_VALUES=(2 4 8 16 32 64 128)
 
