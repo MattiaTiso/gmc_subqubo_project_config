@@ -6,7 +6,7 @@ cd "$PROJECT_ROOT"
 
 # -------------------- SCREENING PARAMETERS --------------------
 # Active screening step:
-SOLVER_TYPE="${SOLVER_TYPE:-exact}"       # neal | exact | dwave
+SOLVER_TYPE="${SOLVER_TYPE:-neal}"       # neal | exact | dwave
 METHOD="${METHOD:-balanced}"
 N_VALUES=(128 256)
 INSTANCE_SEEDS=({42..51})

@@ -10,8 +10,8 @@ K_VALUES=(2 4 8 16 32 64 128)
 NUM_READS=100
 ANNEALING_TIME=20
 PYTHON_BIN="${PYTHON_BIN:-python}"
-OVERWRITE_SUBQUBO="${OVERWRITE_SUBQUBO:-1}"
-OVERWRITE_DWAVE="${OVERWRITE_DWAVE:-1}"
+OVERWRITE_SUBQUBO=1
+OVERWRITE_DWAVE=1
 # ---------------------------------------------------------
 
 DEBUG_LOG="logs/03_build_and_solve_subqubos_debug.log"
@@ -78,13 +78,13 @@ while IFS= read -r EXPERIMENT_DIR; do
             echo "[SKIP] Sub-QUBOs already exist for ${EXPERIMENT_ID}, k=${K}"
         fi
 
-        if [[ ! -f "$DWAVE_RESULT_FILE" || ! -f "$DWAVE_ARRAYS_FILE" || "$OVERWRITE_DWAVE" == "1" ]]; then
-            echo "[RUN] Solving sub-QUBOs on D-Wave for ${EXPERIMENT_ID}, k=${K}"
-            "$PYTHON_BIN" solve_dwave.py \
-                --config "$RESOLVED_CONFIG" \
-                2>&1 | tee "logs/${EXPERIMENT_ID}_dwave_k${K}.log"
-        else
-            echo "[SKIP] D-Wave outputs already exist for ${EXPERIMENT_ID}, k=${K}"
-        fi
+       # if [[ ! -f "$DWAVE_RESULT_FILE" || ! -f "$DWAVE_ARRAYS_FILE" || "$OVERWRITE_DWAVE" == "1" ]]; then
+       #     echo "[RUN] Solving sub-QUBOs on D-Wave for ${EXPERIMENT_ID}, k=${K}"
+       #     "$PYTHON_BIN" solve_dwave.py \
+       #         --config "$RESOLVED_CONFIG" \
+       #         2>&1 | tee "logs/${EXPERIMENT_ID}_dwave_k${K}.log"
+       # else
+       #     echo "[SKIP] D-Wave outputs already exist for ${EXPERIMENT_ID}, k=${K}"
+       # fi
     done
 done

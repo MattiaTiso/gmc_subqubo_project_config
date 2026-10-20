@@ -21,7 +21,7 @@ EXACT_MAX_VARIABLES="${EXACT_MAX_VARIABLES:-16}"
 ANNEALING_TIME="${ANNEALING_TIME:-20}"
 
 PYTHON_BIN="${PYTHON_BIN:-python}"
-OVERWRITE="${OVERWRITE:-0}"
+OVERWRITE=1
 TOPOLOGY="Advantage2_system4"
 # --------------------------------------------------------------
 

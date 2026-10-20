@@ -1,5 +1,5 @@
 INSTANCE_SEEDS=({42..51})
-SOLVER_TYPE=exact
+SOLVER_TYPE=neal
 NUM_READS=20
 NUM_SWEEPS=500
 SAMPLER_SEED=42
@@ -50,8 +50,8 @@ for INSTANCE_SEED in "${INSTANCE_SEEDS[@]}"; do
                 --sampler-seed "${SAMPLER_SEED}" \
                 --exact-max-variables "${EXACT_MAX_VARIABLES}" \
                 --overwrite \
-                --stop-on-error
-                #--rerun \
+                --stop-on-error \
+                --rerun \
                 
         done
     done

@@ -1,0 +1,42 @@
+{
+  "experiment": {
+    "id": "posiform_n128_seed47_Advantage2_system4"
+  },
+  "solver": {
+    "type": "exact"
+  },
+  "instance": {
+    "directory": "experiments/posiform_n128_seed47_Advantage2_system4/qubo",
+    "metadata_file": "instance.json",
+    "arrays_file": "instance_arrays.npz"
+  },
+  "subqubo_output": {
+    "directory": "experiments/posiform_n128_seed47_Advantage2_system4/subqubo/k32",
+    "metadata_file": "decomposition.json",
+    "arrays_file": "subqubos.npz"
+  },
+  "dwave": {
+    "sampling_parameters": {
+      "num_reads": 100,
+      "annealing_time": 20,
+      "answer_mode": "histogram",
+      "auto_scale": true
+    }
+  },
+  "neal": {
+    "sampling_parameters": {
+      "num_reads": 100,
+      "num_sweeps": 500,
+      "beta_schedule_type": "geometric",
+      "seed": 42
+    }
+  },
+  "exact": {
+    "max_variables": 16
+  },
+  "dwave_output": {
+    "directory": "screening_tests/posiform_n128_seed47_Advantage2_system4/exact/gmc/k32",
+    "metadata_file": "solver_results.json",
+    "arrays_file": "solver_solutions.npz"
+  }
+}
