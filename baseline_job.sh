@@ -1,5 +1,5 @@
 INSTANCE_SEEDS=({42..51})
-SOLVER_TYPE=neal
+SOLVER_TYPE=exact
 NUM_READS=20
 NUM_SWEEPS=500
 SAMPLER_SEED=42
@@ -30,7 +30,7 @@ for INSTANCE_SEED in "${INSTANCE_SEEDS[@]}"; do
 
         echo "Running baseline for experiment: $EXPERIMENT_ID"
 
-        for K in 2 4 8 16 32 64 128; do
+        for K in 16 32; do
             if [[ "${SOLVER_TYPE}" == "exact" && $(((N + K - 1) / K)) -gt "${EXACT_MAX_VARIABLES}" ]]; then
                 echo "[SKIP] exact backend: n=${N}, k=${K} exceeds ${EXACT_MAX_VARIABLES} variables per balanced SubQUBO"
                 continue
@@ -43,7 +43,7 @@ for INSTANCE_SEED in "${INSTANCE_SEEDS[@]}"; do
                 --topology Advantage2_system4 \
                 --instance-seed "${INSTANCE_SEED}" \
                 --baseline-seed 42 \
-                --n-runs 10 \
+                --n-runs 20 \
                 --solver-type "${SOLVER_TYPE}" \
                 --num-reads "${NUM_READS}" \
                 --num-sweeps "${NUM_SWEEPS}" \
@@ -51,7 +51,7 @@ for INSTANCE_SEED in "${INSTANCE_SEEDS[@]}"; do
                 --exact-max-variables "${EXACT_MAX_VARIABLES}" \
                 --stop-on-error \
                 --overwrite \
-                --rerun \
+                #--rerun \
                 
         done
     done
