@@ -7,7 +7,7 @@ cd "$PROJECT_ROOT"
 # -------------------- SCREENING PARAMETERS --------------------
 SOLVER_TYPE=neal # neal | exact
 
-N_VALUES=(128 256)
+N_VALUES=(512 1024)
 INSTANCE_SEEDS=({42..51})
 K_VALUES=(2 4 8 16 32 64 128)
 
