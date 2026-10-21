@@ -10,8 +10,8 @@ K_VALUES=(2 4 8 16 32 64 128)
 NUM_READS=100
 ANNEALING_TIME=20
 PYTHON_BIN="${PYTHON_BIN:-python}"
-OVERWRITE_SUBQUBO=1
-OVERWRITE_DWAVE=1
+OVERWRITE_SUBQUBO=0
+OVERWRITE_DWAVE=0
 # ---------------------------------------------------------
 
 DEBUG_LOG="logs/03_build_and_solve_subqubos_debug.log"

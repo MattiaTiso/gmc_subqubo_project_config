@@ -8,7 +8,7 @@ cd "$PROJECT_ROOT"
 # Active screening step:
 SOLVER_TYPE=neal       # neal | exact | dwave
 METHOD="${METHOD:-balanced}"
-N_VALUES=(512 1024)
+N_VALUES=(128 256 512 1024)
 INSTANCE_SEEDS=({42..51})
 K_VALUES=(2 4 8 16 32 64 128)
 

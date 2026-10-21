@@ -1,4 +1,4 @@
-INSTANCE_SEEDS=({42..51})
+INSTANCE_SEEDS=(51)
 SOLVER_TYPE=neal
 NUM_READS=20
 NUM_SWEEPS=500
@@ -8,7 +8,7 @@ EXACT_MAX_VARIABLES=16
 for INSTANCE_SEED in "${INSTANCE_SEEDS[@]}"; do
 
     EXPERIMENT_ID_=(
-        "posiform_n512_seed${INSTANCE_SEED}_Advantage2_system4"
+        #"posiform_n512_seed${INSTANCE_SEED}_Advantage2_system4"
         "posiform_n1024_seed${INSTANCE_SEED}_Advantage2_system4"
         #"posiform_n2048_seed${INSTANCE_SEED}_Advantage2_system4"
         #"posiform_n128_seed${INSTANCE_SEED}_Advantage2_system4"
@@ -50,8 +50,8 @@ for INSTANCE_SEED in "${INSTANCE_SEEDS[@]}"; do
                 --sampler-seed "${SAMPLER_SEED}" \
                 --exact-max-variables "${EXACT_MAX_VARIABLES}" \
                 --stop-on-error \
-                #--overwrite \
-                #--rerun \
+                --overwrite \
+                --rerun \
                 
         done
     done
