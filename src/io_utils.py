@@ -118,10 +118,10 @@ def balanced_clusters(
 ) -> list[list[int]]:
     """Balance GMC clusters while preserving surplus blocks when possible.
 
-    The number of clusters is preserved. The base target size is ``n // k``,
-    where ``k`` is the number of clusters. If ``n`` is not divisible by ``k``,
-    the full remainder is assigned to the originally largest cluster. In case
-    of a tie, the cluster with the lowest index receives the remainder.
+    The preferred target size is ``ceil(n / k)``, where ``k`` is the
+    number of input clusters. Target capacities are assigned in cluster-index
+    order until all variables are covered. The final non-empty cluster can be
+    smaller than the preferred size, and zero-capacity clusters are removed.
 
     Each original cluster initially retains as many variables as allowed by
     its target size. Its surplus variables are stored as one overflow block,
@@ -152,7 +152,8 @@ def balanced_clusters(
     Returns
     -------
     list[list[int]]
-        Balanced clusters containing the original logical variable indices.
+        Non-empty balanced clusters containing the original logical variable
+        indices. The output can contain fewer clusters than the input.
 
     Raises
     ------
@@ -170,11 +171,6 @@ def balanced_clusters(
 
     number_of_clusters = len(clusters)
 
-    if number_of_clusters > n:
-        raise ValueError(
-            "The number of clusters cannot exceed the number of QUBO variables."
-        )
-
     variables = [
         int(variable)
         for cluster in clusters
@@ -188,16 +184,21 @@ def balanced_clusters(
             "variables 0, ..., n - 1."
         )
 
-    # max() returns the first maximum encountered, so equal maximum sizes are
-    # resolved in favour of the cluster with the lowest index.
-    largest_cluster_index = max(
-        range(number_of_clusters),
-        key=lambda cluster_index: len(clusters[cluster_index]),
-    )
+    preferred_size = (
+        n + number_of_clusters - 1
+    ) // number_of_clusters
+    remaining_variables = n
+    target_sizes = []
+    for _ in range(number_of_clusters):
+        target_size = min(preferred_size, remaining_variables)
+        target_sizes.append(target_size)
+        remaining_variables -= target_size
 
-    base_size, remainder = divmod(n, number_of_clusters)
-    target_sizes = [base_size] * number_of_clusters
-    target_sizes[largest_cluster_index] += remainder
+    if remaining_variables != 0:
+        raise RuntimeError(
+            "Internal balancing error: target capacities do not cover all "
+            "variables."
+        )
 
     balanced: list[list[int]] = []
     overflow: list[list[int]] = []
@@ -327,4 +328,4 @@ def balanced_clusters(
             "modified during redistribution."
         )
 
-    return balanced
+    return [cluster for cluster in balanced if cluster]

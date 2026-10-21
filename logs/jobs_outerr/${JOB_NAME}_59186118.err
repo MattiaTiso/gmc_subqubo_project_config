@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/leonardo/home/userexternal/mtiso000/gmc_subqubo_project_config/run_gmc_cluster.py", line 11, in <module>
+    result=run_gmcgpu(Q,x0,g['k'],g['repository'],g['module'],g['class'],g.get('model_kwargs'))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/leonardo/home/userexternal/mtiso000/gmc_subqubo_project_config/src/gmc_adapter.py", line 38, in run_gmcgpu
+    if len(clusters)!=k: raise ValueError(f'GMCGPU returned {len(clusters)} clusters, expected {k}')
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: GMCGPU returned 46 clusters, expected 8

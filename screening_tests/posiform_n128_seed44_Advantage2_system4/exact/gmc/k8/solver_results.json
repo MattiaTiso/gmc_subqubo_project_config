@@ -1,35 +1,37 @@
 {
   "schema_version": 1,
   "experiment_id": "posiform_n128_seed44_Advantage2_system4",
-  "k": 30,
+  "k": 26,
   "matrix_sha256": "86e6fc0036a46545f387f0d1673e3d30ff637ae9a5aa3162756bb399058f7c7a",
   "initial_solution_sha256": "b50af9eba44826214d30b17a919c999853a326583ca635008043d31a8951b647",
   "solver_backend": "exact",
   "solver_name": null,
   "graph_id": null,
   "sampling_parameters": {},
-  "total_client_wall_seconds": 0.008301735972054303,
+  "total_client_wall_seconds": 0.005001710931537673,
   "cluster_results": [
     {
       "cluster_id": 0,
       "global_variables": [
         0,
+        50,
         124,
         125,
         127
       ],
       "physical_variables": null,
-      "num_variables": 4,
-      "num_quadratic_interactions": 1,
+      "num_variables": 5,
+      "num_quadratic_interactions": 5,
       "best_local_solution": [
         0,
+        1,
         0,
         0,
         0
       ],
       "best_energy": 483.0,
       "best_num_occurrences": 1,
-      "client_wall_seconds": 0.0011525820009410381,
+      "client_wall_seconds": 0.0012014959938824177,
       "timing": {},
       "problem_id": null,
       "sampling_parameters": {},
@@ -37,9 +39,10 @@
         {
           "sample": {
             "0": 0,
-            "1": 0,
+            "1": 1,
             "2": 0,
-            "3": 0
+            "3": 0,
+            "4": 0
           },
           "energy": 483.0,
           "num_occurrences": 1
@@ -51,57 +54,23 @@
       "global_variables": [
         1,
         2,
-        52,
+        39,
+        42,
         126
       ],
       "physical_variables": null,
-      "num_variables": 4,
-      "num_quadratic_interactions": 1,
-      "best_local_solution": [
-        1,
-        1,
-        1,
-        1
-      ],
-      "best_energy": 469.0,
-      "best_num_occurrences": 1,
-      "client_wall_seconds": 0.00013952198787592351,
-      "timing": {},
-      "problem_id": null,
-      "sampling_parameters": {},
-      "samples": [
-        {
-          "sample": {
-            "0": 1,
-            "1": 1,
-            "2": 1,
-            "3": 1
-          },
-          "energy": 469.0,
-          "num_occurrences": 1
-        }
-      ]
-    },
-    {
-      "cluster_id": 2,
-      "global_variables": [
-        3,
-        19,
-        63,
-        97
-      ],
-      "physical_variables": null,
-      "num_variables": 4,
-      "num_quadratic_interactions": 1,
+      "num_variables": 5,
+      "num_quadratic_interactions": 2,
       "best_local_solution": [
         1,
         1,
         0,
-        0
+        0,
+        1
       ],
-      "best_energy": 469.0,
+      "best_energy": 471.0,
       "best_num_occurrences": 1,
-      "client_wall_seconds": 0.00011776297469623387,
+      "client_wall_seconds": 0.00017872598255053163,
       "timing": {},
       "problem_id": null,
       "sampling_parameters": {},
@@ -111,9 +80,49 @@
             "0": 1,
             "1": 1,
             "2": 0,
-            "3": 0
+            "3": 0,
+            "4": 1
           },
-          "energy": 469.0,
+          "energy": 471.0,
+          "num_occurrences": 1
+        }
+      ]
+    },
+    {
+      "cluster_id": 2,
+      "global_variables": [
+        3,
+        19,
+        79,
+        82,
+        97
+      ],
+      "physical_variables": null,
+      "num_variables": 5,
+      "num_quadratic_interactions": 4,
+      "best_local_solution": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "best_energy": 470.0,
+      "best_num_occurrences": 1,
+      "client_wall_seconds": 0.0001594809873495251,
+      "timing": {},
+      "problem_id": null,
+      "sampling_parameters": {},
+      "samples": [
+        {
+          "sample": {
+            "0": 1,
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 0
+          },
+          "energy": 470.0,
           "num_occurrences": 1
         }
       ]
@@ -124,20 +133,22 @@
         4,
         8,
         9,
-        12
+        12,
+        69
       ],
       "physical_variables": null,
-      "num_variables": 4,
+      "num_variables": 5,
       "num_quadratic_interactions": 0,
       "best_local_solution": [
         0,
         1,
         0,
-        1
+        1,
+        0
       ],
       "best_energy": 488.0,
       "best_num_occurrences": 1,
-      "client_wall_seconds": 0.00011637300485745072,
+      "client_wall_seconds": 0.00015365498256869614,
       "timing": {},
       "problem_id": null,
       "sampling_parameters": {},
@@ -147,7 +158,8 @@
             "0": 0,
             "1": 1,
             "2": 0,
-            "3": 1
+            "3": 1,
+            "4": 0
           },
           "energy": 488.0,
           "num_occurrences": 1
@@ -160,20 +172,22 @@
         5,
         6,
         7,
-        10
+        10,
+        11
       ],
       "physical_variables": null,
-      "num_variables": 4,
+      "num_variables": 5,
       "num_quadratic_interactions": 1,
       "best_local_solution": [
         0,
         0,
         0,
+        1,
         1
       ],
-      "best_energy": 476.0,
+      "best_energy": 470.0,
       "best_num_occurrences": 1,
-      "client_wall_seconds": 0.00011627399362623692,
+      "client_wall_seconds": 0.00015226300456561148,
       "timing": {},
       "problem_id": null,
       "sampling_parameters": {},
@@ -183,9 +197,10 @@
             "0": 0,
             "1": 0,
             "2": 0,
-            "3": 1
+            "3": 1,
+            "4": 1
           },
-          "energy": 476.0,
+          "energy": 470.0,
           "num_occurrences": 1
         }
       ]
@@ -195,21 +210,23 @@
       "global_variables": [
         13,
         14,
-        47,
-        50
+        16,
+        112,
+        114
       ],
       "physical_variables": null,
-      "num_variables": 4,
-      "num_quadratic_interactions": 2,
+      "num_variables": 5,
+      "num_quadratic_interactions": 8,
       "best_local_solution": [
         1,
         0,
-        1,
-        1
+        0,
+        0,
+        0
       ],
-      "best_energy": 476.0,
+      "best_energy": 464.0,
       "best_num_occurrences": 1,
-      "client_wall_seconds": 0.000113927002530545,
+      "client_wall_seconds": 0.00015253701712936163,
       "timing": {},
       "problem_id": null,
       "sampling_parameters": {},
@@ -218,10 +235,11 @@
           "sample": {
             "0": 1,
             "1": 0,
-            "2": 1,
-            "3": 1
+            "2": 0,
+            "3": 0,
+            "4": 0
           },
-          "energy": 476.0,
+          "energy": 464.0,
           "num_occurrences": 1
         }
       ]
@@ -232,20 +250,22 @@
         15,
         18,
         28,
-        31
+        31,
+        36
       ],
       "physical_variables": null,
-      "num_variables": 4,
+      "num_variables": 5,
       "num_quadratic_interactions": 2,
       "best_local_solution": [
         0,
         0,
         0,
-        1
+        1,
+        0
       ],
       "best_energy": 476.0,
       "best_num_occurrences": 1,
-      "client_wall_seconds": 0.00011273199925199151,
+      "client_wall_seconds": 0.00015868901391513646,
       "timing": {},
       "problem_id": null,
       "sampling_parameters": {},
@@ -255,7 +275,8 @@
             "0": 0,
             "1": 0,
             "2": 0,
-            "3": 1
+            "3": 1,
+            "4": 0
           },
           "energy": 476.0,
           "num_occurrences": 1
@@ -267,21 +288,23 @@
       "global_variables": [
         17,
         20,
-        68,
-        69
+        96,
+        100,
+        101
       ],
       "physical_variables": null,
-      "num_variables": 4,
+      "num_variables": 5,
       "num_quadratic_interactions": 2,
       "best_local_solution": [
         1,
         0,
         0,
+        1,
         0
       ],
-      "best_energy": 469.0,
+      "best_energy": 474.0,
       "best_num_occurrences": 1,
-      "client_wall_seconds": 0.00011295301374047995,
+      "client_wall_seconds": 0.00015075900591909885,
       "timing": {},
       "problem_id": null,
       "sampling_parameters": {},
@@ -291,9 +314,10 @@
             "0": 1,
             "1": 0,
             "2": 0,
-            "3": 0
+            "3": 1,
+            "4": 0
           },
-          "energy": 469.0,
+          "energy": 474.0,
           "num_occurrences": 1
         }
       ]
@@ -304,20 +328,22 @@
         21,
         24,
         27,
-        30
+        30,
+        51
       ],
       "physical_variables": null,
-      "num_variables": 4,
+      "num_variables": 5,
       "num_quadratic_interactions": 2,
       "best_local_solution": [
         1,
+        0,
         0,
         0,
         0
       ],
       "best_energy": 484.0,
       "best_num_occurrences": 1,
-      "client_wall_seconds": 0.00011401099618524313,
+      "client_wall_seconds": 0.00015011298819445074,
       "timing": {},
       "problem_id": null,
       "sampling_parameters": {},
@@ -327,7 +353,8 @@
             "0": 1,
             "1": 0,
             "2": 0,
-            "3": 0
+            "3": 0,
+            "4": 0
           },
           "energy": 484.0,
           "num_occurrences": 1
@@ -337,23 +364,25 @@
     {
       "cluster_id": 9,
       "global_variables": [
-        11,
-        16,
         22,
-        25
+        25,
+        90,
+        91,
+        105
       ],
       "physical_variables": null,
-      "num_variables": 4,
-      "num_quadratic_interactions": 0,
+      "num_variables": 5,
+      "num_quadratic_interactions": 3,
       "best_local_solution": [
         1,
-        0,
         1,
-        1
+        1,
+        0,
+        0
       ],
-      "best_energy": 482.0,
+      "best_energy": 487.0,
       "best_num_occurrences": 1,
-      "client_wall_seconds": 0.0001138299994636327,
+      "client_wall_seconds": 0.00015026499750092626,
       "timing": {},
       "problem_id": null,
       "sampling_parameters": {},
@@ -361,11 +390,12 @@
         {
           "sample": {
             "0": 1,
-            "1": 0,
+            "1": 1,
             "2": 1,
-            "3": 1
+            "3": 0,
+            "4": 0
           },
-          "energy": 482.0,
+          "energy": 487.0,
           "num_occurrences": 1
         }
       ]
@@ -376,20 +406,22 @@
         23,
         26,
         29,
-        32
+        32,
+        93
       ],
       "physical_variables": null,
-      "num_variables": 4,
+      "num_variables": 5,
       "num_quadratic_interactions": 2,
       "best_local_solution": [
         0,
         1,
         0,
+        1,
         1
       ],
       "best_energy": 474.0,
       "best_num_occurrences": 1,
-      "client_wall_seconds": 0.00011278499732725322,
+      "client_wall_seconds": 0.00014788898988626897,
       "timing": {},
       "problem_id": null,
       "sampling_parameters": {},
@@ -399,7 +431,8 @@
             "0": 0,
             "1": 1,
             "2": 0,
-            "3": 1
+            "3": 1,
+            "4": 1
           },
           "energy": 474.0,
           "num_occurrences": 1
@@ -412,20 +445,22 @@
         33,
         45,
         48,
-        49
+        49,
+        52
       ],
       "physical_variables": null,
-      "num_variables": 4,
+      "num_variables": 5,
       "num_quadratic_interactions": 2,
       "best_local_solution": [
         0,
         1,
         0,
+        1,
         1
       ],
-      "best_energy": 475.0,
+      "best_energy": 467.0,
       "best_num_occurrences": 1,
-      "client_wall_seconds": 0.00011628598440438509,
+      "client_wall_seconds": 0.0001634450163692236,
       "timing": {},
       "problem_id": null,
       "sampling_parameters": {},
@@ -435,9 +470,10 @@
             "0": 0,
             "1": 1,
             "2": 0,
-            "3": 1
+            "3": 1,
+            "4": 1
           },
-          "energy": 475.0,
+          "energy": 467.0,
           "num_occurrences": 1
         }
       ]
@@ -447,21 +483,23 @@
       "global_variables": [
         34,
         37,
-        112,
-        114
+        94,
+        98,
+        103
       ],
       "physical_variables": null,
-      "num_variables": 4,
-      "num_quadratic_interactions": 6,
+      "num_variables": 5,
+      "num_quadratic_interactions": 8,
       "best_local_solution": [
         1,
         1,
         0,
-        0
+        1,
+        1
       ],
-      "best_energy": 458.0,
+      "best_energy": 439.0,
       "best_num_occurrences": 1,
-      "client_wall_seconds": 0.00011418599751777947,
+      "client_wall_seconds": 0.0001492809969931841,
       "timing": {},
       "problem_id": null,
       "sampling_parameters": {},
@@ -471,9 +509,10 @@
             "0": 1,
             "1": 1,
             "2": 0,
-            "3": 0
+            "3": 1,
+            "4": 1
           },
-          "energy": 458.0,
+          "energy": 439.0,
           "num_occurrences": 1
         }
       ]
@@ -484,20 +523,22 @@
         35,
         38,
         41,
-        44
+        44,
+        47
       ],
       "physical_variables": null,
-      "num_variables": 4,
+      "num_variables": 5,
       "num_quadratic_interactions": 2,
       "best_local_solution": [
         1,
         1,
         0,
-        0
+        0,
+        1
       ],
       "best_energy": 472.0,
       "best_num_occurrences": 1,
-      "client_wall_seconds": 0.00011252600234001875,
+      "client_wall_seconds": 0.0001494889729656279,
       "timing": {},
       "problem_id": null,
       "sampling_parameters": {},
@@ -507,7 +548,8 @@
             "0": 1,
             "1": 1,
             "2": 0,
-            "3": 0
+            "3": 0,
+            "4": 1
           },
           "energy": 472.0,
           "num_occurrences": 1
@@ -520,20 +562,22 @@
         40,
         43,
         46,
-        116
+        107,
+        110
       ],
       "physical_variables": null,
-      "num_variables": 4,
-      "num_quadratic_interactions": 1,
+      "num_variables": 5,
+      "num_quadratic_interactions": 8,
       "best_local_solution": [
         0,
         1,
         0,
-        1
+        1,
+        0
       ],
       "best_energy": 488.0,
       "best_num_occurrences": 1,
-      "client_wall_seconds": 0.00011338398326188326,
+      "client_wall_seconds": 0.00015622898354195058,
       "timing": {},
       "problem_id": null,
       "sampling_parameters": {},
@@ -543,7 +587,8 @@
             "0": 0,
             "1": 1,
             "2": 0,
-            "3": 1
+            "3": 1,
+            "4": 0
           },
           "energy": 488.0,
           "num_occurrences": 1
@@ -556,20 +601,22 @@
         53,
         54,
         56,
-        123
+        117,
+        119
       ],
       "physical_variables": null,
-      "num_variables": 4,
+      "num_variables": 5,
       "num_quadratic_interactions": 1,
       "best_local_solution": [
         0,
         1,
         0,
-        0
+        1,
+        1
       ],
       "best_energy": 474.0,
       "best_num_occurrences": 1,
-      "client_wall_seconds": 0.00011417301720939577,
+      "client_wall_seconds": 0.00015067399363033473,
       "timing": {},
       "problem_id": null,
       "sampling_parameters": {},
@@ -579,7 +626,8 @@
             "0": 0,
             "1": 1,
             "2": 0,
-            "3": 0
+            "3": 1,
+            "4": 1
           },
           "energy": 474.0,
           "num_occurrences": 1
@@ -592,20 +640,22 @@
         55,
         57,
         59,
-        61
+        61,
+        63
       ],
       "physical_variables": null,
-      "num_variables": 4,
+      "num_variables": 5,
       "num_quadratic_interactions": 0,
       "best_local_solution": [
         0,
         1,
         0,
-        1
+        1,
+        0
       ],
-      "best_energy": 467.0,
+      "best_energy": 458.0,
       "best_num_occurrences": 1,
-      "client_wall_seconds": 0.00011280900798738003,
+      "client_wall_seconds": 0.00014804600505158305,
       "timing": {},
       "problem_id": null,
       "sampling_parameters": {},
@@ -615,9 +665,10 @@
             "0": 0,
             "1": 1,
             "2": 0,
-            "3": 1
+            "3": 1,
+            "4": 0
           },
-          "energy": 467.0,
+          "energy": 458.0,
           "num_occurrences": 1
         }
       ]
@@ -628,20 +679,22 @@
         58,
         65,
         66,
-        67
+        67,
+        68
       ],
       "physical_variables": null,
-      "num_variables": 4,
+      "num_variables": 5,
       "num_quadratic_interactions": 1,
       "best_local_solution": [
         1,
         1,
         0,
+        0,
         0
       ],
-      "best_energy": 472.0,
+      "best_energy": 465.0,
       "best_num_occurrences": 1,
-      "client_wall_seconds": 0.00011896798969246447,
+      "client_wall_seconds": 0.00015036601689644158,
       "timing": {},
       "problem_id": null,
       "sampling_parameters": {},
@@ -651,9 +704,10 @@
             "0": 1,
             "1": 1,
             "2": 0,
-            "3": 0
+            "3": 0,
+            "4": 0
           },
-          "energy": 472.0,
+          "energy": 465.0,
           "num_occurrences": 1
         }
       ]
@@ -661,33 +715,36 @@
     {
       "cluster_id": 18,
       "global_variables": [
-        36,
         60,
         62,
-        64
+        64,
+        121,
+        122
       ],
       "physical_variables": null,
-      "num_variables": 4,
-      "num_quadratic_interactions": 1,
+      "num_variables": 5,
+      "num_quadratic_interactions": 2,
       "best_local_solution": [
-        0,
         1,
+        1,
+        0,
         1,
         0
       ],
       "best_energy": 488.0,
       "best_num_occurrences": 1,
-      "client_wall_seconds": 0.00011379198986105621,
+      "client_wall_seconds": 0.00014966900926083326,
       "timing": {},
       "problem_id": null,
       "sampling_parameters": {},
       "samples": [
         {
           "sample": {
-            "0": 0,
+            "0": 1,
             "1": 1,
-            "2": 1,
-            "3": 0
+            "2": 0,
+            "3": 1,
+            "4": 0
           },
           "energy": 488.0,
           "num_occurrences": 1
@@ -697,23 +754,25 @@
     {
       "cluster_id": 19,
       "global_variables": [
-        39,
-        42,
         70,
-        71
+        71,
+        113,
+        115,
+        118
       ],
       "physical_variables": null,
-      "num_variables": 4,
+      "num_variables": 5,
       "num_quadratic_interactions": 2,
       "best_local_solution": [
         0,
-        0,
-        0,
-        1
+        1,
+        1,
+        1,
+        0
       ],
-      "best_energy": 482.0,
+      "best_energy": 476.0,
       "best_num_occurrences": 1,
-      "client_wall_seconds": 0.00011785601964220405,
+      "client_wall_seconds": 0.00015569699462503195,
       "timing": {},
       "problem_id": null,
       "sampling_parameters": {},
@@ -721,11 +780,12 @@
         {
           "sample": {
             "0": 0,
-            "1": 0,
-            "2": 0,
-            "3": 1
+            "1": 1,
+            "2": 1,
+            "3": 1,
+            "4": 0
           },
-          "energy": 482.0,
+          "energy": 476.0,
           "num_occurrences": 1
         }
       ]
@@ -736,20 +796,22 @@
         72,
         73,
         74,
-        75
+        75,
+        77
       ],
       "physical_variables": null,
-      "num_variables": 4,
-      "num_quadratic_interactions": 1,
+      "num_variables": 5,
+      "num_quadratic_interactions": 2,
       "best_local_solution": [
         0,
         1,
         1,
-        1
+        1,
+        0
       ],
       "best_energy": 468.0,
       "best_num_occurrences": 1,
-      "client_wall_seconds": 0.00011360400822013617,
+      "client_wall_seconds": 0.0001521300000604242,
       "timing": {},
       "problem_id": null,
       "sampling_parameters": {},
@@ -759,7 +821,8 @@
             "0": 0,
             "1": 1,
             "2": 1,
-            "3": 1
+            "3": 1,
+            "4": 0
           },
           "energy": 468.0,
           "num_occurrences": 1
@@ -772,20 +835,22 @@
         76,
         78,
         81,
-        83
+        83,
+        116
       ],
       "physical_variables": null,
-      "num_variables": 4,
+      "num_variables": 5,
       "num_quadratic_interactions": 1,
       "best_local_solution": [
         1,
         1,
         0,
-        0
+        0,
+        1
       ],
       "best_energy": 487.0,
       "best_num_occurrences": 1,
-      "client_wall_seconds": 0.0001126580173149705,
+      "client_wall_seconds": 0.0001493559975642711,
       "timing": {},
       "problem_id": null,
       "sampling_parameters": {},
@@ -795,7 +860,8 @@
             "0": 1,
             "1": 1,
             "2": 0,
-            "3": 0
+            "3": 0,
+            "4": 1
           },
           "energy": 487.0,
           "num_occurrences": 1
@@ -805,39 +871,25 @@
     {
       "cluster_id": 22,
       "global_variables": [
-        51,
         80,
         84,
         85,
         87,
-        88,
-        90,
-        91,
-        93,
-        94,
-        98,
-        103
+        88
       ],
       "physical_variables": null,
-      "num_variables": 12,
-      "num_quadratic_interactions": 9,
+      "num_variables": 5,
+      "num_quadratic_interactions": 4,
       "best_local_solution": [
         0,
         0,
-        0,
         1,
         1,
-        0,
-        1,
-        0,
-        1,
-        0,
-        1,
-        1
+        0
       ],
-      "best_energy": 446.0,
+      "best_energy": 472.0,
       "best_num_occurrences": 1,
-      "client_wall_seconds": 0.003922097006579861,
+      "client_wall_seconds": 0.0001504480023868382,
       "timing": {},
       "problem_id": null,
       "sampling_parameters": {},
@@ -846,18 +898,11 @@
           "sample": {
             "0": 0,
             "1": 0,
-            "2": 0,
+            "2": 1,
             "3": 1,
-            "4": 1,
-            "5": 0,
-            "6": 1,
-            "7": 0,
-            "8": 1,
-            "9": 0,
-            "10": 1,
-            "11": 1
+            "4": 0
           },
-          "energy": 446.0,
+          "energy": 472.0,
           "num_occurrences": 1
         }
       ]
@@ -868,20 +913,22 @@
         86,
         89,
         108,
-        111
+        111,
+        120
       ],
       "physical_variables": null,
-      "num_variables": 4,
+      "num_variables": 5,
       "num_quadratic_interactions": 2,
       "best_local_solution": [
         0,
         1,
         1,
-        1
+        1,
+        0
       ],
       "best_energy": 471.0,
       "best_num_occurrences": 1,
-      "client_wall_seconds": 0.00011464598355814815,
+      "client_wall_seconds": 0.00014773698057979345,
       "timing": {},
       "problem_id": null,
       "sampling_parameters": {},
@@ -891,7 +938,8 @@
             "0": 0,
             "1": 1,
             "2": 1,
-            "3": 1
+            "3": 1,
+            "4": 0
           },
           "energy": 471.0,
           "num_occurrences": 1
@@ -904,20 +952,22 @@
         92,
         95,
         99,
-        104
+        104,
+        123
       ],
       "physical_variables": null,
-      "num_variables": 4,
+      "num_variables": 5,
       "num_quadratic_interactions": 2,
       "best_local_solution": [
         1,
+        0,
         0,
         0,
         0
       ],
       "best_energy": 488.0,
       "best_num_occurrences": 1,
-      "client_wall_seconds": 0.00011302399798296392,
+      "client_wall_seconds": 0.00014763500075787306,
       "timing": {},
       "problem_id": null,
       "sampling_parameters": {},
@@ -927,7 +977,8 @@
             "0": 1,
             "1": 0,
             "2": 0,
-            "3": 0
+            "3": 0,
+            "4": 0
           },
           "energy": 488.0,
           "num_occurrences": 1
@@ -937,179 +988,32 @@
     {
       "cluster_id": 25,
       "global_variables": [
-        96,
         102,
         106,
         109
       ],
       "physical_variables": null,
-      "num_variables": 4,
+      "num_variables": 3,
       "num_quadratic_interactions": 1,
       "best_local_solution": [
-        0,
         1,
         1,
         0
       ],
       "best_energy": 473.0,
       "best_num_occurrences": 1,
-      "client_wall_seconds": 0.00011372502194717526,
+      "client_wall_seconds": 0.00012563599739223719,
       "timing": {},
       "problem_id": null,
       "sampling_parameters": {},
       "samples": [
         {
           "sample": {
-            "0": 0,
+            "0": 1,
             "1": 1,
-            "2": 1,
-            "3": 0
+            "2": 0
           },
           "energy": 473.0,
-          "num_occurrences": 1
-        }
-      ]
-    },
-    {
-      "cluster_id": 26,
-      "global_variables": [
-        100,
-        101,
-        107,
-        110
-      ],
-      "physical_variables": null,
-      "num_variables": 4,
-      "num_quadratic_interactions": 1,
-      "best_local_solution": [
-        1,
-        0,
-        1,
-        0
-      ],
-      "best_energy": 486.0,
-      "best_num_occurrences": 1,
-      "client_wall_seconds": 0.000115493981866166,
-      "timing": {},
-      "problem_id": null,
-      "sampling_parameters": {},
-      "samples": [
-        {
-          "sample": {
-            "0": 1,
-            "1": 0,
-            "2": 1,
-            "3": 0
-          },
-          "energy": 486.0,
-          "num_occurrences": 1
-        }
-      ]
-    },
-    {
-      "cluster_id": 27,
-      "global_variables": [
-        113,
-        115,
-        118,
-        120
-      ],
-      "physical_variables": null,
-      "num_variables": 4,
-      "num_quadratic_interactions": 2,
-      "best_local_solution": [
-        1,
-        1,
-        0,
-        0
-      ],
-      "best_energy": 476.0,
-      "best_num_occurrences": 1,
-      "client_wall_seconds": 0.00011413899483159184,
-      "timing": {},
-      "problem_id": null,
-      "sampling_parameters": {},
-      "samples": [
-        {
-          "sample": {
-            "0": 1,
-            "1": 1,
-            "2": 0,
-            "3": 0
-          },
-          "energy": 476.0,
-          "num_occurrences": 1
-        }
-      ]
-    },
-    {
-      "cluster_id": 28,
-      "global_variables": [
-        77,
-        105,
-        117,
-        119
-      ],
-      "physical_variables": null,
-      "num_variables": 4,
-      "num_quadratic_interactions": 0,
-      "best_local_solution": [
-        0,
-        0,
-        1,
-        1
-      ],
-      "best_energy": 487.0,
-      "best_num_occurrences": 1,
-      "client_wall_seconds": 0.00011229599476791918,
-      "timing": {},
-      "problem_id": null,
-      "sampling_parameters": {},
-      "samples": [
-        {
-          "sample": {
-            "0": 0,
-            "1": 0,
-            "2": 1,
-            "3": 1
-          },
-          "energy": 487.0,
-          "num_occurrences": 1
-        }
-      ]
-    },
-    {
-      "cluster_id": 29,
-      "global_variables": [
-        79,
-        82,
-        121,
-        122
-      ],
-      "physical_variables": null,
-      "num_variables": 4,
-      "num_quadratic_interactions": 2,
-      "best_local_solution": [
-        1,
-        0,
-        1,
-        0
-      ],
-      "best_energy": 481.0,
-      "best_num_occurrences": 1,
-      "client_wall_seconds": 0.00011332100257277489,
-      "timing": {},
-      "problem_id": null,
-      "sampling_parameters": {},
-      "samples": [
-        {
-          "sample": {
-            "0": 1,
-            "1": 0,
-            "2": 1,
-            "3": 0
-          },
-          "energy": 481.0,
           "num_occurrences": 1
         }
       ]
