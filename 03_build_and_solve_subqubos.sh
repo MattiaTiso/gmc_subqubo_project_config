@@ -12,7 +12,7 @@ for N in "${N_VALUES[@]}"; do
     K_VALUES+=("$((N / 16))")
 done
 echo "K_VALUES: ${K_VALUES[*]}"
-INSTANCE_SEEDS=(42) 
+INSTANCE_SEEDS=(52) 
 NUM_READS=100
 ANNEALING_TIME=20
 PYTHON_BIN="${PYTHON_BIN:-python}"
@@ -97,6 +97,6 @@ for N in "${N_VALUES[@]}"; do
         else
             echo "[SKIP] D-Wave outputs already exist for ${EXPERIMENT_ID}, k=${K}"
         fi
-        
+        echo "[INFO] Finished processing ${EXPERIMENT_ID}, k=${K}"
     done
 done

@@ -296,39 +296,169 @@ def _solver_summary(solver) -> dict:
     }
 
 
-def _ordered_qpu_solvers(**filters):
-    """Use Ocean discovery and order adequate QPUs by active-qubit count."""
+def _ordered_qpu_solvers(
+    topology_type: str,
+    minimum_active_qubits: int,
+):
+    """Return online QPUs ordered by active-qubit count."""
+
     try:
         from dwave.cloud import Client
     except ImportError as exc:
-        raise RuntimeError("dwave-cloud-client is required for solver discovery") from exc
-    with Client.from_config(client="qpu") as client:
-        return client.get_solvers(
-            refresh=True,
-            order_by="num_active_qubits",
+        raise RuntimeError(
+            "dwave-cloud-client is required "
+            "for solver discovery"
+        ) from exc
+
+    print(
+        "[INFO] Querying Ocean solver catalog: "
+        f"topology={topology_type!r}, "
+        f"minimum_active_qubits="
+        f"{minimum_active_qubits}"
+    )
+
+    with Client.from_config(
+        client="qpu",
+    ) as client:
+        solvers = client.get_solvers(
+            refresh=False,
             qpu=True,
             online=True,
-            **filters,
+            topology__type=topology_type,
+            num_active_qubits__gte=(
+                minimum_active_qubits
+            ),
+            order_by="num_active_qubits",
         )
+
+    print(
+        "[INFO] Matching online QPUs:",
+        [
+            (
+                _solver_name(solver),
+                _solver_qubits(solver),
+            )
+            for solver in solvers
+        ],
+    )
+
+    return solvers
 
 
 def find_solver_for_existing_mapping(
     topology_type: str,
-    logical_to_physical: Mapping[int, Hashable],
-    logical_edges: set[tuple[int, int]],
+    logical_to_physical: Mapping[
+        int,
+        Hashable,
+    ],
+    logical_edges: set[
+        tuple[int, int]
+    ],
+    preferred_solver_name: str | None = None,
 ) -> dict | None:
-    """Find the smallest online QPU accepting the stored mapping unchanged."""
-    required_qubits, required_couplers = physical_requirements(
-        logical_to_physical,
-        logical_edges,
+    """Find a QPU supporting the stored mapping.
+
+    Solver discovery is intentionally lightweight.
+    Qubit and coupler compatibility are checked
+    locally against each returned solver graph.
+    """
+
+    try:
+        from dwave.system import DWaveSampler
+    except ImportError as exc:
+        raise RuntimeError(
+            "dwave-system is required "
+            "for QPU access"
+        ) from exc
+
+    logical_nodes = set(
+        logical_to_physical
     )
-    solvers = _ordered_qpu_solvers(
-        topology__type=topology_type,
-        num_active_qubits__gte=len(required_qubits),
-        qubits__issuperset=required_qubits,
-        couplers__issuperset=[list(edge) for edge in required_couplers],
+    print("[INFO] Checking stored mapping against online QPUs: ")
+    solver_records = _ordered_qpu_solvers(
+        topology_type=topology_type,
+        minimum_active_qubits=len(
+            logical_nodes
+        ),
     )
-    return _solver_summary(solvers[0]) if solvers else None
+    print(
+        "[INFO] Found matching QPUs:",
+        [
+            (
+                _solver_name(solver),
+                _solver_qubits(solver),
+            )
+            for solver in solver_records
+        ],
+    )
+    
+
+    if preferred_solver_name is not None:
+        print(f"[INFO] Preferred solver: {preferred_solver_name} in solver list\n") if preferred_solver_name in [_solver_name(s) for s in solver_records] else print(f"[INFO] Preferred solver: {preferred_solver_name} not found in solver list\n")
+        solver_records.sort(
+            key=lambda solver: (
+                _solver_name(solver)
+                != preferred_solver_name,
+                _solver_qubits(solver),
+                _solver_load(solver),
+            )
+        )
+
+    for solver_record in solver_records:
+        solver_name = _solver_name(
+            solver_record
+        )
+
+        print(
+            "[INFO] Checking stored mapping on:",
+            solver_name,
+        )
+
+        sampler = DWaveSampler(
+            solver=solver_name,
+            failover=False,
+        )
+
+        try:
+            valid = mapping_is_native(
+                logical_nodes,
+                logical_edges,
+                logical_to_physical,
+                sampler,
+            )
+
+            metadata = {
+                "name": solver_name,
+                "graph_id": (
+                    sampler.properties.get(
+                        "graph_id"
+                    )
+                ),
+                "topology": (
+                    sampler.properties.get(
+                        "topology"
+                    )
+                ),
+                "num_active_qubits": len(
+                    sampler.nodelist
+                ),
+            }
+        finally:
+            sampler.close()
+
+        if valid:
+            print(
+                "[INFO] Stored mapping is native "
+                f"on {solver_name!r}"
+            )
+            return metadata
+
+        print(
+            "[INFO] Stored mapping is not native "
+            f"on {solver_name!r}"
+        )
+
+    return None
 
 
 def list_same_topology_solvers(

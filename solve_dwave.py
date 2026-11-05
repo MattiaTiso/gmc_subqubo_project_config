@@ -202,7 +202,9 @@ def main() -> None:
             topology_type,
             logical_to_physical,
             logical_edges,
+            generation_solver,
         )
+        print(f"[INFO] Direct solver selection: {direct_solver}\n") 
         if direct_solver is not None:
             sampler = DWaveSampler(solver=direct_solver["name"], failover=False)
             direct_mapping_is_valid = mapping_is_native(
@@ -210,6 +212,11 @@ def main() -> None:
                 logical_edges,
                 logical_to_physical,
                 sampler,
+            )
+            print(
+                "[INFO] Using direct solver: \n"
+                f"solver={direct_solver['name']!r}, topology={topology_type!r}\n"
+                f"direct_mapping_is_valid={direct_mapping_is_valid}"
             )
         else:
             sampler = None
