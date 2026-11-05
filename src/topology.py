@@ -235,3 +235,237 @@ def validate_native_problem(
             f"Problem is not native: missing_nodes={missing_nodes}, "
             f"missing_edges={missing_edges}"
         )
+
+
+def topology_type_from_metadata(topology_metadata: Mapping) -> str:
+    """Return the normalized topology type stored with a generated instance."""
+    topology = topology_metadata.get("topology")
+    if isinstance(topology, Mapping) and topology.get("type"):
+        return str(topology["type"]).lower()
+    for key in ("topology_type", "type"):
+        if topology_metadata.get(key):
+            return str(topology_metadata[key]).lower()
+    raise KeyError("Instance metadata does not contain a topology type")
+
+
+def logical_edges_from_matrix(
+    matrix: np.ndarray,
+    atol: float = 0.0,
+) -> set[tuple[int, int]]:
+    """Return undirected logical edges with a nonzero quadratic interaction."""
+    matrix = np.asarray(matrix)
+    if matrix.ndim != 2 or matrix.shape[0] != matrix.shape[1]:
+        raise ValueError("QUBO matrix must be square")
+    return {
+        (i, j)
+        for i in range(matrix.shape[0])
+        for j in range(i + 1, matrix.shape[1])
+        if abs(float(matrix[i, j])) > atol
+        or abs(float(matrix[j, i])) > atol
+    }
+
+
+def _normalized_coupler(u: Hashable, v: Hashable) -> tuple[Hashable, Hashable]:
+    return tuple(sorted((u, v), key=node_sort_key))
+
+
+def physical_requirements(
+    logical_to_physical: Mapping[int, Hashable],
+    logical_edges: set[tuple[int, int]],
+) -> tuple[set[Hashable], set[tuple[Hashable, Hashable]]]:
+    """Translate logical nodes and edges through the stored native mapping."""
+    required_qubits = set(logical_to_physical.values())
+    required_couplers = {
+        _normalized_coupler(logical_to_physical[u], logical_to_physical[v])
+        for u, v in logical_edges
+    }
+    return required_qubits, required_couplers
+
+
+def _solver_summary(solver) -> dict:
+    properties = getattr(solver, "properties", {}) or {}
+    return {
+        "name": _solver_name(solver),
+        "graph_id": getattr(solver, "graph_id", None)
+        or properties.get("graph_id"),
+        "topology": properties.get("topology"),
+        "num_active_qubits": _solver_qubits(solver),
+        "avg_load": None
+        if _solver_load(solver) == float("inf")
+        else _solver_load(solver),
+    }
+
+
+def _ordered_qpu_solvers(**filters):
+    """Use Ocean discovery and order adequate QPUs by active-qubit count."""
+    try:
+        from dwave.cloud import Client
+    except ImportError as exc:
+        raise RuntimeError("dwave-cloud-client is required for solver discovery") from exc
+    with Client.from_config(client="qpu") as client:
+        return client.get_solvers(
+            refresh=True,
+            order_by="num_active_qubits",
+            qpu=True,
+            online=True,
+            **filters,
+        )
+
+
+def find_solver_for_existing_mapping(
+    topology_type: str,
+    logical_to_physical: Mapping[int, Hashable],
+    logical_edges: set[tuple[int, int]],
+) -> dict | None:
+    """Find the smallest online QPU accepting the stored mapping unchanged."""
+    required_qubits, required_couplers = physical_requirements(
+        logical_to_physical,
+        logical_edges,
+    )
+    solvers = _ordered_qpu_solvers(
+        topology__type=topology_type,
+        num_active_qubits__gte=len(required_qubits),
+        qubits__issuperset=required_qubits,
+        couplers__issuperset=[list(edge) for edge in required_couplers],
+    )
+    return _solver_summary(solvers[0]) if solvers else None
+
+
+def list_same_topology_solvers(
+    topology_type: str,
+    minimum_active_qubits: int,
+) -> list[dict]:
+    """List same-topology QPUs, smallest adequate working graph first."""
+    solvers = _ordered_qpu_solvers(
+        topology__type=topology_type,
+        num_active_qubits__gte=minimum_active_qubits,
+    )
+    return [_solver_summary(solver) for solver in solvers]
+
+
+def mapping_is_native(
+    logical_nodes: set[int],
+    logical_edges: set[tuple[int, int]],
+    logical_to_physical: Mapping[int, Hashable],
+    sampler,
+) -> bool:
+    """Return whether a mapping is complete, injective, and edge preserving."""
+    if set(logical_to_physical) != logical_nodes:
+        return False
+    physical_nodes = list(logical_to_physical.values())
+    if len(set(physical_nodes)) != len(physical_nodes):
+        return False
+    if not set(physical_nodes).issubset(set(sampler.nodelist)):
+        return False
+    active_edges = {frozenset(edge) for edge in sampler.edgelist}
+    return all(
+        frozenset((logical_to_physical[u], logical_to_physical[v])) in active_edges
+        for u, v in logical_edges
+    )
+
+
+def find_native_remapping(
+    logical_nodes: set[int],
+    logical_edges: set[tuple[int, int]],
+    sampler,
+    attempts: int = 16,
+) -> dict[int, Hashable]:
+    """Find a chain-free native mapping on the selected QPU.
+
+    minorminer receives NetworkX graphs, as required by its API. A candidate is
+    accepted only when every logical variable maps to exactly one physical
+    qubit, so no minor embedding is introduced.
+    """
+    try:
+        import minorminer
+    except ImportError as exc:
+        raise RuntimeError("minorminer is required for native remapping") from exc
+
+    if attempts <= 0:
+        raise ValueError("attempts must be positive")
+
+    source_graph = nx.Graph()
+    source_graph.add_nodes_from(logical_nodes)
+    source_graph.add_edges_from(logical_edges)
+
+    target_graph = nx.Graph()
+    target_graph.add_nodes_from(sampler.nodelist)
+    target_graph.add_edges_from(sampler.edgelist)
+
+    if source_graph.number_of_nodes() > target_graph.number_of_nodes():
+        raise RuntimeError(
+            "The logical graph has more nodes than the selected QPU working "
+            f"graph: {source_graph.number_of_nodes()} > "
+            f"{target_graph.number_of_nodes()}"
+        )
+
+    chain_embeddings_found = 0
+    incomplete_embeddings = 0
+
+    for random_seed in range(attempts):
+        candidate = minorminer.find_embedding(
+            source_graph,
+            target_graph,
+            random_seed=random_seed,
+            max_no_improvement=20,
+            chainlength_patience=20,
+            tries=1,
+        )
+
+        if not candidate or set(candidate) != logical_nodes:
+            incomplete_embeddings += 1
+            continue
+
+        if any(len(chain) != 1 for chain in candidate.values()):
+            chain_embeddings_found += 1
+            continue
+
+        mapping = {
+            int(logical): chain[0]
+            for logical, chain in candidate.items()
+        }
+        if mapping_is_native(
+            logical_nodes,
+            logical_edges,
+            mapping,
+            sampler,
+        ):
+            return mapping
+
+        incomplete_embeddings += 1
+
+    raise RuntimeError(
+        "No chain-free native remapping was found on solver "
+        f"{sampler.solver.name!r} after {attempts} attempts. "
+        "Complete embeddings requiring chains: "
+        f"{chain_embeddings_found}; incomplete or missing embeddings: "
+        f"{incomplete_embeddings}."
+    )
+
+
+def find_solver_and_native_remapping(
+    topology_type: str,
+    logical_nodes: set[int],
+    logical_edges: set[tuple[int, int]],
+):
+    """Try same-topology QPUs in increasing active-qubit-count order."""
+    try:
+        from dwave.system import DWaveSampler
+    except ImportError as exc:
+        raise RuntimeError("dwave-system is required for QPU access") from exc
+
+    failures: list[str] = []
+    candidates = list_same_topology_solvers(topology_type, len(logical_nodes))
+    for metadata in candidates:
+        sampler = DWaveSampler(solver=metadata["name"], failover=False)
+        try:
+            mapping = find_native_remapping(logical_nodes, logical_edges, sampler)
+            return sampler, mapping, metadata
+        except RuntimeError as exc:
+            failures.append(f"{metadata['name']}: {exc}")
+            sampler.close()
+
+    detail = "; ".join(failures) if failures else "no matching online QPU"
+    raise RuntimeError(
+        "No same-topology QPU admitted a chain-free native remapping: " + detail
+    )

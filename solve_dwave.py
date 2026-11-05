@@ -21,7 +21,14 @@ from src.io_utils import (
     vector_sha256,
 )
 from src.subqubo import symmetric_matrix_to_qubo
-from src.topology import assert_same_working_graph, validate_native_problem
+from src.topology import (
+    find_solver_and_native_remapping,
+    find_solver_for_existing_mapping,
+    logical_edges_from_matrix,
+    mapping_is_native,
+    topology_type_from_metadata,
+    validate_native_problem,
+)
 
 
 def decode_logical_to_physical(records: list[dict]) -> dict[int, int]:
@@ -43,7 +50,7 @@ def local_qubo_to_physical(
     local_matrix: np.ndarray,
     global_variables: np.ndarray,
     logical_to_physical: dict[int, int],
-):
+) -> tuple[dict[int, float], dict[tuple[int, int], float], list[int]]:
     """Convert one local symmetric matrix to physical QPU biases."""
     local_linear, local_quadratic = symmetric_matrix_to_qubo(local_matrix)
 
@@ -67,7 +74,7 @@ def local_qubo_to_physical(
     for physical_variable in all_physical_variables:
         physical_linear.setdefault(physical_variable, 0.0)
 
-    return physical_linear, physical_quadratic
+    return physical_linear, physical_quadratic, all_physical_variables
 
 
 def sampleset_records(sampleset, physical_order: list[int]) -> list[dict]:
@@ -122,7 +129,6 @@ def main() -> None:
     )
     instance_cfg = config["instance"]
     subqubo_cfg = config["subqubo_output"]
-    dwave_cfg = config["dwave"]
     output_cfg = config["dwave_output"]
 
     instance_dir = resolve_project_path(instance_cfg["directory"])
@@ -165,9 +171,14 @@ def main() -> None:
         raise RuntimeError("dimod is required for all solver backends") from exc
 
     logical_to_physical = None
-    selected_solver = None
-    expected_graph_id = None
-    exact_max_variables = int(config["exact"].get("max_variables", 16))
+    generation_solver = None
+    generation_graph_id = None
+    topology_type = None
+    execution_solver = None
+    execution_graph_id = None
+    mapping_mode = None
+    execution_mapping = None
+    exact_max_variables = int(config["exact"].get("max_variables", 16)) if "exact" in config else 16
 
     if backend == "dwave":
         try:
@@ -178,16 +189,61 @@ def main() -> None:
             instance["logical_to_physical"]
         )
         topology_metadata = instance["topology_metadata"]
-        selected_solver = topology_metadata.get(
+        generation_solver = topology_metadata.get(
             "selected_solver_name", topology_metadata["solver_name"]
         )
-        expected_graph_id = topology_metadata.get("graph_id")
+        generation_graph_id = topology_metadata.get("graph_id")
+        topology_type = topology_type_from_metadata(topology_metadata)
         sampling_parameters = dict(config["dwave"].get("sampling_parameters", {}))
-        sampler = DWaveSampler(solver=selected_solver, failover=False)
-        assert_same_working_graph(
-            sampler,
-            expected_solver=selected_solver,
-            expected_graph_id=expected_graph_id,
+        logical_nodes = set(range(Q.shape[0]))
+        logical_edges = logical_edges_from_matrix(Q)
+
+        direct_solver = find_solver_for_existing_mapping(
+            topology_type,
+            logical_to_physical,
+            logical_edges,
+        )
+        if direct_solver is not None:
+            sampler = DWaveSampler(solver=direct_solver["name"], failover=False)
+            direct_mapping_is_valid = mapping_is_native(
+                logical_nodes,
+                logical_edges,
+                logical_to_physical,
+                sampler,
+            )
+        else:
+            sampler = None
+            direct_mapping_is_valid = False
+
+        if direct_mapping_is_valid:
+            execution_mapping = dict(logical_to_physical)
+            mapping_mode = "reused_original_mapping"
+        else:
+            if sampler is not None:
+                print(
+                    "[WARNING] The solver selected by Ocean no longer passes "
+                    "the final native-mapping validation; proceeding with "
+                    "same-topology native remapping."
+                )
+                sampler.close()
+
+            sampler, execution_mapping, remapped_solver = (
+                find_solver_and_native_remapping(
+                    topology_type,
+                    logical_nodes,
+                    logical_edges,
+                )
+            )
+            direct_solver = remapped_solver
+            mapping_mode = "native_remapping"
+
+        execution_solver = sampler.solver.name
+        execution_graph_id = sampler.properties.get("graph_id")
+        print(
+            "[INFO] QPU selection: "
+            f"solver={execution_solver!r}, topology={topology_type!r}, "
+            f"mapping_mode={mapping_mode!r}, "
+            f"active_qubits={len(sampler.nodelist)}"
         )
     elif backend == "neal":
         try:
@@ -253,7 +309,7 @@ def main() -> None:
                 linear, quadratic, physical_order = local_qubo_to_physical(
                     local_matrix,
                     global_variables,
-                    logical_to_physical,
+                    execution_mapping,
                 )
                 bqm = dimod.BinaryQuadraticModel(
                     linear, quadratic, local_offset, dimod.BINARY
@@ -381,8 +437,18 @@ def main() -> None:
                 "initial_solution_sha256"
             ],
             "solver_backend": backend,
-            "solver_name": selected_solver,
-            "graph_id": expected_graph_id,
+            "generation_solver_name": generation_solver,
+            "generation_graph_id": generation_graph_id,
+            "execution_solver_name": execution_solver,
+            "execution_graph_id": execution_graph_id,
+            "topology_type": topology_type,
+            "mapping_mode": mapping_mode,
+            "execution_logical_to_physical": (
+                None if execution_mapping is None else [
+                    {"source": int(logical), "target": int(physical)}
+                    for logical, physical in sorted(execution_mapping.items())
+                ]
+            ),
             "sampling_parameters": sampling_parameters,
             "total_client_wall_seconds": total_client_wall_seconds,
             "cluster_results": cluster_results,

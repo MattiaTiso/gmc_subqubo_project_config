@@ -6,12 +6,20 @@ cd "$PROJECT_ROOT"
 mkdir -p logs experiments
 
 # -------------------- USER PARAMETERS --------------------
-K_VALUES=(2 4 8 16 32 64 128)
+N_VALUES=(256 512 1024)
+K_VALUES=()
+for N in "${N_VALUES[@]}"; do
+    K_VALUES+=("$((N / 16))")
+done
+echo "K_VALUES: ${K_VALUES[*]}"
+INSTANCE_SEEDS=(42) 
 NUM_READS=100
 ANNEALING_TIME=20
 PYTHON_BIN="${PYTHON_BIN:-python}"
 OVERWRITE_SUBQUBO=0
-OVERWRITE_DWAVE=0
+OVERWRITE_DWAVE=1
+TOPOLOGY="Advantage2_system4"
+SOLVER_TYPE="dwave" 
 # ---------------------------------------------------------
 
 DEBUG_LOG="logs/03_build_and_solve_subqubos_debug.log"
@@ -31,27 +39,29 @@ do
     fi
 done
 
-find experiments -mindepth 1 -maxdepth 1 -type d | sort |
-while IFS= read -r EXPERIMENT_DIR; do
-    EXPERIMENT_ID="$(basename "$EXPERIMENT_DIR")"
-    INSTANCE_FILE="${EXPERIMENT_DIR}/qubo/instance.json"
-    INSTANCE_ARRAYS="${EXPERIMENT_DIR}/qubo/instance_arrays.npz"
 
-    if [[ ! -f "$INSTANCE_FILE" || ! -f "$INSTANCE_ARRAYS" ]]; then
-        echo "[SKIP] Missing QUBO data for ${EXPERIMENT_ID}"
-        continue
-    fi
+for N in "${N_VALUES[@]}"; do
+    for INSTANCE_SEED in "${INSTANCE_SEEDS[@]}"; do
+        EXPERIMENT_ID="posiform_n${N}_seed${INSTANCE_SEED}_${TOPOLOGY}"
+        INSTANCE_FILE="experiments/${EXPERIMENT_ID}/qubo/instance.json"
+        INSTANCE_ARRAYS="experiments/${EXPERIMENT_ID}/qubo/instance_arrays.npz"
+    
 
-    for K in "${K_VALUES[@]}"; do
-        CLUSTERS_FILE="${EXPERIMENT_DIR}/gmc/k${K}/clusters.json"
+        if [[ ! -f "$INSTANCE_FILE" || ! -f "$INSTANCE_ARRAYS" ]]; then
+            echo "[SKIP] Missing QUBO data for ${EXPERIMENT_ID}"
+            continue
+        fi
+
+        K=$((N / 16))
+        CLUSTERS_FILE="experiments/${EXPERIMENT_ID}/gmc/k${K}/clusters.json"
 
         if [[ ! -f "$CLUSTERS_FILE" ]]; then
             echo "[SKIP] Missing clusters: ${CLUSTERS_FILE}"
             continue
         fi
 
-        SUBQUBO_DIR="${EXPERIMENT_DIR}/subqubo/k${K}"
-        DWAVE_DIR="${EXPERIMENT_DIR}/dwave/k${K}"
+        SUBQUBO_DIR="experiments/${EXPERIMENT_ID}/subqubo/k${K}"
+        DWAVE_DIR="experiments/${EXPERIMENT_ID}/dwave/k${K}"
         RESOLVED_CONFIG="${SUBQUBO_DIR}/subqubo_config_k${K}.resolved.json"
         DECOMPOSITION_FILE="${SUBQUBO_DIR}/decomposition.json"
         SUBQUBOS_FILE="${SUBQUBO_DIR}/subqubos.npz"
@@ -65,6 +75,7 @@ while IFS= read -r EXPERIMENT_DIR; do
             --template configs/subqubo_config.json \
             --output "$RESOLVED_CONFIG" \
             --set EXPERIMENT_ID="$EXPERIMENT_ID" \
+            --set SOLVER_TYPE="$SOLVER_TYPE" \
             --set K="$K" \
             --set NUM_READS="$NUM_READS" \
             --set ANNEALING_TIME="$ANNEALING_TIME"
@@ -72,19 +83,20 @@ while IFS= read -r EXPERIMENT_DIR; do
         if [[ ! -f "$DECOMPOSITION_FILE" || ! -f "$SUBQUBOS_FILE" || "$OVERWRITE_SUBQUBO" == "1" ]]; then
             echo "[RUN] Building sub-QUBOs for ${EXPERIMENT_ID}, k=${K}"
             "$PYTHON_BIN" build_subqubos_local.py \
-                --config "$RESOLVED_CONFIG" \
+                 --config "$RESOLVED_CONFIG" \
                 2>&1 | tee "logs/${EXPERIMENT_ID}_subqubo_k${K}.log"
         else
             echo "[SKIP] Sub-QUBOs already exist for ${EXPERIMENT_ID}, k=${K}"
         fi
 
-       # if [[ ! -f "$DWAVE_RESULT_FILE" || ! -f "$DWAVE_ARRAYS_FILE" || "$OVERWRITE_DWAVE" == "1" ]]; then
-       #     echo "[RUN] Solving sub-QUBOs on D-Wave for ${EXPERIMENT_ID}, k=${K}"
-       #     "$PYTHON_BIN" solve_dwave.py \
-       #         --config "$RESOLVED_CONFIG" \
-       #         2>&1 | tee "logs/${EXPERIMENT_ID}_dwave_k${K}.log"
-       # else
-       #     echo "[SKIP] D-Wave outputs already exist for ${EXPERIMENT_ID}, k=${K}"
-       # fi
+        if [[ ! -f "$DWAVE_RESULT_FILE" || ! -f "$DWAVE_ARRAYS_FILE" || "$OVERWRITE_DWAVE" == "1" ]]; then
+            echo "[RUN] Solving sub-QUBOs on D-Wave for ${EXPERIMENT_ID}, k=${K}"
+            "$PYTHON_BIN" solve_dwave.py \
+                --config "$RESOLVED_CONFIG" \
+                2>&1 | tee "logs/${EXPERIMENT_ID}_dwave_k${K}.log"
+        else
+            echo "[SKIP] D-Wave outputs already exist for ${EXPERIMENT_ID}, k=${K}"
+        fi
+        
     done
 done
