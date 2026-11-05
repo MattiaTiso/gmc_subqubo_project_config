@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/solve_dwave.py", line 471, in <module>
+    main()
+  File "/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/solve_dwave.py", line 231, in main
+    find_solver_and_native_remapping(
+  File "/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/src/topology.py", line 429, in find_solver_and_native_remapping
+    mapping = find_native_remapping(logical_nodes, logical_edges, sampler)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config/src/topology.py", line 393, in find_native_remapping
+    candidate = minorminer.find_embedding(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/spectral_qubo_partition/dwave/lib/python3.12/site-packages/minorminer/minorminer.py", line 40, in find_embedding
+    return __find_embedding(S, T,
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "minorminer/_minorminer.pyx", line 288, in minorminer._minorminer.find_embedding
+  File "minorminer/_minorminer.pyx", line 402, in minorminer._minorminer._input_parser.__init__
+  File "minorminer/_minorminer.pyx", line 717, in minorminer._minorminer._read_graph
+TypeError: 'int' object is not iterable
