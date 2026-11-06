@@ -1,8 +1,8 @@
-INSTANCE_SEEDS=({42..51})
+INSTANCE_SEEDS=(52)
 SOLVER_TYPE=exact
 NUM_READS=20
 NUM_SWEEPS=500
-SAMPLER_SEED=42
+SAMPLER_SEED=2
 EXACT_MAX_VARIABLES=16
 
 for INSTANCE_SEED in "${INSTANCE_SEEDS[@]}"; do
@@ -18,7 +18,7 @@ for INSTANCE_SEED in "${INSTANCE_SEEDS[@]}"; do
     for EXPERIMENT_ID in "${EXPERIMENT_ID_[@]}"; do
         if [[ "${EXPERIMENT_ID}" == *"n128"* ]]; then
             N=128
-            K=16 
+            K=8 
         elif [[ "${EXPERIMENT_ID}" == *"n256"* ]]; then
             N=256
             K=16

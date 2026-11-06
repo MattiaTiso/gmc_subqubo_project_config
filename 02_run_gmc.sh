@@ -48,7 +48,7 @@ PYTHON_BIN="${PYTHON_BIN:-python}"
 EXECUTION_MODE="${EXECUTION_MODE:-slurm}"
 
 # Set OVERWRITE=1 to repeat GMC runs even when clusters.json exists.
-OVERWRITE=0 #"${OVERWRITE:-0}"
+OVERWRITE=1 #"${OVERWRITE:-0}"
 
 
 # ============================================================
