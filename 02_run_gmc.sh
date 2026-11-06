@@ -25,10 +25,11 @@ mkdir -p logs/jobs_outerr
 # ============================================================
 # USER PARAMETERS
 # ============================================================
-
+N_VALUES=(128)
 K_VALUES=(2 4 8 16 32 64 128)
+INSTANCE_SEEDS=(52)
 
-DENSE_EIGEN_THRESHOLD=16
+DENSE_EIGEN_THRESHOLD=1
 
 GMC_REPOSITORY="/leonardo/home/userexternal/mtiso000/spectral_qubo_partition"
 GMC_MODULE="gmc_cupy_multibin_patch"
@@ -82,164 +83,143 @@ if [[ "$EXECUTION_MODE" == "slurm" ]]; then
 fi
 
 
-# ============================================================
-# FIND AVAILABLE QUBO INSTANCES
-# ============================================================
-
-mapfile -t INSTANCE_DIRS < <(
-    find experiments \
-        -mindepth 2 \
-        -maxdepth 2 \
-        -type d \
-        -name qubo \
-        | sort
-)
-
-if [[ ${#INSTANCE_DIRS[@]} -eq 0 ]]; then
-    echo \
-        "No generated QUBO instances found under experiments/*/qubo" \
-        >&2
-    exit 1
-fi
-
-echo "Found ${#INSTANCE_DIRS[@]} QUBO instance directories."
-
 
 # ============================================================
 # GENERATE GMC CONFIGURATIONS AND RUN JOBS
 # ============================================================
+for INSTANCE_SEED in "${INSTANCE_SEEDS[@]}"; do
+    for N in "${N_VALUES[@]}"; do
+        EXPERIMENT_DIR="experiments/posiform_n${N}_seed${INSTANCE_SEED}_Advantage2_system4" #"$(dirname "$QUBO_DIR")"
+        EXPERIMENT_ID="posiform_n${N}_seed${INSTANCE_SEED}_Advantage2_system4" #$(basename "$EXPERIMENT_DIR")"
 
-for QUBO_DIR in "${INSTANCE_DIRS[@]}"; do
-    EXPERIMENT_DIR="$(dirname "$QUBO_DIR")"
-    EXPERIMENT_ID="$(basename "$EXPERIMENT_DIR")"
-
-    GMC_INPUT_JSON="${QUBO_DIR}/gmc_input.json"
-    GMC_INPUT_NPZ="${QUBO_DIR}/gmc_input.npz"
-
-    echo
-    echo "============================================================"
-    echo "Experiment: $EXPERIMENT_ID"
-    echo "QUBO directory: $QUBO_DIR"
-    echo "============================================================"
-
-    if [[ ! -f "$GMC_INPUT_JSON" ]]; then
-        echo \
-            "[SKIP] Missing GMC metadata: $GMC_INPUT_JSON" \
-            >&2
-        continue
-    fi
-
-    if [[ ! -f "$GMC_INPUT_NPZ" ]]; then
-        echo \
-            "[SKIP] Missing GMC numerical input: $GMC_INPUT_NPZ" \
-            >&2
-        continue
-    fi
-
-    for K in "${K_VALUES[@]}"; do
-        OUTPUT_DIR="${EXPERIMENT_DIR}/gmc/k${K}"
-        RESOLVED_CONFIG="${OUTPUT_DIR}/gmc_config_k${K}.resolved.json"
-        RESULT_FILE="${OUTPUT_DIR}/clusters.json"
+        GMC_INPUT_JSON="${EXPERIMENT_DIR}/qubo/gmc_input.json"
+        GMC_INPUT_NPZ="${EXPERIMENT_DIR}/qubo/gmc_input.npz"
+        QUBO_DIR="${EXPERIMENT_DIR}/qubo"
 
         echo
-        echo "Processing k=$K"
+        echo "============================================================"
+        echo "Experiment: $EXPERIMENT_ID"
+        echo "QUBO directory: $QUBO_DIR"
+        echo "============================================================"
 
-        if [[ -f "$RESULT_FILE" && "$OVERWRITE" != "1" ]]; then
+        if [[ ! -f "$GMC_INPUT_JSON" ]]; then
             echo \
-                "[SKIP] GMC result already available: $RESULT_FILE"
+                "[SKIP] Missing GMC metadata: $GMC_INPUT_JSON" \
+                >&2
             continue
         fi
 
-        mkdir -p "$OUTPUT_DIR"
-
-        echo "[CONFIG] Generating $RESOLVED_CONFIG"
-
-        "$PYTHON_BIN" configs/render_config.py \
-            --template configs/gmc_config.json \
-            --output "$RESOLVED_CONFIG" \
-            --set EXPERIMENT_ID="$EXPERIMENT_ID" \
-            --set K="$K" \
-            --set GMC_REPOSITORY="$GMC_REPOSITORY" \
-            --set GMC_MODULE="$GMC_MODULE" \
-            --set K_NN="$K_NN" \
-            --set MAX_ITER="$MAX_ITER" \
-            --set LAM_INIT="$LAM_INIT" \
-            --set LAM_FACTOR="$LAM_FACTOR" \
-            --set TOL="$TOL" \
-            --set DENSE_EIGEN_THRESHOLD="$DENSE_EIGEN_THRESHOLD"
-
-        if [[ ! -f "$RESOLVED_CONFIG" ]]; then
+        if [[ ! -f "$GMC_INPUT_NPZ" ]]; then
             echo \
-                "Resolved configuration was not generated: $RESOLVED_CONFIG" \
+                "[SKIP] Missing GMC numerical input: $GMC_INPUT_NPZ" \
                 >&2
-            exit 1
+            continue
         fi
 
-        CONFIG_ABSOLUTE="$(
-            realpath "$RESOLVED_CONFIG"
-        )"
+        for K in "${K_VALUES[@]}"; do
+            OUTPUT_DIR="${EXPERIMENT_DIR}/gmc/k${K}"
+            RESOLVED_CONFIG="${OUTPUT_DIR}/gmc_config_k${K}.resolved.json"
+            RESULT_FILE="${OUTPUT_DIR}/clusters.json"
 
-        if [[ ! -f "$CONFIG_ABSOLUTE" ]]; then
-            echo \
-                "Resolved configuration not found: $CONFIG_ABSOLUTE" \
-                >&2
-            exit 1
-        fi
+            echo
+            echo "Processing k=$K"
+
+            if [[ -f "$RESULT_FILE" && "$OVERWRITE" != "1" ]]; then
+                echo \
+                    "[SKIP] GMC result already available: $RESULT_FILE"
+                continue
+            fi
+
+            mkdir -p "$OUTPUT_DIR"
+
+            echo "[CONFIG] Generating $RESOLVED_CONFIG"
+
+            "$PYTHON_BIN" configs/render_config.py \
+                --template configs/gmc_config.json \
+                --output "$RESOLVED_CONFIG" \
+                --set EXPERIMENT_ID="$EXPERIMENT_ID" \
+                --set K="$K" \
+                --set GMC_REPOSITORY="$GMC_REPOSITORY" \
+                --set GMC_MODULE="$GMC_MODULE" \
+                --set K_NN="$K_NN" \
+                --set MAX_ITER="$MAX_ITER" \
+                --set LAM_INIT="$LAM_INIT" \
+                --set LAM_FACTOR="$LAM_FACTOR" \
+                --set TOL="$TOL" \
+                --set DENSE_EIGEN_THRESHOLD="$DENSE_EIGEN_THRESHOLD"
+
+            if [[ ! -f "$RESOLVED_CONFIG" ]]; then
+                echo \
+                    "Resolved configuration was not generated: $RESOLVED_CONFIG" \
+                    >&2
+                exit 1
+            fi
+
+            CONFIG_ABSOLUTE="$(
+                realpath "$RESOLVED_CONFIG"
+            )"
+
+            if [[ ! -f "$CONFIG_ABSOLUTE" ]]; then
+                echo \
+                    "Resolved configuration not found: $CONFIG_ABSOLUTE" \
+                    >&2
+                exit 1
+            fi
 
 
-        # ====================================================
-        # SLURM EXECUTION
-        # ====================================================
+            # ====================================================
+            # SLURM EXECUTION
+            # ====================================================
 
-        if [[ "$EXECUTION_MODE" == "slurm" ]]; then
-        JOB_NAME="gmc_${EXPERIMENT_ID}_k${K}_${DENSE_EIGEN_THRESHOLD}"
+            if [[ "$EXECUTION_MODE" == "slurm" ]]; then
+            JOB_NAME="gmc_${EXPERIMENT_ID}_k${K}_${DENSE_EIGEN_THRESHOLD}"
 
-            # Avoid excessively long Slurm job names.
-            JOB_NAME="${JOB_NAME:0:120}"
+                # Avoid excessively long Slurm job names.
+                JOB_NAME="${JOB_NAME:0:120}"
 
-            echo "[SUBMIT] $EXPERIMENT_ID k=$K"
-            echo "         job=$JOB_NAME"
-            echo "         config=$CONFIG_ABSOLUTE"
+                echo "[SUBMIT] $EXPERIMENT_ID k=$K"
+                echo "         job=$JOB_NAME"
+                echo "         config=$CONFIG_ABSOLUTE"
 
-            sbatch \
-                --job-name="$JOB_NAME" \
-                --export="ALL,GMC_CONFIG=${CONFIG_ABSOLUTE}" \
-                jobs/run_gmc.slurm
-
-
-        # ====================================================
-        # DIRECT EXECUTION
-        # ====================================================
-
-        elif [[ "$EXECUTION_MODE" == "direct" ]]; then
-            LOG_FILE="logs/${EXPERIMENT_ID}_gmc_k${K}.log"
-
-            echo "[RUN] $EXPERIMENT_ID k=$K"
-            echo "      config=$CONFIG_ABSOLUTE"
-            echo "      log=$LOG_FILE"
-
-            "$PYTHON_BIN" run_gmc_cluster.py \
-                --config "$CONFIG_ABSOLUTE" \
-                2>&1 \
-                | tee "$LOG_FILE"
+                sbatch \
+                    --job-name="$JOB_NAME" \
+                    --export="ALL,GMC_CONFIG=${CONFIG_ABSOLUTE}" \
+                    jobs/run_gmc.slurm
 
 
-        # ====================================================
-        # INVALID EXECUTION MODE
-        # ====================================================
+            # ====================================================
+            # DIRECT EXECUTION
+            # ====================================================
 
-        else
-            echo \
-                "Unsupported EXECUTION_MODE: $EXECUTION_MODE" \
-                >&2
-            echo \
-                "Supported values are: slurm, direct" \
-                >&2
-            exit 1
-        fi
+            elif [[ "$EXECUTION_MODE" == "direct" ]]; then
+                LOG_FILE="logs/${EXPERIMENT_ID}_gmc_k${K}.log"
+
+                echo "[RUN] $EXPERIMENT_ID k=$K"
+                echo "      config=$CONFIG_ABSOLUTE"
+                echo "      log=$LOG_FILE"
+
+                "$PYTHON_BIN" run_gmc_cluster.py \
+                    --config "$CONFIG_ABSOLUTE" \
+                    2>&1 \
+                    | tee "$LOG_FILE"
+
+
+            # ====================================================
+            # INVALID EXECUTION MODE
+            # ====================================================
+
+            else
+                echo \
+                    "Unsupported EXECUTION_MODE: $EXECUTION_MODE" \
+                    >&2
+                echo \
+                    "Supported values are: slurm, direct" \
+                    >&2
+                exit 1
+            fi
+        done
     done
 done
-
 
 echo
 echo "GMC submission procedure completed."
