@@ -31409,4 +31409,155 @@ direct_mapping_is_valid=True
 solver='Advantage_system6', topology='pegasus'
 direct_mapping_is_valid=True
 [INFO] QPU selection: solver='Advantage_system6', topology='pegasus', mapping_mode='reused_original_mapping', active_qubits=5612
-]633;D;0]633;D;0]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;EnvSingleStart;0;0492c660-7ea6-4156-a087-ff9772d4c784;]633;EnvSingleStart;0;0492c660-7ea6-4156-a087-ff9772d4c784;]633;EnvSingleEnd;0492c660-7ea6-4156-a087-ff9772d4c784;]633;EnvSingleEnd;0492c660-7ea6-4156-a087-ff9772d4c784;]633;E;git add .;0492c660-7ea6-4156-a087-ff9772d4c784]633;C]633;E;git add .;0492c660-7ea6-4156-a087-ff9772d4c784]633;C
+]633;D;0]633;D;0]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;EnvSingleStart;0;0492c660-7ea6-4156-a087-ff9772d4c784;]633;EnvSingleStart;0;0492c660-7ea6-4156-a087-ff9772d4c784;]633;EnvSingleEnd;0492c660-7ea6-4156-a087-ff9772d4c784;]633;EnvSingleEnd;0492c660-7ea6-4156-a087-ff9772d4c784;]633;E;git add .;0492c660-7ea6-4156-a087-ff9772d4c784]633;C]633;E;git add .;0492c660-7ea6-4156-a087-ff9772d4c784]633;C]633;D;0]633;D;0]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;EnvSingleStart;0;0492c660-7ea6-4156-a087-ff9772d4c784;]633;EnvSingleEnd;0492c660-7ea6-4156-a087-ff9772d4c784;]633;EnvSingleStart;0;0492c660-7ea6-4156-a087-ff9772d4c784;]633;EnvSingleEnd;0492c660-7ea6-4156-a087-ff9772d4c784;]633;E;git commit -m "Update";0492c660-7ea6-4156-a087-ff9772d4c784]633;C]633;E;git commit -m "Update";0492c660-7ea6-4156-a087-ff9772d4c784]633;CAuto packing the repository in background for optimum performance.
+See "git help gc" for manual housekeeping.
+Auto packing the repository in background for optimum performance.
+See "git help gc" for manual housekeeping.
+[main 3a59e1a4] Update
+ Committer: Mattia Tiso <matti.atiso@MacBookPro.homenet.telecomitalia.it>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 32 files changed, 32900 insertions(+), 23 deletions(-)
+ create mode 100644 experiments/posiform_n1024_seed52_Advantage2_system4/dwave/k64/dwave_results.json
+ create mode 100644 experiments/posiform_n1024_seed52_Advantage2_system4/dwave/k64/dwave_solutions.npz
+ create mode 100644 experiments/posiform_n1024_seed52_Advantage2_system4/dwave/k64/solver_config_k64_dwave.json
+ create mode 100644 experiments/posiform_n1024_seed52_Advantage2_system4/subqubo/k64/decomposition.json
+ create mode 100644 experiments/posiform_n1024_seed52_Advantage2_system4/subqubo/k64/subqubo_config_k64.json
+ create mode 100644 experiments/posiform_n1024_seed52_Advantage2_system4/subqubo/k64/subqubo_config_k64.resolved.json
+ create mode 100644 experiments/posiform_n1024_seed52_Advantage2_system4/subqubo/k64/subqubos.npz
+ create mode 100644 experiments/posiform_n256_seed52_Advantage2_system4/dwave/k16/dwave_results.json
+ create mode 100644 experiments/posiform_n256_seed52_Advantage2_system4/dwave/k16/dwave_solutions.npz
+ create mode 100644 experiments/posiform_n256_seed52_Advantage2_system4/dwave/k16/solver_config_k16_dwave.json
+ create mode 100644 experiments/posiform_n256_seed52_Advantage2_system4/subqubo/k16/decomposition.json
+ create mode 100644 experiments/posiform_n256_seed52_Advantage2_system4/subqubo/k16/subqubo_config_k16.json
+ create mode 100644 experiments/posiform_n256_seed52_Advantage2_system4/subqubo/k16/subqubo_config_k16.resolved.json
+ create mode 100644 experiments/posiform_n256_seed52_Advantage2_system4/subqubo/k16/subqubos.npz
+ create mode 100644 experiments/posiform_n512_seed52_Advantage2_system4/dwave/k32/dwave_results.json
+ create mode 100644 experiments/posiform_n512_seed52_Advantage2_system4/dwave/k32/dwave_solutions.npz
+ create mode 100644 experiments/posiform_n512_seed52_Advantage2_system4/dwave/k32/solver_config_k32_dwave.json
+ create mode 100644 experiments/posiform_n512_seed52_Advantage2_system4/subqubo/k32/decomposition.json
+ create mode 100644 experiments/posiform_n512_seed52_Advantage2_system4/subqubo/k32/subqubo_config_k32.json
+ create mode 100644 experiments/posiform_n512_seed52_Advantage2_system4/subqubo/k32/subqubo_config_k32.resolved.json
+ create mode 100644 experiments/posiform_n512_seed52_Advantage2_system4/subqubo/k32/subqubos.npz
+ create mode 100644 logs/posiform_n1024_seed52_Advantage2_system4_dwave_k64.log
+ create mode 100644 logs/posiform_n1024_seed52_Advantage2_system4_subqubo_k64.log
+ create mode 100644 logs/posiform_n256_seed52_Advantage2_system4_dwave_k16.log
+ create mode 100644 logs/posiform_n256_seed52_Advantage2_system4_subqubo_k16.log
+ create mode 100644 logs/posiform_n512_seed52_Advantage2_system4_dwave_k32.log
+ create mode 100644 logs/posiform_n512_seed52_Advantage2_system4_subqubo_k32.log
+[main 3a59e1a4] Update
+ Committer: Mattia Tiso <matti.atiso@MacBookPro.homenet.telecomitalia.it>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 32 files changed, 32900 insertions(+), 23 deletions(-)
+ create mode 100644 experiments/posiform_n1024_seed52_Advantage2_system4/dwave/k64/dwave_results.json
+ create mode 100644 experiments/posiform_n1024_seed52_Advantage2_system4/dwave/k64/dwave_solutions.npz
+ create mode 100644 experiments/posiform_n1024_seed52_Advantage2_system4/dwave/k64/solver_config_k64_dwave.json
+ create mode 100644 experiments/posiform_n1024_seed52_Advantage2_system4/subqubo/k64/decomposition.json
+ create mode 100644 experiments/posiform_n1024_seed52_Advantage2_system4/subqubo/k64/subqubo_config_k64.json
+ create mode 100644 experiments/posiform_n1024_seed52_Advantage2_system4/subqubo/k64/subqubo_config_k64.resolved.json
+ create mode 100644 experiments/posiform_n1024_seed52_Advantage2_system4/subqubo/k64/subqubos.npz
+ create mode 100644 experiments/posiform_n256_seed52_Advantage2_system4/dwave/k16/dwave_results.json
+ create mode 100644 experiments/posiform_n256_seed52_Advantage2_system4/dwave/k16/dwave_solutions.npz
+ create mode 100644 experiments/posiform_n256_seed52_Advantage2_system4/dwave/k16/solver_config_k16_dwave.json
+ create mode 100644 experiments/posiform_n256_seed52_Advantage2_system4/subqubo/k16/decomposition.json
+ create mode 100644 experiments/posiform_n256_seed52_Advantage2_system4/subqubo/k16/subqubo_config_k16.json
+ create mode 100644 experiments/posiform_n256_seed52_Advantage2_system4/subqubo/k16/subqubo_config_k16.resolved.json
+ create mode 100644 experiments/posiform_n256_seed52_Advantage2_system4/subqubo/k16/subqubos.npz
+ create mode 100644 experiments/posiform_n512_seed52_Advantage2_system4/dwave/k32/dwave_results.json
+ create mode 100644 experiments/posiform_n512_seed52_Advantage2_system4/dwave/k32/dwave_solutions.npz
+ create mode 100644 experiments/posiform_n512_seed52_Advantage2_system4/dwave/k32/solver_config_k32_dwave.json
+ create mode 100644 experiments/posiform_n512_seed52_Advantage2_system4/subqubo/k32/decomposition.json
+ create mode 100644 experiments/posiform_n512_seed52_Advantage2_system4/subqubo/k32/subqubo_config_k32.json
+ create mode 100644 experiments/posiform_n512_seed52_Advantage2_system4/subqubo/k32/subqubo_config_k32.resolved.json
+ create mode 100644 experiments/posiform_n512_seed52_Advantage2_system4/subqubo/k32/subqubos.npz
+ create mode 100644 logs/posiform_n1024_seed52_Advantage2_system4_dwave_k64.log
+ create mode 100644 logs/posiform_n1024_seed52_Advantage2_system4_subqubo_k64.log
+ create mode 100644 logs/posiform_n256_seed52_Advantage2_system4_dwave_k16.log
+ create mode 100644 logs/posiform_n256_seed52_Advantage2_system4_subqubo_k16.log
+ create mode 100644 logs/posiform_n512_seed52_Advantage2_system4_dwave_k32.log
+ create mode 100644 logs/posiform_n512_seed52_Advantage2_system4_subqubo_k32.log
+]633;D;0]633;D;0]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;EnvSingleStart;0;0492c660-7ea6-4156-a087-ff9772d4c784;]633;EnvSingleEnd;0492c660-7ea6-4156-a087-ff9772d4c784;]633;EnvSingleStart;0;0492c660-7ea6-4156-a087-ff9772d4c784;]633;EnvSingleEnd;0492c660-7ea6-4156-a087-ff9772d4c784;]633;E;git push;0492c660-7ea6-4156-a087-ff9772d4c784]633;C]633;E;git push;0492c660-7ea6-4156-a087-ff9772d4c784]633;CTo https://github.com/MattiaTiso/gmc_subqubo_project_config.git
+   ff30c3de..3a59e1a4  main -> main
+To https://github.com/MattiaTiso/gmc_subqubo_project_config.git
+   ff30c3de..3a59e1a4  main -> main
+]633;D;0]633;D;0]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;EnvSingleStart;0;0492c660-7ea6-4156-a087-ff9772d4c784;]633;EnvSingleStart;0;0492c660-7ea6-4156-a087-ff9772d4c784;]633;EnvSingleEnd;0492c660-7ea6-4156-a087-ff9772d4c784;]633;EnvSingleEnd;0492c660-7ea6-4156-a087-ff9772d4c784;]633;E;source 03_build_and_solve_subqubos.sh;0492c660-7ea6-4156-a087-ff9772d4c784]633;C]633;E;source 03_build_and_solve_subqubos.sh;0492c660-7ea6-4156-a087-ff9772d4c784]633;CK_VALUES: 8
+K_VALUES: 8
+[CONFIG] experiments/posiform_n128_seed52_Advantage2_system4/subqubo/k8/subqubo_config_k8.resolved.json
+[CONFIG] experiments/posiform_n128_seed52_Advantage2_system4/subqubo/k8/subqubo_config_k8.resolved.json
+[CONFIG] experiments/posiform_n128_seed52_Advantage2_system4/subqubo/k8/subqubo_config_k8.resolved.json
+experiments/posiform_n128_seed52_Advantage2_system4/subqubo/k8/subqubo_config_k8.resolved.json
+experiments/posiform_n128_seed52_Advantage2_system4/subqubo/k8/subqubo_config_k8.resolved.json
+experiments/posiform_n128_seed52_Advantage2_system4/subqubo/k8/subqubo_config_k8.resolved.json
+[RUN] Building sub-QUBOs for posiform_n128_seed52_Advantage2_system4, k=8
+[RUN] Building sub-QUBOs for posiform_n128_seed52_Advantage2_system4, k=8
+[RUN] Building sub-QUBOs for posiform_n128_seed52_Advantage2_system4, k=8
+[RUN] Solving sub-QUBOs on D-Wave for posiform_n128_seed52_Advantage2_system4, k=8
+[RUN] Solving sub-QUBOs on D-Wave for posiform_n128_seed52_Advantage2_system4, k=8
+[RUN] Solving sub-QUBOs on D-Wave for posiform_n128_seed52_Advantage2_system4, k=8
+[INFO] Checking stored mapping against online QPUs: 
+[INFO] Querying Ocean solver catalog: topology='pegasus', minimum_active_qubits=128
+[INFO] Matching online QPUs: [('Advantage_system6', 5612)]
+[INFO] Found matching QPUs: [('Advantage_system6', 5612)]
+[INFO] Preferred solver: Advantage_system6 in solver list
+
+[INFO] Checking stored mapping on: Advantage_system6
+[INFO] Stored mapping is native on 'Advantage_system6'
+[INFO] Direct solver selection: {'name': 'Advantage_system6', 'graph_id': None, 'topology': {'type': 'pegasus', 'shape': [16]}, 'num_active_qubits': 5612}
+
+[INFO] Using direct solver: 
+solver='Advantage_system6', topology='pegasus'
+direct_mapping_is_valid=True
+[INFO] QPU selection: solver='Advantage_system6', topology='pegasus', mapping_mode='reused_original_mapping', active_qubits=5612
+[INFO] Checking stored mapping against online QPUs: 
+[INFO] Querying Ocean solver catalog: topology='pegasus', minimum_active_qubits=128
+[INFO] Matching online QPUs: [('Advantage_system6', 5612)]
+[INFO] Found matching QPUs: [('Advantage_system6', 5612)]
+[INFO] Preferred solver: Advantage_system6 in solver list
+
+[INFO] Checking stored mapping on: Advantage_system6
+[INFO] Stored mapping is native on 'Advantage_system6'
+[INFO] Direct solver selection: {'name': 'Advantage_system6', 'graph_id': None, 'topology': {'type': 'pegasus', 'shape': [16]}, 'num_active_qubits': 5612}
+
+[INFO] Using direct solver: 
+solver='Advantage_system6', topology='pegasus'
+direct_mapping_is_valid=True
+[INFO] QPU selection: solver='Advantage_system6', topology='pegasus', mapping_mode='reused_original_mapping', active_qubits=5612
+[INFO] Checking stored mapping against online QPUs: 
+[INFO] Querying Ocean solver catalog: topology='pegasus', minimum_active_qubits=128
+[INFO] Matching online QPUs: [('Advantage_system6', 5612)]
+[INFO] Found matching QPUs: [('Advantage_system6', 5612)]
+[INFO] Preferred solver: Advantage_system6 in solver list
+
+[INFO] Checking stored mapping on: Advantage_system6
+[INFO] Stored mapping is native on 'Advantage_system6'
+[INFO] Direct solver selection: {'name': 'Advantage_system6', 'graph_id': None, 'topology': {'type': 'pegasus', 'shape': [16]}, 'num_active_qubits': 5612}
+
+[INFO] Using direct solver: 
+solver='Advantage_system6', topology='pegasus'
+direct_mapping_is_valid=True
+[INFO] QPU selection: solver='Advantage_system6', topology='pegasus', mapping_mode='reused_original_mapping', active_qubits=5612
+[INFO] Finished processing posiform_n128_seed52_Advantage2_system4, k=8
+[INFO] Finished processing posiform_n128_seed52_Advantage2_system4, k=8
+[INFO] Finished processing posiform_n128_seed52_Advantage2_system4, k=8
+]633;D;0]633;D;0]633;D;0]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;P;Cwd=/Users/matti.atiso/Library/CloudStorage/OneDrive-E4ComputerEngineeringS.p.a/Documenti/gmc_subqubo_project_config]633;EnvSingleStart;0;0492c660-7ea6-4156-a087-ff9772d4c784;]633;EnvSingleStart;0;0492c660-7ea6-4156-a087-ff9772d4c784;]633;EnvSingleStart;0;0492c660-7ea6-4156-a087-ff9772d4c784;]633;EnvSingleEnd;0492c660-7ea6-4156-a087-ff9772d4c784;]633;EnvSingleEnd;0492c660-7ea6-4156-a087-ff9772d4c784;]633;EnvSingleEnd;0492c660-7ea6-4156-a087-ff9772d4c784;]633;E;git add .;0492c660-7ea6-4156-a087-ff9772d4c784]633;C]633;E;git add .;0492c660-7ea6-4156-a087-ff9772d4c784]633;C]633;E;git add .;0492c660-7ea6-4156-a087-ff9772d4c784]633;C

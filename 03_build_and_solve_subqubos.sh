@@ -6,7 +6,7 @@ cd "$PROJECT_ROOT"
 mkdir -p logs experiments
 
 # -------------------- USER PARAMETERS --------------------
-N_VALUES=(256 512 1024)
+N_VALUES=(128)
 K_VALUES=()
 for N in "${N_VALUES[@]}"; do
     K_VALUES+=("$((N / 16))")
