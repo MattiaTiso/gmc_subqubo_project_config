@@ -6,11 +6,11 @@ cd "$PROJECT_ROOT"
 
 # -------------------- SCREENING PARAMETERS --------------------
 # Active screening step:
-SOLVER_TYPE=exact       # neal | exact | dwave
+SOLVER_TYPE=dwave       # neal | exact | dwave
 METHOD="${METHOD:-balanced}"
 N_VALUES=(128 256 512 1024)
-INSTANCE_SEEDS=({42..51})
-K_VALUES=(2 4 8 16 32 64 128)
+INSTANCE_SEEDS=(52)
+#K_VALUES=(2 4 8 16 32 64 128)
 
 # Set to 1 to rebuild the instance-level CSV from the active selection above.
 # Recommended when changing N_VALUES, INSTANCE_SEEDS, K_VALUES, or SOLVER_TYPE.
@@ -75,47 +75,47 @@ for N in "${N_VALUES[@]}"; do
             continue
         fi
 
-        for K in "${K_VALUES[@]}"; do
-            if [[ "$SOLVER_TYPE" == "dwave" ]]; then
-                METHOD_RESULTS="experiments/${EXPERIMENT_ID}/dwave/k${K}/dwave_results.json"
-            else
-                METHOD_RESULTS="screening_tests/${EXPERIMENT_ID}/${SOLVER_TYPE}/gmc/k${K}/solver_results.json"
-            fi
+        K=$((N / 16)) #for K in "${K_VALUES[@]}"; do
+        if [[ "$SOLVER_TYPE" == "dwave" ]]; then
+            METHOD_RESULTS="experiments/${EXPERIMENT_ID}/dwave/k${K}/dwave_results.json"
+        else
+            METHOD_RESULTS="screening_tests/${EXPERIMENT_ID}/${SOLVER_TYPE}/gmc/k${K}/solver_results.json"
+        fi
 
-            # Analyze only combinations that contain at least one successful
-            # baseline row for this experiment and k.
-            if ! "$PYTHON_BIN" - "$BASELINE_CSV" "$EXPERIMENT_ID" "$K" <<'PY'
+        # Analyze only combinations that contain at least one successful
+        # baseline row for this experiment and k.
+        if ! "$PYTHON_BIN" - "$BASELINE_CSV" "$EXPERIMENT_ID" "$K" <<'PY'
 import csv
 import sys
 
 csv_path, experiment_id, expected_k = sys.argv[1], sys.argv[2], int(sys.argv[3])
 with open(csv_path, newline="", encoding="utf-8") as stream:
     found = any(
-        row.get("experiment_id") == experiment_id
-        and int(row.get("k", -1)) == expected_k
-        and row.get("status", "success") == "success"
-        for row in csv.DictReader(stream)
+    row.get("experiment_id") == experiment_id
+    and int(row.get("k", -1)) == expected_k
+    and row.get("status", "success") == "success"
+    for row in csv.DictReader(stream)
     )
 raise SystemExit(0 if found else 1)
 PY
-            then
-                echo "[SKIP] No successful baseline rows: experiment=${EXPERIMENT_ID}, k=${K}"
-                SKIPPED=$((SKIPPED + 1))
-                continue
-            fi
+        then
+            echo "[SKIP] No successful baseline rows: experiment=${EXPERIMENT_ID}, k=${K}"
+            SKIPPED=$((SKIPPED + 1))
+            continue
+        fi
 
-            echo "[ANALYZE] solver=${SOLVER_TYPE}, experiment=${EXPERIMENT_ID}, k=${K}"
-            "$PYTHON_BIN" analyze_baseline.py \
-                --baseline-csv "$BASELINE_CSV" \
-                --experiment-id "$EXPERIMENT_ID" \
-                --k "$K" \
-                --method "$METHOD" \
-                --method-results "$METHOD_RESULTS" \
-                --instance-arrays "$INSTANCE_ARRAYS" \
-                --summary-output "$INSTANCE_SUMMARY"
+        echo "[ANALYZE] solver=${SOLVER_TYPE}, experiment=${EXPERIMENT_ID}, k=${K}"
+        "$PYTHON_BIN" analyze_baseline.py \
+            --baseline-csv "$BASELINE_CSV" \
+            --experiment-id "$EXPERIMENT_ID" \
+            --k "$K" \
+            --method "$METHOD" \
+            --method-results "$METHOD_RESULTS" \
+            --instance-arrays "$INSTANCE_ARRAYS" \
+            --summary-output "$INSTANCE_SUMMARY"
 
-            ANALYSED=$((ANALYSED + 1))
-        done
+        ANALYSED=$((ANALYSED + 1))
+        
     done
 done
 

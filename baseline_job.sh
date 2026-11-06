@@ -1,6 +1,6 @@
 INSTANCE_SEEDS=(52)
-SOLVER_TYPE=exact
-NUM_READS=20
+SOLVER_TYPE=dwave
+NUM_READS=100
 NUM_SWEEPS=500
 SAMPLER_SEED=2
 EXACT_MAX_VARIABLES=16
@@ -48,8 +48,8 @@ for INSTANCE_SEED in "${INSTANCE_SEEDS[@]}"; do
                 --k "${K}" \
                 --topology Advantage2_system4 \
                 --instance-seed "${INSTANCE_SEED}" \
-                --baseline-seed 42 \
-                --n-runs 20 \
+                --baseline-seed 52 \
+                --n-runs 5 \
                 --solver-type "${SOLVER_TYPE}" \
                 --num-reads "${NUM_READS}" \
                 --num-sweeps "${NUM_SWEEPS}" \
