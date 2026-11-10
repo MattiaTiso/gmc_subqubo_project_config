@@ -7,7 +7,7 @@ mkdir -p logs experiments
 
 # -------------------- USER PARAMETERS --------------------
 N_VALUES=(128 256 512 1024)
-INSTANCE_SEEDS=({62..71})
+INSTANCE_SEEDS=(72)
 SOLVER="Advantage2_system4"
 INITIAL_SEED_OFFSET=10000
 UNIQUENESS_CHECK_INTERVAL=100

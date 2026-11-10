@@ -27,7 +27,7 @@ mkdir -p logs/jobs_outerr
 # ============================================================
 N_VALUES=(128 256 512 1024)
 K_VALUES=(2 4 8 16 32 64 128)
-INSTANCE_SEEDS=({62..71})
+INSTANCE_SEEDS=(72)
 
 DENSE_EIGEN_THRESHOLD=1
 
