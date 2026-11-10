@@ -5,11 +5,11 @@ PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$PROJECT_ROOT"
 
 # -------------------- SCREENING PARAMETERS --------------------
-SOLVER_TYPE=neal # neal | exact
+SOLVER_TYPE=exact # neal | exact
 
 N_VALUES=(128 256 512 1024)
 INSTANCE_SEEDS=({62..71})
-K_VALUES=(2 4 8 16 32 64 128)
+#K_VALUES=(2 4 8 16 32 64 128)
 NUM_READS="${NUM_READS:-100}"
 NUM_SWEEPS="${NUM_SWEEPS:-1000}"
 SAMPLER_SEED="${SAMPLER_SEED:-42}"
@@ -60,7 +60,7 @@ for N in "${N_VALUES[@]}"; do
             continue
         fi
 
-        for K in "${K_VALUES[@]}"; do
+        K=$((N / 16)) #for K in "${K_VALUES[@]}"; do 
             SUBQUBO_DIR="experiments/${EXPERIMENT_ID}/subqubo/k${K}"
             DECOMPOSITION_FILE="${SUBQUBO_DIR}/decomposition.json"
             SUBQUBOS_FILE="${SUBQUBO_DIR}/subqubos.npz"
@@ -121,7 +121,7 @@ for N in "${N_VALUES[@]}"; do
             fi
 
             RUNS=$((RUNS + 1))
-        done
+        #done
     done
 done
 

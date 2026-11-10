@@ -6,11 +6,11 @@ cd "$PROJECT_ROOT"
 
 # -------------------- SCREENING PARAMETERS --------------------
 # Active screening step:
-SOLVER_TYPE=neal       # neal | exact | dwave
+SOLVER_TYPE=exact       # neal | exact | dwave
 METHOD="${METHOD:-balanced}"
 N_VALUES=(128 256 512 1024)
 INSTANCE_SEEDS=({62..71})
-K_VALUES=(2 4 8 16 32 64 128)
+#K_VALUES=(2 4 8 16 32 64 128)
 
 # Set to 1 to rebuild the instance-level CSV from the active selection above.
 # Recommended when changing N_VALUES, INSTANCE_SEEDS, K_VALUES, or SOLVER_TYPE.
@@ -75,7 +75,7 @@ for N in "${N_VALUES[@]}"; do
             continue
         fi
 
-        for K in "${K_VALUES[@]}"; do
+        K=$((N / 16)) #for K in "${K_VALUES[@]}"; do
             if [[ "$SOLVER_TYPE" == "dwave" ]]; then
                 METHOD_RESULTS="experiments/${EXPERIMENT_ID}/dwave/k${K}/dwave_results.json"
             else
@@ -115,7 +115,7 @@ PY
                 --summary-output "$INSTANCE_SUMMARY"
 
             ANALYSED=$((ANALYSED + 1))
-        done    
+        #done    
     done
 done
 
