@@ -5,10 +5,10 @@ PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$PROJECT_ROOT"
 
 # -------------------- SCREENING PARAMETERS --------------------
-SOLVER_TYPE=exact # neal | exact
+SOLVER_TYPE=neal # neal | exact
 
-N_VALUES=(512 1024)
-INSTANCE_SEEDS=({42..51})
+N_VALUES=(128 256 512 1024)
+INSTANCE_SEEDS=({62..71})
 K_VALUES=(2 4 8 16 32 64 128)
 NUM_READS="${NUM_READS:-100}"
 NUM_SWEEPS="${NUM_SWEEPS:-1000}"
@@ -20,7 +20,7 @@ EXACT_MAX_VARIABLES="${EXACT_MAX_VARIABLES:-16}"
 ANNEALING_TIME="${ANNEALING_TIME:-20}"
 
 PYTHON_BIN="${PYTHON_BIN:-python}"
-OVERWRITE=1
+OVERWRITE=0
 TOPOLOGY="Advantage2_system4"
 # --------------------------------------------------------------
 
