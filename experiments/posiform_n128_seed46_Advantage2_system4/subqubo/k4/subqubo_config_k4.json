@@ -1,0 +1,35 @@
+{
+  "experiment": {
+    "id": "posiform_n128_seed46_Advantage2_system4"
+  },
+  "solver": {
+    "type": "dwave"
+  },
+  "instance": {
+    "directory": "experiments/posiform_n128_seed46_Advantage2_system4/qubo",
+    "metadata_file": "instance.json",
+    "arrays_file": "instance_arrays.npz"
+  },
+  "clustering": {
+    "directory": "experiments/posiform_n128_seed46_Advantage2_system4/gmc/k4",
+    "clusters_file": "clusters.json"
+  },
+  "subqubo_output": {
+    "directory": "experiments/posiform_n128_seed46_Advantage2_system4/subqubo/k4",
+    "metadata_file": "decomposition.json",
+    "arrays_file": "subqubos.npz"
+  },
+  "dwave": {
+    "sampling_parameters": {
+      "num_reads": 100,
+      "annealing_time": 20,
+      "answer_mode": "histogram",
+      "auto_scale": true
+    }
+  },
+  "dwave_output": {
+    "directory": "experiments/posiform_n128_seed46_Advantage2_system4/dwave/k4",
+    "metadata_file": "dwave_results.json",
+    "arrays_file": "dwave_solutions.npz"
+  }
+}

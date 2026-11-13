@@ -3,7 +3,7 @@
   "experiment_id": "posiform_n1024_seed44_Advantage2_system4",
   "matrix_sha256": "c4f290710f0800cf1afd25c74002c117260356ab5a41b0cd38f6b3a6d1b48154",
   "initial_solution_sha256": "de9b34f516c4b0a6cc5e75255dd4ab76fdeb4fea3aa6b58deac872406063ec70",
-  "k": 5,
+  "k": 4,
   "clusters": [
     [
       0,
@@ -146,8 +146,10 @@
       141,
       142,
       143,
+      144,
       145,
       146,
+      147,
       148,
       149,
       150,
@@ -210,14 +212,7 @@
       210,
       211,
       212,
-      213
-    ],
-    [
-      6,
-      19,
-      26,
-      32,
-      1023,
+      213,
       214,
       215,
       216,
@@ -266,7 +261,14 @@
       259,
       260,
       261,
-      262,
+      262
+    ],
+    [
+      6,
+      19,
+      26,
+      32,
+      1023,
       263,
       264,
       265,
@@ -417,11 +419,7 @@
       410,
       411,
       412,
-      413
-    ],
-    [
-      144,
-      147,
+      413,
       414,
       415,
       416,
@@ -521,7 +519,12 @@
       514,
       515,
       516,
-      517,
+      517
+    ],
+    [
+      203,
+      206,
+      209,
       518,
       519,
       520,
@@ -624,12 +627,7 @@
       618,
       619,
       620,
-      621
-    ],
-    [
-      203,
-      206,
-      209,
+      621,
       622,
       623,
       624,
@@ -779,7 +777,14 @@
       768,
       769,
       770,
-      771,
+      771
+    ],
+    [
+      482,
+      493,
+      502,
+      513,
+      529,
       772,
       773,
       774,
@@ -831,14 +836,7 @@
       820,
       821,
       822,
-      823
-    ],
-    [
-      482,
-      493,
-      502,
-      513,
-      529,
+      823,
       824,
       825,
       826,
@@ -1043,38 +1041,31 @@
   "subqubos": [
     {
       "cluster_id": 0,
-      "size": 205,
-      "offset": 3917.0,
+      "size": 256,
+      "offset": 3937.0,
       "matrix_key": "Q_0",
       "variables_key": "variables_0"
     },
     {
       "cluster_id": 1,
-      "size": 205,
-      "offset": 3954.0,
+      "size": 256,
+      "offset": 3891.0,
       "matrix_key": "Q_1",
       "variables_key": "variables_1"
     },
     {
       "cluster_id": 2,
-      "size": 205,
-      "offset": 3865.0,
+      "size": 256,
+      "offset": 3862.0,
       "matrix_key": "Q_2",
       "variables_key": "variables_2"
     },
     {
       "cluster_id": 3,
-      "size": 205,
-      "offset": 3854.0,
+      "size": 256,
+      "offset": 3918.0,
       "matrix_key": "Q_3",
       "variables_key": "variables_3"
-    },
-    {
-      "cluster_id": 4,
-      "size": 204,
-      "offset": 3955.0,
-      "matrix_key": "Q_4",
-      "variables_key": "variables_4"
     }
   ],
   "gmc_metadata": {
@@ -1097,9 +1088,9 @@
         1024
       ]
     },
-    "feature_generation_seconds": 0.031719224993139505,
-    "gmc_fit_wall_seconds": 1.1499763699248433,
-    "gmc_elapsed_seconds": 1.0010426696389914,
+    "feature_generation_seconds": 0.032608501613140106,
+    "gmc_fit_wall_seconds": 0.5121850557625294,
+    "gmc_elapsed_seconds": 0.35505160689353943,
     "model_kwargs": {
       "k_nn": 5,
       "max_iter": 50,
@@ -1108,7 +1099,7 @@
       "tol": 1e-12,
       "dtype": "float64",
       "verbose": true,
-      "dense_eigen_threshold": 16
+      "dense_eigen_threshold": 1
     }
   }
 }

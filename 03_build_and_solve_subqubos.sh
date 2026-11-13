@@ -7,16 +7,16 @@ mkdir -p logs experiments
 
 # -------------------- USER PARAMETERS --------------------
 N_VALUES=(128 256 512 1024)
-#K_VALUES=(2 4 8 16 32 64 128)
+K_VALUES=(2 4 8 16 32 64 128)
 #for N in "${N_VALUES[@]}"; do
 #    K_VALUES+=("$((N / 16))")
 #done
 #echo "K_VALUES: ${K_VALUES[*]}"
-INSTANCE_SEEDS=( 72 ) 
+INSTANCE_SEEDS=({43..51}) 
 NUM_READS=100
 ANNEALING_TIME=20
 PYTHON_BIN="${PYTHON_BIN:-python}"
-OVERWRITE_SUBQUBO=0
+OVERWRITE_SUBQUBO=1
 OVERWRITE_DWAVE=0
 TOPOLOGY="Advantage2_system4"
 SOLVER_TYPE="dwave" 
@@ -52,7 +52,7 @@ for N in "${N_VALUES[@]}"; do
             continue
         fi
 
-        K=$((N / 16)) #for K in "${K_VALUES[@]}"; do
+        for K in "${K_VALUES[@]}"; do # K=$((N /16))
             CLUSTERS_FILE="experiments/${EXPERIMENT_ID}/gmc/k${K}/clusters.json"
 
             if [[ ! -f "$CLUSTERS_FILE" ]]; then
@@ -89,15 +89,15 @@ for N in "${N_VALUES[@]}"; do
                 echo "[SKIP] Sub-QUBOs already exist for ${EXPERIMENT_ID}, k=${K}"
             fi
 
-             if [[ ! -f "$DWAVE_RESULT_FILE" || ! -f "$DWAVE_ARRAYS_FILE" || "$OVERWRITE_DWAVE" == "1" ]]; then
-                 echo "[RUN] Solving sub-QUBOs on D-Wave for ${EXPERIMENT_ID}, k=${K}"
-                 "$PYTHON_BIN" solve_dwave.py \
-                     --config "$RESOLVED_CONFIG" \
-                     2>&1 | tee "logs/${EXPERIMENT_ID}_dwave_k${K}.log"
-             else
-                 echo "[SKIP] D-Wave outputs already exist for ${EXPERIMENT_ID}, k=${K}"
-             fi
+             #if [[ ! -f "$DWAVE_RESULT_FILE" || ! -f "$DWAVE_ARRAYS_FILE" || "$OVERWRITE_DWAVE" == "1" ]]; then
+             #    echo "[RUN] Solving sub-QUBOs on D-Wave for ${EXPERIMENT_ID}, k=${K}"
+             #    "$PYTHON_BIN" solve_dwave.py \
+             #        --config "$RESOLVED_CONFIG" \
+             #        2>&1 | tee "logs/${EXPERIMENT_ID}_dwave_k${K}.log"
+             #else
+             #    echo "[SKIP] D-Wave outputs already exist for ${EXPERIMENT_ID}, k=${K}"
+             #fi
              echo "[INFO] Finished processing ${EXPERIMENT_ID}, k=${K}"
-        #done
+        done
     done
 done

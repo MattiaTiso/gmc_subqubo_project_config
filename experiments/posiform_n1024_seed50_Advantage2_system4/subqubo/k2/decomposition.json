@@ -3,7 +3,7 @@
   "experiment_id": "posiform_n1024_seed50_Advantage2_system4",
   "matrix_sha256": "251ee9a2b209d135ea2f30041610c2c18a28bac6f5baa9a4d061195096178b1b",
   "initial_solution_sha256": "063276a7609bb3d1824eee18d239ad58d371cea2b8db5bb2751c64e6a8312c1e",
-  "k": 3,
+  "k": 2,
   "clusters": [
     [
       0,
@@ -347,17 +347,7 @@
       338,
       339,
       340,
-      341
-    ],
-    [
-      682,
-      693,
-      703,
-      714,
-      725,
-      736,
-      748,
-      761,
+      341,
       342,
       343,
       344,
@@ -527,7 +517,17 @@
       508,
       509,
       510,
-      511,
+      511
+    ],
+    [
+      682,
+      693,
+      703,
+      714,
+      725,
+      736,
+      748,
+      761,
       512,
       513,
       514,
@@ -691,11 +691,7 @@
       672,
       673,
       674,
-      675
-    ],
-    [
-      772,
-      782,
+      675,
       676,
       677,
       678,
@@ -784,6 +780,7 @@
       769,
       770,
       771,
+      772,
       773,
       774,
       775,
@@ -793,6 +790,7 @@
       779,
       780,
       781,
+      782,
       783,
       784,
       785,
@@ -1039,24 +1037,17 @@
   "subqubos": [
     {
       "cluster_id": 0,
-      "size": 342,
-      "offset": 4322.0,
+      "size": 512,
+      "offset": 4335.0,
       "matrix_key": "Q_0",
       "variables_key": "variables_0"
     },
     {
       "cluster_id": 1,
-      "size": 342,
-      "offset": 4302.0,
+      "size": 512,
+      "offset": 4317.0,
       "matrix_key": "Q_1",
       "variables_key": "variables_1"
-    },
-    {
-      "cluster_id": 2,
-      "size": 340,
-      "offset": 4355.0,
-      "matrix_key": "Q_2",
-      "variables_key": "variables_2"
     }
   ],
   "gmc_metadata": {
@@ -1079,9 +1070,9 @@
         1024
       ]
     },
-    "feature_generation_seconds": 0.031164965126663446,
-    "gmc_fit_wall_seconds": 1.2667507901787758,
-    "gmc_elapsed_seconds": 1.117325322702527,
+    "feature_generation_seconds": 0.033060915768146515,
+    "gmc_fit_wall_seconds": 0.6808695644140244,
+    "gmc_elapsed_seconds": 0.5288291964679956,
     "model_kwargs": {
       "k_nn": 5,
       "max_iter": 50,
@@ -1090,7 +1081,7 @@
       "tol": 1e-12,
       "dtype": "float64",
       "verbose": true,
-      "dense_eigen_threshold": 16
+      "dense_eigen_threshold": 1
     }
   }
 }
