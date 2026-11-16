@@ -9,7 +9,7 @@ cd "$PROJECT_ROOT"
 SOLVER_TYPE=exact       # neal | exact | dwave
 METHOD="${METHOD:-balanced}"
 N_VALUES=(128 256 512 1024)
-INSTANCE_SEEDS=({62..71})
+INSTANCE_SEEDS=({43..51})
 #K_VALUES=(2 4 8 16 32 64 128)
 
 # Set to 1 to rebuild the instance-level CSV from the active selection above.
@@ -75,7 +75,7 @@ for N in "${N_VALUES[@]}"; do
             continue
         fi
 
-        K=$((N / 16)) #for K in "${K_VALUES[@]}"; do
+        K=$((N / 16)) #for K in "${K_VALUES[@]}"; do 
             if [[ "$SOLVER_TYPE" == "dwave" ]]; then
                 METHOD_RESULTS="experiments/${EXPERIMENT_ID}/dwave/k${K}/dwave_results.json"
             else

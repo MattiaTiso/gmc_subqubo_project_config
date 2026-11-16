@@ -408,7 +408,7 @@ def parse_arguments() -> argparse.Namespace:
     parser.add_argument("--dwave-script", type=Path, default=Path("solve_dwave.py"))
     parser.add_argument("--csv", type=Path, default=None, help="Percorso CSV alternativo")
     parser.add_argument("--timeout", type=float, default=None, help="Timeout in secondi per ogni sottoprocesso")
-    parser.add_argument("--overwrite", action="store_true", help="Sovrascrive gli output run_N esistenti")
+    parser.add_argument("--overwrite", action="store_true", help="Sovrascrive gli output run_N esistenti; non svuota il CSV")
     parser.add_argument("--rerun", action="store_true", help="Riesegue anche le run segnate success nel CSV")
     parser.add_argument("--stop-on-error", action="store_true", help="Interrompe alla prima run fallita")
     parser.add_argument("--verbose", action="store_true", help="Logging dettagliato")

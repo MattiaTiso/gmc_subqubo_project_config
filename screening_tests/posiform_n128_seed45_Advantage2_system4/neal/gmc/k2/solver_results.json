@@ -5,15 +5,20 @@
   "matrix_sha256": "a0f4a2dd02a8d5ed47a16aa9093073a83a13b41493d135b747c5f704e8f0274d",
   "initial_solution_sha256": "4583b417b0565600d6edb96822966c93c22b72e28ea4074247aeb5a815262229",
   "solver_backend": "neal",
-  "solver_name": null,
-  "graph_id": null,
+  "generation_solver_name": null,
+  "generation_graph_id": null,
+  "execution_solver_name": null,
+  "execution_graph_id": null,
+  "topology_type": null,
+  "mapping_mode": null,
+  "execution_logical_to_physical": null,
   "sampling_parameters": {
     "num_reads": 100,
-    "num_sweeps": 500,
+    "num_sweeps": 1000,
     "beta_schedule_type": "geometric",
     "seed": 42
   },
-  "total_client_wall_seconds": 0.08316516800550744,
+  "total_client_wall_seconds": 0.16476666898233816,
   "cluster_results": [
     {
       "cluster_id": 0,
@@ -154,16 +159,16 @@
       ],
       "best_energy": 295.0,
       "best_num_occurrences": 1,
-      "client_wall_seconds": 0.03581384100834839,
+      "client_wall_seconds": 0.08298910496523604,
       "timing": {
-        "preprocessing_ns": 1894089,
-        "sampling_ns": 33669424,
-        "postprocessing_ns": 235088
+        "preprocessing_ns": 2441224,
+        "sampling_ns": 80228918,
+        "postprocessing_ns": 301071
       },
       "problem_id": null,
       "sampling_parameters": {
         "num_reads": 100,
-        "num_sweeps": 500,
+        "num_sweeps": 1000,
         "beta_schedule_type": "geometric",
         "seed": 42
       },
@@ -7309,16 +7314,16 @@
       ],
       "best_energy": 246.0,
       "best_num_occurrences": 1,
-      "client_wall_seconds": 0.04735132699715905,
+      "client_wall_seconds": 0.08177756401710212,
       "timing": {
-        "preprocessing_ns": 861193,
-        "sampling_ns": 45960034,
-        "postprocessing_ns": 511822
+        "preprocessing_ns": 1091212,
+        "sampling_ns": 80417428,
+        "postprocessing_ns": 249447
       },
       "problem_id": null,
       "sampling_parameters": {
         "num_reads": 100,
-        "num_sweeps": 500,
+        "num_sweeps": 1000,
         "beta_schedule_type": "geometric",
         "seed": 43
       },

@@ -5,15 +5,20 @@
   "matrix_sha256": "7270bc717414cc68cfc8d556deb6432a249ceabfe7f4edd658fc7f29cae41ac5",
   "initial_solution_sha256": "4554d281353ca8696bc56218a279ca7aa5b0256578acbd252e916b74f1c042c7",
   "solver_backend": "neal",
-  "solver_name": null,
-  "graph_id": null,
+  "generation_solver_name": null,
+  "generation_graph_id": null,
+  "execution_solver_name": null,
+  "execution_graph_id": null,
+  "topology_type": null,
+  "mapping_mode": null,
+  "execution_logical_to_physical": null,
   "sampling_parameters": {
     "num_reads": 100,
-    "num_sweeps": 500,
+    "num_sweeps": 1000,
     "beta_schedule_type": "geometric",
     "seed": 42
   },
-  "total_client_wall_seconds": 0.10348415406770073,
+  "total_client_wall_seconds": 0.17331377585651353,
   "cluster_results": [
     {
       "cluster_id": 0,
@@ -31,8 +36,8 @@
       "num_variables": 8,
       "num_quadratic_interactions": 3,
       "best_local_solution": [
-        0,
-        0,
+        1,
+        1,
         1,
         0,
         0,
@@ -42,612 +47,24 @@
       ],
       "best_energy": 464.0,
       "best_num_occurrences": 1,
-      "client_wall_seconds": 0.008010641002329066,
+      "client_wall_seconds": 0.012606353033334017,
       "timing": {
-        "preprocessing_ns": 2079688,
-        "sampling_ns": 5698492,
-        "postprocessing_ns": 218048
+        "preprocessing_ns": 2090390,
+        "sampling_ns": 10270580,
+        "postprocessing_ns": 230046
       },
       "problem_id": null,
       "sampling_parameters": {
         "num_reads": 100,
-        "num_sweeps": 500,
+        "num_sweeps": 1000,
         "beta_schedule_type": "geometric",
         "seed": 42
       },
       "samples": [
         {
           "physical_sample": {
-            "0": 0,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 0,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
             "0": 1,
             "1": 1,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
-            "1": 1,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
-            "1": 1,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 0,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
-            "1": 1,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
-            "1": 1,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
-            "1": 1,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
-            "1": 1,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 0,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
-            "1": 1,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
-            "1": 1,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 0,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
-            "1": 1,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 0,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
-            "1": 1,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
-            "1": 1,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
-            "1": 1,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 0,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 0,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
-            "1": 1,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 0,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
-            "1": 1,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 0,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
-            "1": 1,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 0,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
-            "1": 1,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
-            "1": 1,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 0,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 0,
-            "1": 0,
             "2": 1,
             "3": 0,
             "4": 0,
@@ -744,48 +161,6 @@
         },
         {
           "physical_sample": {
-            "0": 1,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
-            "1": 1,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
             "0": 0,
             "1": 0,
             "2": 1,
@@ -829,286 +204,6 @@
         {
           "physical_sample": {
             "0": 0,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 0,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 0,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 0,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
-            "1": 1,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 0,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
-            "1": 1,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
-            "1": 1,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 0,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 0,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 0,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
             "1": 0,
             "2": 1,
             "3": 0,
@@ -1192,7 +287,665 @@
         },
         {
           "physical_sample": {
+            "0": 0,
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 0,
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
             "0": 1,
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 0,
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 0,
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 0,
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 0,
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 0,
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 0,
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 0,
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 0,
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 0,
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 0,
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 0,
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 0,
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 0,
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 0,
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 0,
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 0,
             "1": 0,
             "2": 1,
             "3": 0,
@@ -1291,6 +1044,258 @@
         {
           "physical_sample": {
             "0": 1,
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 0,
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 0,
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 0,
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
             "1": 1,
             "2": 1,
             "3": 0,
@@ -1333,20 +1338,6 @@
         {
           "physical_sample": {
             "0": 1,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 1,
             "1": 1,
             "2": 1,
             "3": 0,
@@ -1388,7 +1379,35 @@
         },
         {
           "physical_sample": {
+            "0": 1,
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
             "0": 0,
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1
+          },
+          "energy": 464.0,
+          "num_occurrences": 1
+        },
+        {
+          "physical_sample": {
+            "0": 1,
             "1": 0,
             "2": 1,
             "3": 0,
@@ -1430,22 +1449,8 @@
         },
         {
           "physical_sample": {
-            "0": 0,
-            "1": 0,
-            "2": 1,
-            "3": 0,
-            "4": 0,
-            "5": 0,
-            "6": 1,
-            "7": 1
-          },
-          "energy": 464.0,
-          "num_occurrences": 1
-        },
-        {
-          "physical_sample": {
-            "0": 0,
-            "1": 0,
+            "0": 1,
+            "1": 1,
             "2": 1,
             "3": 0,
             "4": 0,
@@ -1485,16 +1490,16 @@
       ],
       "best_energy": 435.0,
       "best_num_occurrences": 1,
-      "client_wall_seconds": 0.006599604006623849,
+      "client_wall_seconds": 0.011694935034029186,
       "timing": {
-        "preprocessing_ns": 741421,
-        "sampling_ns": 5666893,
-        "postprocessing_ns": 174466
+        "preprocessing_ns": 757225,
+        "sampling_ns": 10713007,
+        "postprocessing_ns": 207415
       },
       "problem_id": null,
       "sampling_parameters": {
         "num_reads": 100,
-        "num_sweeps": 500,
+        "num_sweeps": 1000,
         "beta_schedule_type": "geometric",
         "seed": 43
       },
@@ -2928,16 +2933,16 @@
       ],
       "best_energy": 470.0,
       "best_num_occurrences": 1,
-      "client_wall_seconds": 0.0065263829892501235,
+      "client_wall_seconds": 0.011637448973488063,
       "timing": {
-        "preprocessing_ns": 709383,
-        "sampling_ns": 5580688,
-        "postprocessing_ns": 215058
+        "preprocessing_ns": 699748,
+        "sampling_ns": 10707999,
+        "postprocessing_ns": 212985
       },
       "problem_id": null,
       "sampling_parameters": {
         "num_reads": 100,
-        "num_sweeps": 500,
+        "num_sweeps": 1000,
         "beta_schedule_type": "geometric",
         "seed": 44
       },
@@ -4371,16 +4376,16 @@
       ],
       "best_energy": 424.0,
       "best_num_occurrences": 1,
-      "client_wall_seconds": 0.006455841998104006,
+      "client_wall_seconds": 0.010503134981263429,
       "timing": {
-        "preprocessing_ns": 811786,
-        "sampling_ns": 5430918,
-        "postprocessing_ns": 196685
+        "preprocessing_ns": 654884,
+        "sampling_ns": 9626176,
+        "postprocessing_ns": 200387
       },
       "problem_id": null,
       "sampling_parameters": {
         "num_reads": 100,
-        "num_sweeps": 500,
+        "num_sweeps": 1000,
         "beta_schedule_type": "geometric",
         "seed": 45
       },
@@ -5814,16 +5819,16 @@
       ],
       "best_energy": 445.0,
       "best_num_occurrences": 1,
-      "client_wall_seconds": 0.006036703009158373,
+      "client_wall_seconds": 0.010235865018330514,
       "timing": {
-        "preprocessing_ns": 708197,
-        "sampling_ns": 5104218,
-        "postprocessing_ns": 205677
+        "preprocessing_ns": 722617,
+        "sampling_ns": 9285677,
+        "postprocessing_ns": 211385
       },
       "problem_id": null,
       "sampling_parameters": {
         "num_reads": 100,
-        "num_sweeps": 500,
+        "num_sweeps": 1000,
         "beta_schedule_type": "geometric",
         "seed": 46
       },
@@ -7257,16 +7262,16 @@
       ],
       "best_energy": 463.0,
       "best_num_occurrences": 1,
-      "client_wall_seconds": 0.006462604011176154,
+      "client_wall_seconds": 0.010653991950675845,
       "timing": {
-        "preprocessing_ns": 744561,
-        "sampling_ns": 5507883,
-        "postprocessing_ns": 192803
+        "preprocessing_ns": 672269,
+        "sampling_ns": 9801362,
+        "postprocessing_ns": 165627
       },
       "problem_id": null,
       "sampling_parameters": {
         "num_reads": 100,
-        "num_sweeps": 500,
+        "num_sweeps": 1000,
         "beta_schedule_type": "geometric",
         "seed": 47
       },
@@ -8700,16 +8705,16 @@
       ],
       "best_energy": 451.0,
       "best_num_occurrences": 1,
-      "client_wall_seconds": 0.006555657018907368,
+      "client_wall_seconds": 0.010844980017282069,
       "timing": {
-        "preprocessing_ns": 871079,
-        "sampling_ns": 5488066,
-        "postprocessing_ns": 177546
+        "preprocessing_ns": 743098,
+        "sampling_ns": 9954558,
+        "postprocessing_ns": 133030
       },
       "problem_id": null,
       "sampling_parameters": {
         "num_reads": 100,
-        "num_sweeps": 500,
+        "num_sweeps": 1000,
         "beta_schedule_type": "geometric",
         "seed": 48
       },
@@ -10143,16 +10148,16 @@
       ],
       "best_energy": 458.0,
       "best_num_occurrences": 1,
-      "client_wall_seconds": 0.006887497002026066,
+      "client_wall_seconds": 0.011546114983502775,
       "timing": {
-        "preprocessing_ns": 696131,
-        "sampling_ns": 6000611,
-        "postprocessing_ns": 174160
+        "preprocessing_ns": 623813,
+        "sampling_ns": 10710994,
+        "postprocessing_ns": 195412
       },
       "problem_id": null,
       "sampling_parameters": {
         "num_reads": 100,
-        "num_sweeps": 500,
+        "num_sweeps": 1000,
         "beta_schedule_type": "geometric",
         "seed": 49
       },
@@ -11586,16 +11591,16 @@
       ],
       "best_energy": 450.0,
       "best_num_occurrences": 1,
-      "client_wall_seconds": 0.006078003003494814,
+      "client_wall_seconds": 0.010215027956292033,
       "timing": {
-        "preprocessing_ns": 708287,
-        "sampling_ns": 5181746,
-        "postprocessing_ns": 171860
+        "preprocessing_ns": 662641,
+        "sampling_ns": 9333817,
+        "postprocessing_ns": 201904
       },
       "problem_id": null,
       "sampling_parameters": {
         "num_reads": 100,
-        "num_sweeps": 500,
+        "num_sweeps": 1000,
         "beta_schedule_type": "geometric",
         "seed": 50
       },
@@ -13029,16 +13034,16 @@
       ],
       "best_energy": 465.0,
       "best_num_occurrences": 1,
-      "client_wall_seconds": 0.006196047994308174,
+      "client_wall_seconds": 0.010613051999825984,
       "timing": {
-        "preprocessing_ns": 689132,
-        "sampling_ns": 5329561,
-        "postprocessing_ns": 161923
+        "preprocessing_ns": 667202,
+        "sampling_ns": 9719678,
+        "postprocessing_ns": 210462
       },
       "problem_id": null,
       "sampling_parameters": {
         "num_reads": 100,
-        "num_sweeps": 500,
+        "num_sweeps": 1000,
         "beta_schedule_type": "geometric",
         "seed": 51
       },
@@ -14472,16 +14477,16 @@
       ],
       "best_energy": 448.0,
       "best_num_occurrences": 1,
-      "client_wall_seconds": 0.006067336013074964,
+      "client_wall_seconds": 0.010194203001447022,
       "timing": {
-        "preprocessing_ns": 694478,
-        "sampling_ns": 5160218,
-        "postprocessing_ns": 194876
+        "preprocessing_ns": 662486,
+        "sampling_ns": 9316026,
+        "postprocessing_ns": 200642
       },
       "problem_id": null,
       "sampling_parameters": {
         "num_reads": 100,
-        "num_sweeps": 500,
+        "num_sweeps": 1000,
         "beta_schedule_type": "geometric",
         "seed": 52
       },
@@ -15915,16 +15920,16 @@
       ],
       "best_energy": 450.0,
       "best_num_occurrences": 1,
-      "client_wall_seconds": 0.006302349996985868,
+      "client_wall_seconds": 0.010433021991048008,
       "timing": {
-        "preprocessing_ns": 734973,
-        "sampling_ns": 5326983,
-        "postprocessing_ns": 222688
+        "preprocessing_ns": 682858,
+        "sampling_ns": 9558742,
+        "postprocessing_ns": 176105
       },
       "problem_id": null,
       "sampling_parameters": {
         "num_reads": 100,
-        "num_sweeps": 500,
+        "num_sweeps": 1000,
         "beta_schedule_type": "geometric",
         "seed": 53
       },
@@ -17358,16 +17363,16 @@
       ],
       "best_energy": 450.0,
       "best_num_occurrences": 1,
-      "client_wall_seconds": 0.005691616010153666,
+      "client_wall_seconds": 0.009666904981713742,
       "timing": {
-        "preprocessing_ns": 708951,
-        "sampling_ns": 4794949,
-        "postprocessing_ns": 171825
+        "preprocessing_ns": 654150,
+        "sampling_ns": 8785498,
+        "postprocessing_ns": 210196
       },
       "problem_id": null,
       "sampling_parameters": {
         "num_reads": 100,
-        "num_sweeps": 500,
+        "num_sweeps": 1000,
         "beta_schedule_type": "geometric",
         "seed": 54
       },
@@ -18801,16 +18806,16 @@
       ],
       "best_energy": 458.0,
       "best_num_occurrences": 1,
-      "client_wall_seconds": 0.0069207060150802135,
+      "client_wall_seconds": 0.011589750996790826,
       "timing": {
-        "preprocessing_ns": 721360,
-        "sampling_ns": 5956630,
-        "postprocessing_ns": 224249
+        "preprocessing_ns": 658781,
+        "sampling_ns": 10686367,
+        "postprocessing_ns": 228597
       },
       "problem_id": null,
       "sampling_parameters": {
         "num_reads": 100,
-        "num_sweeps": 500,
+        "num_sweeps": 1000,
         "beta_schedule_type": "geometric",
         "seed": 55
       },
@@ -20244,16 +20249,16 @@
       ],
       "best_energy": 435.0,
       "best_num_occurrences": 1,
-      "client_wall_seconds": 0.006197846989380196,
+      "client_wall_seconds": 0.010311858961358666,
       "timing": {
-        "preprocessing_ns": 717098,
-        "sampling_ns": 5274865,
-        "postprocessing_ns": 189548
+        "preprocessing_ns": 669958,
+        "sampling_ns": 9429421,
+        "postprocessing_ns": 196592
       },
       "problem_id": null,
       "sampling_parameters": {
         "num_reads": 100,
-        "num_sweeps": 500,
+        "num_sweeps": 1000,
         "beta_schedule_type": "geometric",
         "seed": 56
       },
@@ -21687,16 +21692,16 @@
       ],
       "best_energy": 453.0,
       "best_num_occurrences": 1,
-      "client_wall_seconds": 0.006495317007647827,
+      "client_wall_seconds": 0.01056713197613135,
       "timing": {
-        "preprocessing_ns": 716504,
-        "sampling_ns": 5546312,
-        "postprocessing_ns": 215446
+        "preprocessing_ns": 669292,
+        "sampling_ns": 9730902,
+        "postprocessing_ns": 153085
       },
       "problem_id": null,
       "sampling_parameters": {
         "num_reads": 100,
-        "num_sweeps": 500,
+        "num_sweeps": 1000,
         "beta_schedule_type": "geometric",
         "seed": 57
       },
@@ -23105,8 +23110,8 @@
     }
   ],
   "global_solution": [
-    0,
-    0,
+    1,
+    1,
     1,
     0,
     0,
@@ -23235,14 +23240,14 @@
     1
   ],
   "global_metrics": {
-    "global_energy": 2.0,
+    "global_energy": 7.0,
     "known_optimum_energy": 0.0,
-    "energy_gap": 2.0,
-    "hamming_distance_from_planted": 2,
-    "normalized_hamming_distance_from_planted": 0.015625,
+    "energy_gap": 7.0,
+    "hamming_distance_from_planted": 4,
+    "normalized_hamming_distance_from_planted": 0.03125,
     "matches_planted_solution": false,
     "initial_global_energy": 470.0,
-    "energy_improvement_from_initial": 468.0
+    "energy_improvement_from_initial": 463.0
   },
   "gsp_status": "not_computed: exact local ground energies are required"
 }

@@ -17,7 +17,7 @@
   },
   "dwave": {
     "sampling_parameters": {
-      "num_reads": 20,
+      "num_reads": 100,
       "annealing_time": 20,
       "answer_mode": "histogram",
       "auto_scale": true
@@ -25,10 +25,10 @@
   },
   "neal": {
     "sampling_parameters": {
-      "num_reads": 20,
+      "num_reads": 100,
       "num_sweeps": 500,
       "beta_schedule_type": "geometric",
-      "seed": 42
+      "seed": 2
     }
   },
   "exact": {
