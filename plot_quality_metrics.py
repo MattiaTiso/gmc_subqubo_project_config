@@ -25,7 +25,9 @@ def parse_args():
  p.add_argument("--solver-type",action="append",choices=("dwave","neal","exact"))
  p.add_argument("--format",choices=("png","pdf","svg"),default="png"); p.add_argument("--dpi",type=int,default=300)
  p.add_argument("--show",action="store_true"); p.add_argument("--quality-linthresh",type=float,default=1e-5)
- p.add_argument("--improvement-linthresh",type=float,default=25.0); return p.parse_args()
+ p.add_argument("--improvement-linthresh",type=float,default=25.0)
+ p.add_argument("--timing-csv",type=Path,help="Optional timing_by_configuration.csv for the Pareto plot")
+ return p.parse_args()
 
 def plot_one(data, definition, output, args):
  x,y,lo,hi,title,ylabel,_=definition; fig,ax=plt.subplots(figsize=(8.5,5.5))
@@ -48,6 +50,49 @@ def plot_one(data, definition, output, args):
  if args.show: plt.show()
  plt.close(fig)
 
+def plot_pareto(quality, timing, output, args):
+ """Plot median quality against median end-to-end time for each configuration."""
+ # analyze_baseline.py labels the GMC rows "balanced"/"unbalanced", while the
+ # timing CSV uses "gmc"/"random". Normalize before merging.
+ quality = quality.copy()
+ quality["method"] = quality["method"].replace(
+  {"balanced": "gmc", "unbalanced": "gmc"})
+ merged = quality.merge(
+  timing[["experiment_id", "k", "method", "solver_type",
+          "t_e2e_median", "t_e2e_q25", "t_e2e_q75"]],
+  on=["experiment_id", "k", "method", "solver_type"], how="inner")
+ merged = merged[np.isfinite(merged.t_e2e_median) & np.isfinite(merged.method_quality_median)]
+ if merged.empty:
+  print("Skipping Pareto plot: no configuration has both quality and timing")
+  return
+ fig, ax = plt.subplots(figsize=(8.5, 5.5))
+ colors = {n: plt.get_cmap("tab10")(i % 10) for i, n in enumerate(sorted(merged.n.unique()))}
+ styles = {"gmc": "-", "random": "--"}
+ markers = {"gmc": "o", "random": "s"}
+ for (n, method), group in merged.groupby(["n", "method"], sort=True):
+  group = group.sort_values("t_e2e_median")
+  ax.errorbar(
+   group.t_e2e_median.to_numpy(float), group.method_quality_median.to_numpy(float),
+   xerr=[group.t_e2e_median.to_numpy(float) - group.t_e2e_q25.to_numpy(float),
+         group.t_e2e_q75.to_numpy(float) - group.t_e2e_median.to_numpy(float)],
+   color=colors[n], linestyle=styles.get(method, "-"), marker=markers.get(method, "o"),
+   capsize=3, label=f"n={n}, {method}")
+  for _, row in group.iterrows():
+   ax.annotate(f"k={int(row.k)}", (row.t_e2e_median, row.method_quality_median),
+               textcoords="offset points", xytext=(4, 4), fontsize=7)
+ ax.set_xscale("log", base=10)
+ ax.set_yscale("symlog", linthresh=args.quality_linthresh, base=10)
+ ax.set_xlabel("End-to-end time (s, median)")
+ ax.set_ylabel("Quality (median)")
+ ax.set_title("Quality vs end-to-end time")
+ ax.grid(True, which="both", alpha=.3)
+ ax.legend()
+ fig.tight_layout(); output.parent.mkdir(parents=True, exist_ok=True)
+ fig.savefig(output, dpi=args.dpi, bbox_inches="tight")
+ if args.show: plt.show()
+ plt.close(fig)
+
+
 def main():
  args=parse_args(); data=pd.read_csv(args.input_csv)
  required={"n","method","topology","solver_type"}
@@ -60,5 +105,10 @@ def main():
  if data.empty: raise ValueError("No rows remain after filtering")
  for d in PLOTS:
   output=args.output_dir/f"{d[-1]}.{args.format}"; plot_one(data,d,output,args); print(f"Created: {output}")
+ if args.timing_csv:
+  timing=pd.read_csv(args.timing_csv)
+  if args.solver_type: timing=timing[timing.solver_type.isin(args.solver_type)]
+  output=args.output_dir/f"quality_vs_e2e_time.{args.format}"
+  plot_pareto(data,timing,output,args); print(f"Created: {output}")
  return 0
 if __name__=="__main__": raise SystemExit(main())

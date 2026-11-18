@@ -8,16 +8,30 @@ mkdir -p logs experiments
 # -------------------- USER PARAMETERS --------------------
 N_VALUES=(128 256 512 1024)
 K_VALUES=(2 4 8 16 32 64 128)
+# Override from the environment, e.g. K_VALUES_OVERRIDE="8 16 32 64".
+if [[ -n "${K_VALUES_OVERRIDE:-}" ]]; then
+    read -r -a K_VALUES <<< "$K_VALUES_OVERRIDE"
+fi
 #for N in "${N_VALUES[@]}"; do
 #    K_VALUES+=("$((N / 16))")
 #done
 #echo "K_VALUES: ${K_VALUES[*]}"
 INSTANCE_SEEDS=({43..51}) 
+# Override from the environment, e.g. INSTANCE_SEEDS="52 72".
+if [[ -n "${INSTANCE_SEEDS_OVERRIDE:-}" ]]; then
+    read -r -a INSTANCE_SEEDS <<< "$INSTANCE_SEEDS_OVERRIDE"
+fi
 NUM_READS=100
 ANNEALING_TIME=20
 PYTHON_BIN="${PYTHON_BIN:-python}"
 OVERWRITE_SUBQUBO=1
 OVERWRITE_DWAVE=0
+# Number of independent QPU solves per clustering. The clustering and the
+# SubQUBO build run once; only the solve is repeated.
+N_SOLVE_RUNS="${N_SOLVE_RUNS:-5}"
+# Set BUILD_ONLY=1 to rebuild the SubQUBOs (and their timing block) without
+# submitting anything to the QPU.
+BUILD_ONLY="${BUILD_ONLY:-0}"
 TOPOLOGY="Advantage2_system4"
 SOLVER_TYPE="dwave" 
 # ---------------------------------------------------------
@@ -65,8 +79,6 @@ for N in "${N_VALUES[@]}"; do
             RESOLVED_CONFIG="${SUBQUBO_DIR}/subqubo_config_k${K}.resolved.json"
             DECOMPOSITION_FILE="${SUBQUBO_DIR}/decomposition.json"
             SUBQUBOS_FILE="${SUBQUBO_DIR}/subqubos.npz"
-            DWAVE_RESULT_FILE="${DWAVE_DIR}/dwave_results.json"
-            DWAVE_ARRAYS_FILE="${DWAVE_DIR}/dwave_solutions.npz"
 
             mkdir -p "$SUBQUBO_DIR" "$DWAVE_DIR"
 
@@ -78,7 +90,8 @@ for N in "${N_VALUES[@]}"; do
                 --set SOLVER_TYPE="$SOLVER_TYPE" \
                 --set K="$K" \
                 --set NUM_READS="$NUM_READS" \
-                --set ANNEALING_TIME="$ANNEALING_TIME"
+                --set ANNEALING_TIME="$ANNEALING_TIME" \
+                --set DWAVE_OUTPUT_DIR="experiments/${EXPERIMENT_ID}/dwave/k${K}"
 
             if [[ ! -f "$DECOMPOSITION_FILE" || ! -f "$SUBQUBOS_FILE" || "$OVERWRITE_SUBQUBO" == "1" ]]; then
                 echo "[RUN] Building sub-QUBOs for ${EXPERIMENT_ID}, k=${K}"
@@ -89,14 +102,43 @@ for N in "${N_VALUES[@]}"; do
                 echo "[SKIP] Sub-QUBOs already exist for ${EXPERIMENT_ID}, k=${K}"
             fi
 
-             #if [[ ! -f "$DWAVE_RESULT_FILE" || ! -f "$DWAVE_ARRAYS_FILE" || "$OVERWRITE_DWAVE" == "1" ]]; then
-             #    echo "[RUN] Solving sub-QUBOs on D-Wave for ${EXPERIMENT_ID}, k=${K}"
-             #    "$PYTHON_BIN" solve_dwave.py \
-             #        --config "$RESOLVED_CONFIG" \
-             #        2>&1 | tee "logs/${EXPERIMENT_ID}_dwave_k${K}.log"
-             #else
-             #    echo "[SKIP] D-Wave outputs already exist for ${EXPERIMENT_ID}, k=${K}"
-             #fi
+             # The clustering and the SubQUBO build above run once. Only the
+             # solve is repeated, so the timing variance of the end-to-end
+             # measurement comes from the QPU alone.
+             if [[ "$BUILD_ONLY" == "1" ]]; then
+                 echo "[SKIP] BUILD_ONLY=1: QPU solve skipped for ${EXPERIMENT_ID}, k=${K}"
+                 echo "[INFO] Finished processing ${EXPERIMENT_ID}, k=${K}"
+                 continue
+             fi
+
+             for ((RUN = 1; RUN <= N_SOLVE_RUNS; RUN++)); do
+                 RUN_DIR="${DWAVE_DIR}/run${RUN}"
+                 RUN_CONFIG="${RUN_DIR}/solver_config_k${K}_run${RUN}.resolved.json"
+                 DWAVE_RESULT_FILE="${RUN_DIR}/dwave_results.json"
+                 DWAVE_ARRAYS_FILE="${RUN_DIR}/dwave_solutions.npz"
+
+                 if [[ -f "$DWAVE_RESULT_FILE" && -f "$DWAVE_ARRAYS_FILE" && "$OVERWRITE_DWAVE" != "1" ]]; then
+                     echo "[SKIP] D-Wave run ${RUN} already exists for ${EXPERIMENT_ID}, k=${K}"
+                     continue
+                 fi
+
+                 mkdir -p "$RUN_DIR"
+                 "$PYTHON_BIN" configs/render_config.py \
+                     --template configs/subqubo_config.json \
+                     --output "$RUN_CONFIG" \
+                     --set EXPERIMENT_ID="$EXPERIMENT_ID" \
+                     --set SOLVER_TYPE="$SOLVER_TYPE" \
+                     --set K="$K" \
+                     --set NUM_READS="$NUM_READS" \
+                     --set ANNEALING_TIME="$ANNEALING_TIME" \
+                     --set DWAVE_OUTPUT_DIR="experiments/${EXPERIMENT_ID}/dwave/k${K}/run${RUN}"
+
+                 echo "[RUN] Solving sub-QUBOs on D-Wave for ${EXPERIMENT_ID}, k=${K}, run=${RUN}"
+                 "$PYTHON_BIN" solve_dwave.py \
+                     --config "$RUN_CONFIG" \
+                     --run-id "$RUN" \
+                     2>&1 | tee "logs/${EXPERIMENT_ID}_dwave_k${K}_run${RUN}.log"
+             done
              echo "[INFO] Finished processing ${EXPERIMENT_ID}, k=${K}"
         done
     done

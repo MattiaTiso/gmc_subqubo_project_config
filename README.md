@@ -540,6 +540,83 @@ The plots show how absolute performance and the GMC/random comparison change wit
 
 `select_candidates.py` combines effect size, consistency, uncertainty, statistical evidence, and exact-solution rate. Configurations are classified as `strong`, `promising`, `uncertain`, or `not_recommended`.
 
+### 7.1 End-to-end timing
+
+`analyze_timing.py` aggregates the cost of each decomposition method. The end-to-end time is defined as:
+
+```text
+T_e2e = T_gmc + T_balancing + T_build + T_qpu
+```
+
+where:
+
+- `T_gmc` is `feature_generation_seconds + gmc_fit_wall_seconds` from `clusters.json`, and is zero for the random baseline;
+- `T_balancing` and `T_build` come from the `timing` block of `decomposition.json`;
+- `T_qpu` is the sum of the physical `qpu_access_time` values reported per SubQUBO, converted from microseconds to seconds.
+
+Instance generation, solver selection, network latency, recombination, and evaluation are deliberately excluded: they are identical for both methods and would only add platform noise. The client wall-clock time is not used because it includes call and preparation overhead that is present in both methods.
+
+The two methods are sampled differently, and the `run_semantics` column records which applies:
+
+```text
+gmc     -> solve_repetition       one clustering, N_SOLVE_RUNS independent solves
+random  -> clustering_repetition  N_RUNS independent clusterings, one solve each
+```
+
+Because the balanced SubQUBO sizes are identical for both methods at a fixed `k`, the balancing, build, and QPU terms are effectively equal. The end-to-end difference therefore reduces to the marginal cost of GMC:
+
+```text
+T_e2e(GMC) - T_e2e(random) ~= T_gmc
+```
+
+Run:
+
+```bash
+python analyze_timing.py \
+    --output-csv analysis/timing_by_configuration.csv \
+    --solver-type dwave \
+    --seed 52 --seed 72
+```
+
+The `--seed` filter restricts the output to the instance seeds that were actually executed on the QPU. Without it, every experiment under `experiments/` is included.
+
+The output contains one row per `(experiment_id, k, method, solver_type)` with the median and interquartile range of `T_qpu` and `T_e2e`, plus the `gmc_fraction` and `qpu_fraction` shares. The `solver_name` and `topology` columns identify the hardware that produced each measurement, so results from different topologies are never mixed silently.
+
+The two QPU seeds cover different hardware families and must not be treated as replicates:
+
+```text
+seed 52 -> Advantage_system6  -> pegasus
+seed 72 -> Advantage2_system4 -> zephyr
+```
+
+To produce the Pareto plot of quality against end-to-end time:
+
+```bash
+python plot_quality_metrics.py \
+    --input-csv analysis/dwave/quality_by_configuration.csv \
+    --output-dir analysis/dwave/plots \
+    --solver-type dwave \
+    --timing-csv analysis/timing_by_configuration.csv
+```
+
+Timing fields are optional. Result files produced before the timers were introduced remain readable: `analyze_timing.py` falls back to summing `cluster_results[*].timing.qpu_access_time`, and reports `NaN` for the end-to-end time when `decomposition.json` has no `timing` block. Rebuild the SubQUBOs to populate it.
+
+To rebuild the GMC SubQUBOs without submitting anything to the QPU:
+
+```bash
+BUILD_ONLY=1 INSTANCE_SEEDS_OVERRIDE="52 72" bash 03_build_and_solve_subqubos.sh
+```
+
+To rebuild the baseline decompositions from the archived `clusters_run_<id>.json` files, without re-running the solver:
+
+```bash
+python rebuild_baseline_timing.py \
+    --experiment-id posiform_n128_seed52_Advantage2_system4 \
+    --k 8
+```
+
+Both rebuilds are deterministic: the clusters, the SubQUBO matrices and the checksums are unchanged, so the archived QPU results remain valid.
+
 ---
 
 ## 8. Recommended screening strategy
@@ -688,7 +765,9 @@ Preserve for every reported experiment:
 - instance-level CSV;
 - configuration-level CSV;
 - statistical-test CSV;
-- candidate-ranking CSV.
+- candidate-ranking CSV;
+- timing CSV (`timing_by_configuration.csv`);
+- number of solve repetitions per clustering (`N_SOLVE_RUNS`).
 
 ---
 
@@ -736,6 +815,12 @@ Analyze and rank candidates:
 SOLVER_TYPE=neal MIN_INSTANCES=10 bash analysis_job.sh
 ```
 
+Aggregate end-to-end timing:
+
+```bash
+python analyze_timing.py --output-csv analysis/timing_by_configuration.csv --solver-type dwave
+```
+
 Display script options:
 
 ```bash
@@ -745,4 +830,5 @@ python aggregate_results.py --help
 python run_statistical_tests.py --help
 python select_candidates.py --help
 python plot_quality_metrics.py --help
+python analyze_timing.py --help
 ```

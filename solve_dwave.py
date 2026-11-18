@@ -121,6 +121,12 @@ def evaluate_global_solution(
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", type=Path, required=True)
+    parser.add_argument(
+        "--run-id",
+        type=int,
+        default=None,
+        help="Optional repetition index recorded in the result payload.",
+    )
     args = parser.parse_args()
 
     config, config_path = load_config(
@@ -426,6 +432,21 @@ def main() -> None:
         initial_metrics["global_energy"] - global_metrics["global_energy"]
     )
 
+    # Aggregate the physical QPU time reported per cluster. The values are
+    # stored in microseconds by the Ocean timing dictionary.
+    total_qpu_access_seconds = sum(
+        float(cluster["timing"].get("qpu_access_time", 0.0))
+        for cluster in cluster_results
+    ) / 1e6
+    total_qpu_programming_seconds = sum(
+        float(cluster["timing"].get("qpu_programming_time", 0.0))
+        for cluster in cluster_results
+    ) / 1e6
+    total_qpu_anneal_seconds = sum(
+        float(cluster["timing"].get("qpu_sampling_time", 0.0))
+        for cluster in cluster_results
+    ) / 1e6
+
     result_name = output_cfg["metadata_file"]
     arrays_name = output_cfg["arrays_file"]
     save_npz(
@@ -457,7 +478,11 @@ def main() -> None:
                 ]
             ),
             "sampling_parameters": sampling_parameters,
+            "run_id": args.run_id,
             "total_client_wall_seconds": total_client_wall_seconds,
+            "total_qpu_access_seconds": total_qpu_access_seconds,
+            "total_qpu_programming_seconds": total_qpu_programming_seconds,
+            "total_qpu_anneal_seconds": total_qpu_anneal_seconds,
             "cluster_results": cluster_results,
             "global_solution": global_solution.tolist(),
             "global_metrics": global_metrics,
